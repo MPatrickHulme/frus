@@ -76,3 +76,40 @@ quotes are verified against.
 * HRG-1983-FOR-0129 is the unedited transcript of the Nov 15, 1983 SFRC meeting that is
   also printed in HRG-1983-FOR-0035; its extract is kept in `extracts/duplicates/` and
   not merged, to avoid double counting.
+
+## CQ Almanac, all non-pilot crises (collection + statement parsing; stance NOT coded)
+
+Michael's instruction (2026-12-05): beyond the pilots (196, 10104), collect each source and parse lawmaker
+statements, but leave stance classification for later.
+
+* Coverage: UF's CQ Almanac Online holds volumes 1945-2010. 229 crises start 1945+ (minus pilots and Vietnam
+  210/213/10121, already coded); 164 have windows overlapping 1945-2010, and 65 later ones are logged as not searched.
+* Queries: `scripts_cq_queries.py` builds them (auto from crisname plus hand-written OVERRIDES, period place names
+  such as Formosa, Rumania, Viet Nam). Output: `data/cq_scan/queries.json`. Multi-word queries are AND.
+  19 crises returned 0 results and were re-run once with a broader term; both queries are logged.
+* Search (run in Chrome, signed in through UF, 2026-12-05): POST `search.php` with action=newsearch, fulltext=<q>,
+  source=some, sources[]="CQ Almanac YYYY" for each window year, sort=hitrank,d, pagesize=30. Page 1 only (top 30 by hits).
+* Selection: drop roll-call PDF items; keep results with >=2 term hits (all results if fewer than 3 qualify).
+  That gives 1,077 unique articles and 1,561 crisis-article links across 154 crises. 10 crises had no usable article:
+  10134, 102, 108, 111, 370, 421, 452, 454, 461, 464.
+* Text: `document.php?id=<id>`, element #doc_content2, with block elements joined by blank lines. The articles were
+  bundled in-page into `cq_bundle_all.json` (sha256 55188f97...05fa, 57 MB) and moved via the Downloads folder.
+* Tables: `scripts/cq_build_tables.py` produces cq_docs.jsonl, cq_documents.csv, cq_crisis_docs.csv,
+  cq_search_results.csv (every result row with a selected flag) and search_log rows.
+* Statements: `scripts/cq_parse_statements.py` is rule-based and fully deterministic, with no model involved. The rules
+  are in the script header:
+  - CQ's "Name (D Ind.)" and "Name, D-Neb." mentions build a per-article roster.
+  - A sentence is a statement if it names a roster member and contains a quote or a speech/position verb.
+  - Pronoun or quote continuations carry the previous speaker.
+  - ICPSR is matched on Voteview surname + state for the almanac year's Congress, falling back to adjacent Congresses.
+  - Results: 28,302 article-level rows, 98.6% matched; 214 unmatched (mostly ex-members or governors), 22 ambiguous.
+  - `cq_statements_crisis.csv` (48,292 rows) joins each statement to every crisis that selected its article.
+    `crisis_term_in_para` = 1 when the paragraph contains the crisis query term; 4,306 rows across 118 crises.
+  - stance / position_category columns are blank.
+* `scripts/cq_lawmaker_table.py` produces cq_lawmaker_crisis.csv: one row per lawmaker per crisis with counts
+  (10,163 rows; 1,596 with at least one statement in a crisis-term paragraph).
+* Known limits:
+  - Articles are whole-year summaries, so many statements concern other topics. Filter on crisis_term_in_para
+    before analysis.
+  - Only the top 30 results per crisis are taken.
+  - Bare surname references are matched only after a full roster mention in the same article.

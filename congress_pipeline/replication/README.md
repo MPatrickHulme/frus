@@ -39,3 +39,10 @@ of github.com/MPatrickHulme/frus (copy: `pipeline_code.tgz`). Outputs:
 * CQ, newspapers, bills, FRUS: test crises 196 (Cuban Missiles) and 10104 (Lebanon 1983).
 * Hearings: not yet extracted (pilot's ProQuest Congressional list is the document set).
 * Newspapers held at the two pilot crises by Michael's decision (2026-12-05).
+
+### CQ Almanac, all crises (no stance coding)
+1. `python scripts_cq_queries.py` writes data/cq_scan/queries.json
+2. Run the searches and fetch articles in Chrome (see 04_text_sources.md), producing cq_bundle_all.json
+3. `python -I scripts/cq_build_tables.py data/cq_scan/in/cq_bundle_all.json data/cq_scan`
+4. `python scripts/cq_parse_statements.py data/cq_scan`
+5. `python scripts/cq_lawmaker_table.py data/cq_scan`
