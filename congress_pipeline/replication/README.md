@@ -13,6 +13,7 @@ of github.com/MPatrickHulme/frus (copy: `pipeline_code.tgz`). Outputs:
 | 04_text_sources.md | CQ, newspapers, hearings: search queries, retrieval, OCR, extraction |
 | 05_coding_brief.md | position categories, stance mapping, extraction rules, who/what coded, quote verification |
 | 06_id_matching.md | name to ICPSR/bioguide rules |
+| 07_collapsing_by_lawmaker.md | one row per lawmaker per crisis, and overall |
 | search_log.csv | every database search run, with date, query and hit count |
 | ../keywords/*.csv | crisis keyword patterns, hand-coded vote additions, bill directions |
 | ../extracts/*.json | every text extraction (lawmaker rows + sentiment rows with quotes) |

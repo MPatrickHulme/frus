@@ -7,7 +7,7 @@ import argparse
 from pathlib import Path
 
 import pandas as pd
-from . import bills, config, crises, ids, records, votes
+from . import bills, config, crises, ids, records, summary, votes
 from .schema import POSITION_COLS, SENTIMENT_COLS, CATEGORY_TO_STANCE
 
 EXTRACTS = config.ROOT / "extracts"
@@ -75,6 +75,7 @@ def main():
         P, S = assemble(cn, a.merge_frus)
         P.to_csv(out / f"{cn}_lawmaker_positions.csv", index=False)
         S.to_csv(out / f"{cn}_sentiment_log.csv", index=False)
+        summary.summarize(P).to_csv(out / f"{cn}_lawmaker_summary.csv", index=False)
         print(cn, "positions", len(P), "sentiment", len(S))
         print(P.groupby(["source_family", "stance"]).size().unstack(fill_value=0))
 
