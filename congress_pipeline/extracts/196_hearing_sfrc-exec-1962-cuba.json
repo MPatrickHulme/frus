@@ -1,0 +1,327 @@
+{
+ "source": {
+  "source_family": "hearing",
+  "source_id": "sfrc-exec-1962-cuba",
+  "source_title": "Executive Sessions of the Senate Foreign Relations Committee (Historical Series) Vol. XIV, 87th Cong., 2d sess., 1962 (pub. 1986), sessions of Sept 5, 11, 17, 19 and Oct 10, 1962 (Google Books scan)",
+  "url": ""
+ },
+ "positions": [
+  {
+   "lawmaker": "John Stennis",
+   "chamber": "Senate",
+   "state": "MS",
+   "date": "1962-09-05",
+   "position_category": "critical_admin_too_weak",
+   "contact_type": "executive_session",
+   "quote": "I think we have to be prepared to move unilaterally",
+   "summary": "Pressed Rusk on what the US would do to stop the Soviet buildup; had not advocated immediate blockade or invasion but wanted assurance of positive steps, unilaterally if diplomacy failed."
+  },
+  {
+   "lawmaker": "Frank J. Lausche",
+   "chamber": "Senate",
+   "state": "OH",
+   "date": "1962-09-05",
+   "position_category": "critical_admin_too_weak",
+   "contact_type": "executive_session",
+   "quote": "will be tolerated by our country",
+   "summary": "Asked whether continued Soviet shipments of troops and equipment would be tolerated until used against other nations; doubted assurance that no ground-to-ground missiles were arriving.",
+   "uncertain": true,
+   "uncertainty_note": "Inferred from questioning."
+  },
+  {
+   "lawmaker": "Henry M. Jackson",
+   "chamber": "Senate",
+   "state": "WA",
+   "date": "1962-09-05",
+   "position_category": "critical_admin_too_weak",
+   "contact_type": "executive_session",
+   "quote": "They are not going to do the overt thing that is going to give us a chance to really move",
+   "summary": "Warned the Soviets would build up Cuba piece by piece to avoid giving the US a pretext; urged more vigorous action against Cuban subversion."
+  },
+  {
+   "lawmaker": "Strom Thurmond",
+   "chamber": "Senate",
+   "state": "SC",
+   "date": "1962-09-05",
+   "position_category": "critical_admin_too_weak",
+   "contact_type": "executive_session",
+   "quote": "How long are we going to stand by and permit Cuba to remain aligned with the international Communist conspiracy?",
+   "summary": "Asked when the US would act to remove Cuba from the Communist bloc; said delay makes the task harder."
+  },
+  {
+   "lawmaker": "Leverett Saltonstall",
+   "chamber": "Senate",
+   "state": "MA",
+   "date": "1962-09-05",
+   "position_category": "supports_admin_unspecified",
+   "contact_type": "executive_session",
+   "quote": "of which I approve",
+   "summary": "Approved the President's Sept 4 statement on Cuba while asking when the US would act on it and urging care not to outrun action with words."
+  },
+  {
+   "lawmaker": "Wayne Morse",
+   "chamber": "Senate",
+   "state": "OR",
+   "date": "1962-09-11",
+   "position_category": "favors_force_conditional",
+   "contact_type": "executive_session",
+   "quote": "his bluff would be called if he followed that course of action in Cuba",
+   "summary": "Called Khrushchev's Sept 11 statement a bluff and said it would be called if he set up an offensive beachhead in Cuba."
+  },
+  {
+   "lawmaker": "Henry M. Jackson",
+   "chamber": "Senate",
+   "state": "WA",
+   "date": "1962-09-19",
+   "position_category": "favors_stronger_force",
+   "contact_type": "executive_session",
+   "quote": "We want to keep them guessing",
+   "summary": "Moved to strike 'by force or threat of force' from section (a) so the resolution would cover Cuban subversion and keep the Soviets uncertain; amendment failed (five hands). Voted aye with reservation to amend on the floor."
+  },
+  {
+   "lawmaker": "Strom Thurmond",
+   "chamber": "Senate",
+   "state": "SC",
+   "date": "1962-09-19",
+   "position_category": "favors_stronger_force",
+   "contact_type": "executive_session",
+   "quote": "What we oppose is communism, not just Communist aggression",
+   "summary": "Backed the Jackson amendment; objected to limiting the resolution to 'aggression' as the State Department's formula. Voted aye with reservation."
+  },
+  {
+   "lawmaker": "Clifford P. Case",
+   "chamber": "Senate",
+   "state": "NJ",
+   "date": "1962-09-19",
+   "position_category": "favors_stronger_force",
+   "contact_type": "executive_session",
+   "quote": "something which suggests any foreign power can come in and subvert",
+   "summary": "Offered language extending section (a) to subversive activity, warning the draft would permanently narrow the Monroe Doctrine. Voted aye with reservation."
+  },
+  {
+   "lawmaker": "Russell B. Long",
+   "chamber": "Senate",
+   "state": "LA",
+   "date": "1962-09-19",
+   "position_category": "favors_force_conditional",
+   "contact_type": "executive_session",
+   "quote": "when it gets to where we are about to lose one we ought to be there with our own forces",
+   "summary": "Would send US forces if a hemisphere government were about to fall to Cuban-backed communism, but sought 'seriously' in section (b) so the resolution would not require the President to move into Cuba now.",
+   "uncertain": true,
+   "uncertainty_note": "Hawkish on intervention in principle, cautious on immediate action."
+  },
+  {
+   "lawmaker": "Richard B. Russell",
+   "chamber": "Senate",
+   "state": "GA",
+   "date": "1962-09-19",
+   "position_category": "favors_stronger_force",
+   "contact_type": "executive_session",
+   "quote": "I hope there is nothing in here anyway that would prevent us from doing something if we knew we could succeed next time",
+   "summary": "Chairman; said the resolution did not mean an invasion tomorrow but should not preclude one; refused to weaken 'support' in section (c).",
+   "uncertain": true,
+   "uncertainty_note": "Also said he would not go to war over a Communist election in Mexico."
+  },
+  {
+   "lawmaker": "Bourke B. Hickenlooper",
+   "chamber": "Senate",
+   "state": "IA",
+   "date": "1962-09-19",
+   "position_category": "procedural_war_powers",
+   "contact_type": "executive_session",
+   "quote": "we then would be caught in a mare's nest of complicated political activity",
+   "summary": "Argued that if 'subversive' stayed, 'by force or threat of force' must stay too, to avoid a legal commitment to intervene against every Cuban agent; held that Cuba already had offensive capability."
+  },
+  {
+   "lawmaker": "Frank Church",
+   "chamber": "Senate",
+   "state": "ID",
+   "date": "1962-09-19",
+   "position_category": "favors_limits_on_force",
+   "contact_type": "executive_session",
+   "quote": "placing the United States against legitimate self-determination",
+   "summary": "Supported keeping 'by force or threat of force' so Congress would not appear to oppose legitimate self-determination."
+  },
+  {
+   "lawmaker": "Sam J. Ervin Jr.",
+   "chamber": "Senate",
+   "state": "NC",
+   "date": "1962-09-19",
+   "position_category": "favors_limits_on_force",
+   "contact_type": "executive_session",
+   "quote": "we would be playing into the hands of our enemies rather than doing good",
+   "summary": "Opposed the Jackson amendment; without the force qualifier the resolution could be read as opposing peaceful persuasion."
+  },
+  {
+   "lawmaker": "Albert Gore",
+   "chamber": "Senate",
+   "state": "TN",
+   "date": "1962-09-19",
+   "position_category": "favors_limits_on_force",
+   "contact_type": "executive_session",
+   "quote": "I seriously doubt the advisability of reporting and passing a resolution",
+   "summary": "Doubted a resolution was advisable; said the US would not go to war if a country freely chose communism; opposed pledging by law to support Cuban exiles' revolution. Voted aye."
+  },
+  {
+   "lawmaker": "Leverett Saltonstall",
+   "chamber": "Senate",
+   "state": "MA",
+   "date": "1962-09-19",
+   "position_category": "supports_admin_unspecified",
+   "contact_type": "executive_session",
+   "quote": "I move we report the resolution as we have it now drafted",
+   "summary": "Opposed broadening; moved to report the negotiated (administration-cleared) draft as written."
+  },
+  {
+   "lawmaker": "Prescott Bush",
+   "chamber": "Senate",
+   "state": "CT",
+   "date": "1962-09-19",
+   "position_category": "supports_admin_unspecified",
+   "contact_type": "executive_session",
+   "quote": "My fear is if we enlarge the scope of this resolution at this time we are taking on an unnecessary responsiblity",
+   "summary": "Opposed the Jackson amendment; resolution should stay aimed at the Soviet military buildup. Earlier proposed dropping 'offensive' from section (b).",
+   "uncertain": true,
+   "uncertainty_note": "Position on resolution scope; hawkish on the buildup itself."
+  },
+  {
+   "lawmaker": "Stuart Symington",
+   "chamber": "Senate",
+   "state": "MO",
+   "date": "1962-09-19",
+   "position_category": "critical_admin_too_weak",
+   "contact_type": "executive_session",
+   "quote": "the emphasis that is being placed on the word \"offensive \" is overemphasized",
+   "summary": "Favored striking 'offensive' so the Soviets could not hide behind a 'defensive' label.",
+   "uncertain": true,
+   "uncertainty_note": "Wording position."
+  },
+  {
+   "lawmaker": "Hubert H. Humphrey",
+   "chamber": "Senate",
+   "state": "MN",
+   "date": "1962-09-19",
+   "position_category": "favors_stronger_force",
+   "contact_type": "executive_session",
+   "quote": "With the reservation relating to the Jackson type of proposal",
+   "summary": "Raised Cuban embassies as centers of subversion; voted aye with a reservation to support a Jackson-type broadening.",
+   "uncertain": true,
+   "uncertainty_note": "Inferred from vote reservation and questioning."
+  },
+  {
+   "lawmaker": "Thomas J. Dodd",
+   "chamber": "Senate",
+   "state": "CT",
+   "date": "1962-09-19",
+   "position_category": "favors_stronger_force",
+   "contact_type": "executive_session",
+   "quote": "with the same reservation expressed by Senators Stennis, Jackson and Humphrey",
+   "summary": "Voted aye with the reservation to support a Jackson-type amendment.",
+   "uncertain": true,
+   "uncertainty_note": "Only evidence is the vote reservation."
+  },
+  {
+   "lawmaker": "John J. Sparkman",
+   "chamber": "Senate",
+   "state": "AL",
+   "date": "1962-10-10",
+   "position_category": "supports_admin_unspecified",
+   "contact_type": "executive_session",
+   "quote": "I think we have pursued the right course even though it has been a different one",
+   "summary": "Defended the administration's OAS-based squeeze on Cuba as right despite public criticism."
+  },
+  {
+   "lawmaker": "Wayne Morse",
+   "chamber": "Senate",
+   "state": "OR",
+   "date": "1962-10-10",
+   "position_category": "supports_admin_unspecified",
+   "contact_type": "executive_session",
+   "quote": "It is a very sound policy",
+   "summary": "Endorsed the administration's Cuba policy as he read it in Lippmann's column: embargo, stop export of revolution, answer any aggression."
+  },
+  {
+   "lawmaker": "Frank J. Lausche",
+   "chamber": "Senate",
+   "state": "OH",
+   "date": "1962-10-10",
+   "position_category": "no_clear_position",
+   "contact_type": "executive_session",
+   "quote": "we have to wait for an overt act before we do anything",
+   "summary": "Said the moment to move on Cuba had passed when missile-carrying ships arrived; now an overt act was needed.",
+   "uncertain": true,
+   "uncertainty_note": "Ambiguous: regret at missed chance vs. acceptance of restraint."
+  },
+  {
+   "lawmaker": "Russell B. Long",
+   "chamber": "Senate",
+   "state": "LA",
+   "date": "1962-10-10",
+   "position_category": "no_clear_position",
+   "contact_type": "executive_session",
+   "quote": "at such time as we move on Cuba they are likely to just tell us",
+   "summary": "Warned that a US move on Cuba would invite a Soviet move on Berlin, and asked where the Berlin resolution left Cuba."
+  }
+ ],
+ "sentiment": [
+  {
+   "date": "1962-09-05",
+   "anticipated_or_actual": "actual",
+   "direction": "pressure_for_more_force",
+   "speakers": "John Stennis",
+   "lawmakers_discussed": "American people",
+   "lawmakers_named": [],
+   "summary": "Stennis said public alarm about the Cuban buildup was growing rapidly and some positive plan was needed.",
+   "quote": "this is building up rapidly in the minds of the American people"
+  },
+  {
+   "date": "1962-09-19",
+   "anticipated_or_actual": "actual",
+   "direction": "pressure_for_more_force",
+   "speakers": "Committee record",
+   "lawmakers_discussed": "Senate Foreign Relations and Armed Services Committees",
+   "lawmakers_named": [
+    "Henry M. Jackson"
+   ],
+   "summary": "Jackson amendment to broaden section (a) of the Cuba resolution beyond force or threat of force failed on a show of hands, five in favor.",
+   "quote": "[Showing of hands, five.]"
+  },
+  {
+   "date": "1962-09-19",
+   "anticipated_or_actual": "actual",
+   "direction": "support_for_admin",
+   "speakers": "Committee roll call",
+   "lawmakers_discussed": "Joint committees",
+   "lawmakers_named": [
+    "John Stennis",
+    "Henry M. Jackson",
+    "Strom Thurmond",
+    "Clifford P. Case",
+    "Hubert H. Humphrey",
+    "Thomas J. Dodd"
+   ],
+   "summary": "Joint committees voted unanimously (with proxies) to report the Cuba resolution; Stennis, Jackson, Thurmond, Case, Humphrey and Dodd reserved the right to offer broadening amendments.",
+   "quote": "Aye, with the reservation I may offer an"
+  },
+  {
+   "date": "1962-09-19",
+   "anticipated_or_actual": "anticipated",
+   "direction": "procedural_concern",
+   "speakers": "Russell B. Long",
+   "lawmakers_discussed": "Congress",
+   "lawmakers_named": [],
+   "summary": "Long warned the 'endangering' language could be read as requiring the President to put forces into Cuba now, given his statement that Cuba was not a serious threat.",
+   "quote": "I think we are voting something that requires him to go in there now"
+  },
+  {
+   "date": "1962-10-10",
+   "anticipated_or_actual": "actual",
+   "direction": "support_for_admin",
+   "speakers": "John J. Sparkman",
+   "lawmakers_discussed": "public",
+   "lawmakers_named": [],
+   "summary": "Sparkman acknowledged the administration's Cuba course had not taken well with much of the public.",
+   "quote": "has not taken well with a great part of the public in this country"
+  }
+ ]
+}

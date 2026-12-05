@@ -42,5 +42,21 @@ quotes are verified against.
 * Done: HRG-1962-FOR-0008 "Situation in Cuba" (joint SFRC/SASC, Sept 17, 1962, 121 pp):
   16 positions, 5 sentiment rows, 21/21 quotes verified. Extract:
   `extracts/196_hearing_hrg-1962-for-0008.json`.
-* Not yet coded: HRG-1962-SAS-0063, HRG-1962-ASH-0035, 1962 SFRC executive sessions on
-  Cuba (PDFs in Downloads); Lebanon 1983 hearings.
+* Done: Executive Sessions of the SFRC, Historical Series vol. XIV (1962, pub. 1986),
+  Google Books scan in Michael's Downloads ("1962 SFRC Exec Sessions Cuba.pdf"); text via
+  `pdftotext` (no -layout; the layout mode garbles the library watermark). Coded sessions
+  Sept 5 (world situation briefing), Sept 11 (UN), Sept 17 (deleted portions of the
+  public hearing; nothing new), Sept 19 (joint mark-up of S.J.Res. 230), Oct 10 (Berlin
+  resolution, Cuba references): 24 positions, 5 sentiment rows, 29/29 quotes verified.
+  Extract `extracts/196_hearing_sfrc-exec-1962-cuba.json`. Rows carry the session date.
+* HRG-1962-SAS-0063 (Sept 19 mark-up transcript, Ward & Paul) duplicates the Sept 19
+  session in the SFRC volume; text saved but not coded, to avoid double counting.
+* Done: HRG-1962-ASH-0035 House Armed Services on H.J.Res. 876 (Reserve call-up), Sept
+  13-14, 1962. The PDF text layer is unusable, so pages were rendered with
+  `pdftoppm -r 300 -gray` and OCR'd with tesseract; the OCR text is the verification
+  base. 11 positions, 5 sentiment rows, 16/16 quotes verified (quotes are verbatim OCR,
+  including OCR misspellings).
+* Committee roll calls in mark-ups (e.g. the 29-0 vote to report S.J.Res. 230) are kept
+  in the sentiment log, not as position rows, because the floor roll call is already in
+  the vote rows.
+* Not yet coded: Lebanon 1983 hearings.

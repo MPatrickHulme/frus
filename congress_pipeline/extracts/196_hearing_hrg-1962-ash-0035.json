@@ -1,0 +1,186 @@
+{
+ "source": {
+  "source_family": "hearing",
+  "source_id": "hrg-1962-ash-0035",
+  "source_title": "Full Committee Consideration of H.J.Res. 876, Reserve call-up authority, House Armed Services Committee, Sept 13-14, 1962 (ProQuest Congressional HRG-1962-ASH-0035; tesseract OCR)",
+  "url": "https://congressional.proquest.com/congressional/docview/t29.d30.hrg-1962-ash-0035"
+ },
+ "positions": [
+  {
+   "lawmaker": "Samuel S. Stratton",
+   "chamber": "House",
+   "state": "NY",
+   "date": "1962-09-13",
+   "position_category": "critical_admin_too_weak",
+   "contact_type": "hearing_question",
+   "quote": "wanted to do a lot more than was being done in the",
+   "summary": "Said members at the prior day's briefing worried the US was letting Cuba cross the line without implementing the Monroe Doctrine and wanted more done against Castro; next day questioned the 'defensive' label, warning delay makes reaction harder."
+  },
+  {
+   "lawmaker": "Porter Hardy Jr.",
+   "chamber": "House",
+   "state": "VA",
+   "date": "1962-09-14",
+   "position_category": "critical_admin_too_weak",
+   "contact_type": "hearing_question",
+   "quote": "let the rest of the world think we haven't any guts",
+   "summary": "Asked whether the administration had fixed a point at which it would act against the Cuban buildup."
+  },
+  {
+   "lawmaker": "Otis G. Pike",
+   "chamber": "House",
+   "state": "NY",
+   "date": "1962-09-14",
+   "position_category": "favors_stronger_force",
+   "contact_type": "hearing_question",
+   "quote": "show determination to exactly the same extent",
+   "summary": "Urged sending more Marines to Guantanamo to show determination matching the Soviet moves in Cuba, short of a blockade."
+  },
+  {
+   "lawmaker": "Frank C. Osmers Jr.",
+   "chamber": "House",
+   "state": "NJ",
+   "date": "1962-09-13",
+   "position_category": "critical_admin_too_weak",
+   "contact_type": "hearing_question",
+   "quote": "I was depressed by the apparent lack of any real policy on our part",
+   "summary": "Found the prior day's briefing depressing for its lack of policy; said the Nation faced a grave crisis and he would back an unrestricted call-up."
+  },
+  {
+   "lawmaker": "L. Mendel Rivers",
+   "chamber": "House",
+   "state": "SC",
+   "date": "1962-09-13",
+   "position_category": "critical_admin_too_weak",
+   "contact_type": "hearing_question",
+   "quote": "are more concerhed with Cuba",
+   "summary": "Told McNamara Americans cared more about Cuba than Berlin or Laos and pressed him on the Monroe Doctrine in Cuba.",
+   "uncertain": true,
+   "uncertainty_note": "OCR-damaged passage; position inferred."
+  },
+  {
+   "lawmaker": "William G. Bray",
+   "chamber": "House",
+   "state": "IN",
+   "date": "1962-09-14",
+   "position_category": "critical_admin_too_weak",
+   "contact_type": "hearing_question",
+   "quote": "I do not want to be waving the flag",
+   "summary": "Said constituent mail showed Americans very disturbed and unhappy about the situation.",
+   "uncertain": true,
+   "uncertainty_note": "Rest of statement lost to OCR."
+  },
+  {
+   "lawmaker": "Leslie C. Arends",
+   "chamber": "House",
+   "state": "IL",
+   "date": "1962-09-13",
+   "position_category": "favors_force_conditional",
+   "contact_type": "hearing_question",
+   "quote": "somehow we must establish an",
+   "summary": "Said the US could not simply threaten but must establish an affirmative intention; asked about presidential powers absent the resolution.",
+   "uncertain": true,
+   "uncertainty_note": "OCR-damaged; supports call-up."
+  },
+  {
+   "lawmaker": "Charles E. Bennett",
+   "chamber": "House",
+   "state": "FL",
+   "date": "1962-09-14",
+   "position_category": "favors_stronger_force",
+   "contact_type": "hearing_question",
+   "quote": "anxious to make some assertion of great",
+   "summary": "Said Congress and the country wanted to assert great determination so Khrushchev would not miscalculate.",
+   "uncertain": true,
+   "uncertainty_note": "Speaks of others' sentiment as well as his own."
+  },
+  {
+   "lawmaker": "Leon H. Gavin",
+   "chamber": "House",
+   "state": "PA",
+   "date": "1962-09-13",
+   "position_category": "supports_admin_unspecified",
+   "contact_type": "hearing_question",
+   "quote": "I believe that the statethelit made by the ehairman should be incorporated",
+   "summary": "Supported adding the chairman's Cuba statement (Monroe Doctrine language) to the call-up resolution.",
+   "uncertain": true,
+   "uncertainty_note": "Supports a resolution; direction relative to administration unclear."
+  },
+  {
+   "lawmaker": "William H. Bates",
+   "chamber": "House",
+   "state": "MA",
+   "date": "1962-09-14",
+   "position_category": "critical_admin_too_weak",
+   "contact_type": "hearing_question",
+   "quote": "if they have not already got that",
+   "summary": "Questioned whether the President had really determined to prevent an offensive base in Cuba when one was already beginning.",
+   "uncertain": true,
+   "uncertainty_note": "Inferred from questioning."
+  },
+  {
+   "lawmaker": "Carl Vinson",
+   "chamber": "House",
+   "state": "GA",
+   "date": "1962-09-14",
+   "position_category": "supports_admin_unspecified",
+   "contact_type": "committee_chair",
+   "quote": "This is the Morgan-Mansfield-Vinson resolution",
+   "summary": "Chairman; co-introduced the administration-coordinated Cuba resolution and steered the Reserve call-up resolution through committee after consulting the President."
+  }
+ ],
+ "sentiment": [
+  {
+   "date": "1962-09-13",
+   "anticipated_or_actual": "actual",
+   "direction": "pressure_for_more_force",
+   "speakers": "Samuel S. Stratton",
+   "lawmakers_discussed": "House Armed Services Committee members",
+   "lawmakers_named": [],
+   "summary": "Stratton said that at the Sept 12 briefing almost every committee member worried the US was not doing enough on Cuba, and the consensus was that Americans wanted more done against Castro.",
+   "quote": "wanted to do a lot more than was being done in the"
+  },
+  {
+   "date": "1962-09-14",
+   "anticipated_or_actual": "actual",
+   "direction": "pressure_for_more_force",
+   "speakers": "Charles E. Bennett",
+   "lawmakers_discussed": "Congress and the country",
+   "lawmakers_named": [],
+   "summary": "Bennett told McNamara Congress and the country were anxious to assert great determination to prevent Soviet miscalculation.",
+   "quote": "anxious to make some assertion of great"
+  },
+  {
+   "date": "1962-09-14",
+   "anticipated_or_actual": "actual",
+   "direction": "pressure_for_more_force",
+   "speakers": "William G. Bray",
+   "lawmakers_discussed": "constituents",
+   "lawmakers_named": [],
+   "summary": "Bray cited congressional mail showing the public very disturbed about Cuba.",
+   "quote": "if you could read the mail"
+  },
+  {
+   "date": "1962-09-13",
+   "anticipated_or_actual": "actual",
+   "direction": "pressure_for_more_force",
+   "speakers": "L. Mendel Rivers",
+   "lawmakers_discussed": "American public",
+   "lawmakers_named": [],
+   "summary": "Rivers said Americans were more concerned with Cuba than with Berlin or Laos.",
+   "quote": "are more concerhed with Cuba"
+  },
+  {
+   "date": "1962-09-14",
+   "anticipated_or_actual": "actual",
+   "direction": "support_for_admin",
+   "speakers": "Committee record",
+   "lawmakers_discussed": "House Armed Services Committee",
+   "lawmakers_named": [],
+   "summary": "Committee reported H.J.Res. 876 (Reserve call-up) unanimously, with no nays (yeas recorded as 87 in OCR, likely 37).",
+   "quote": "And no mays",
+   "uncertain": true,
+   "uncertainty_note": "Yea count OCR-damaged."
+  }
+ ]
+}
