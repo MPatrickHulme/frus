@@ -56,7 +56,7 @@ quotes are verified against.
   `pdftoppm -r 300 -gray` and OCR'd with tesseract; the OCR text is the verification
   base. 11 positions, 5 sentiment rows, 16/16 quotes verified (quotes are verbatim OCR,
   including OCR misspellings).
-* Committee roll calls in mark-ups (e.g. the 29-0 vote to report S.J.Res. 230) are kept
+* Committee roll calls in mark-ups (e.g. the unanimous Sept 19 vote, with proxies, to report S.J.Res. 230) are kept
   in the sentiment log, not as position rows, because the floor roll call is already in
   the vote rows.
 * Not yet coded: Lebanon 1983 hearings.
