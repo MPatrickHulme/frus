@@ -7,7 +7,7 @@ import argparse
 from pathlib import Path
 
 import pandas as pd
-from . import config, crises, ids, records, votes
+from . import bills, config, crises, ids, records, votes
 from .schema import POSITION_COLS, SENTIMENT_COLS, CATEGORY_TO_STANCE
 
 EXTRACTS = config.ROOT / "extracts"
@@ -50,6 +50,10 @@ def frus_pilot(pos_csv, sent_csv, crisis):
 def assemble(crisno, frus=None):
     c = crises.get(crisno)
     parts_p, parts_s = [votes.member_positions(c)], []
+    kw = pd.read_csv(config.KEYWORDS_DIR / "crisis_keywords.csv", dtype={"crisno": str})
+    kw = kw[kw.crisno == str(crisno)]
+    if not kw.empty:
+        parts_p.append(bills.sponsor_positions(c, kw.iloc[0].patterns.split("|")))
     tp, ts = text_sources(c)
     parts_p.append(tp); parts_s.append(ts)
     if frus:

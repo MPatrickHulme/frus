@@ -1,0 +1,7 @@
+date_utc,family,database,crisno,query,filters,hits,selected,notes
+2026-12-05,cq,CQ Almanac Online,10104,Lebanon marines war powers,none,23,cqal83-1198422,"A Reluctant Congress Adopts Lebanon Policy (1983)"
+2026-12-05,cq,CQ Almanac Online,196,Cuba missiles quarantine Congress 1962,none,9,cqal62-1326379,"U.S. Forces Soviet Missiles Out of Cuba (1962)"
+2026-12-05,newspaper,ProQuest Historical Newspapers: NYT,196,(Cuba OR Cuban) AND (Senator OR Representative OR Congressman) AND pd(19621016-19621120),relevance sort,366,nyt-116219863,"CAPITAL PRAISES KENNEDY'S STAND (Oct 29 1962 p21); more articles pending"
+2026-12-05,rollcall,Voteview descriptions,196,cuba|cuban|reserv|soviet|missile|castro,1962-08-17 to 1963-01-19,7,"RH0870215;RS0870395;RH0870217;RH0870218",plus tagged RS0870381
+2026-12-05,rollcall,Voteview descriptions,10104,lebanon|beirut|marines|war powers|multinational,1983-05-23 to 1984-09-19,16,"RH0980342;RS0980260;RS0980264",plus 7 tagged
+2026-12-05,bill,congress.gov API v3 titles,10104,lebanon|beirut|multinational force,introduced 1983-05-23 to 1984-09-19,41,35 coded in bill_directions.csv,9 coded irrelevant

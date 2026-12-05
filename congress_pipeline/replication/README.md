@@ -1,0 +1,40 @@
+# Replication package: per-crisis congressional sentiment pipeline
+
+Built 2026-12-05. Code: `congress_pipeline/` on branch `claude/project-thread-pgbkdc`
+of github.com/MPatrickHulme/frus (copy: `pipeline_code.tgz`). Outputs:
+`<crisno>_lawmaker_positions.csv`, `<crisno>_sentiment_log.csv`.
+
+## Documents in this folder
+| file | covers |
+|---|---|
+| 01_sources_and_access.md | every source, how it was reached, access dates, coverage limits |
+| 02_rollcalls.md | vote selection (reused 07_aux method), additions, member expansion, stance rule incl. presidential-position fallback |
+| 03_bills.md | congress.gov bill search, keyword patterns, direction coding |
+| 04_text_sources.md | CQ, newspapers, hearings: search queries, retrieval, OCR, extraction |
+| 05_coding_brief.md | position categories, stance mapping, extraction rules, who/what coded, quote verification |
+| 06_id_matching.md | name to ICPSR/bioguide rules |
+| search_log.csv | every database search run, with date, query and hit count |
+| ../keywords/*.csv | crisis keyword patterns, hand-coded vote additions, bill directions |
+| ../extracts/*.json | every text extraction (lawmaker rows + sentiment rows with quotes) |
+
+## Run order
+1. Environment: Python 3.11+, pandas, requests; tesseract-ocr 5.x for scanned newspapers.
+2. `export CSUMF_DIR=/path/to/CSUMF_WARS_RELEASE` (needs `07_aux/vote_data_v3.csv`,
+   `07_aux/War_votes_USABLE.csv`, `08_inputs/HSall_members.csv`) and
+   `export CSUMF_CRISES=/path/to/CSUMF_Crises_v2.csv`.
+3. `export CONGRESS_API_KEY=<your api.data.gov key>` (never committed; the code also
+   reads an untracked `data/.congress_key`).
+4. Text sources (subscription): for each crisis, run the searches in `search_log.csv`,
+   save each document's text to `data/raw/<family>/<source_id>.txt` (scanned pages:
+   OCR per 04_text_sources.md), and write `extracts/<crisno>_<family>_<source_id>.json`
+   per 05_coding_brief.md. The committed extracts reproduce the published rows; the raw
+   text is not redistributed (copyright) but is re-obtainable from the source IDs.
+5. `python -m csp.run <crisno> [...]` (add `--merge-frus POS SENT` to fold in FRUS rows).
+   Voteview and congress.gov files download and cache under `data/` automatically.
+6. Every text row's quote is re-checked against the saved text (`quote_verified`).
+
+## Status at 2026-12-05
+* Roll calls: all 49 crises with tagged votes.
+* CQ, newspapers, bills, FRUS: test crises 196 (Cuban Missiles) and 10104 (Lebanon 1983).
+* Hearings: not yet extracted (pilot's ProQuest Congressional list is the document set).
+* Newspapers held at the two pilot crises by Michael's decision (2026-12-05).
