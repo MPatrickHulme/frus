@@ -1,0 +1,8 @@
+vote_id,crisno,Bill,date,fa,yea_stance,nay_stance,status,note
+RH0870215,196,Cuba Reserve Call-up (S.J.Res. 224) House passage,1962-09-24,F,supports_admin,dove,proposed,House companion to tagged RS0870381; found by keyword search 2026-12-05
+RS0870395,196,Cuba Resolution (S.J.Res. 230) Senate passage,1962-09-20,F,supports_admin,dove,proposed,"Use of arms 'by any means necessary' against spread of communism from Cuba; administration accepted it"
+RH0870217,196,Broomfield motion to recommit S.J.Res. 230 (add Monroe Doctrine implementation),1962-09-26,F,hawk,supports_admin,proposed,"Guess: Republican motion to toughen the resolution; Yea = harder line than administration"
+RH0870218,196,Cuba Resolution (S.J.Res. 230) House passage,1962-09-26,F,supports_admin,dove,proposed,384-7
+RH0980342,10104,Lebanon authorization (H.J.Res. 364) House passage,1983-09-28,F,supports_admin,dove,proposed,Missing from tagged set; CQ calls it Vote 342
+RS0980260,10104,Table Pell Amdt: 6-month Lebanon limit (S.J.Res. 159),1983-09-29,F,supports_admin,dove,proposed,Tabling motion: Yea kills the limit
+RS0980264,10104,Lebanon authorization (S.J.Res. 159) Senate passage,1983-09-29,F,supports_admin,dove,proposed,54-46; missing from tagged set
