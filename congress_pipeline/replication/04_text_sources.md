@@ -27,6 +27,20 @@ quotes are verified against.
 
 ## Hearings (ProQuest Congressional)
 * Document set: `cmc_pilot/cmc_congress_hearings_resolutions.csv` (pilot query: Cuba OR
-  Cuban, not in full text, Jul 1962 to Jun 1963). Not yet extracted; same PDF/OCR route as
-  newspapers. Lawmaker questions and statements to witnesses become position rows with
-  contact_type `hearing_statement`.
+  Cuban, not in full text, Jul 1962 to Jun 1963).
+* Retrieval: Michael downloaded the hearing PDFs from ProQuest Congressional into his
+  Dropbox Downloads folder; the session staged them from there (2026-12-05).
+* Text: `pdftotext -layout <pdf> data/raw/hearing/<id>.txt` (the PDFs carry a noisy OCR
+  text layer; no re-OCR). Turns are split on all-caps speaker labels (`SENATOR X.`,
+  `CHAIRMAN RUSSELL.`); inline labels inside a turn (e.g. `Senator HUMPHREY.`) are
+  attributed by hand and flagged in uncertainty_note.
+* Coding: each senator's questions and statements in the hearing give at most one
+  position row per lawmaker per hearing (dominant position across the session), with
+  contact_type `hearing_testimony` (witness) or `hearing_question` (committee member).
+  Positions inferred only from the direction of questioning are uncertain=True.
+  Quotes are short spans chosen to avoid OCR errors and page breaks so they verify.
+* Done: HRG-1962-FOR-0008 "Situation in Cuba" (joint SFRC/SASC, Sept 17, 1962, 121 pp):
+  16 positions, 5 sentiment rows, 21/21 quotes verified. Extract:
+  `extracts/196_hearing_hrg-1962-for-0008.json`.
+* Not yet coded: HRG-1962-SAS-0063, HRG-1962-ASH-0035, 1962 SFRC executive sessions on
+  Cuba (PDFs in Downloads); Lebanon 1983 hearings.

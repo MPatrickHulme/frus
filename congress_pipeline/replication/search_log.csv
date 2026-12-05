@@ -5,3 +5,4 @@ date_utc,family,database,crisno,query,filters,hits,selected,notes
 2026-12-05,rollcall,Voteview descriptions,196,cuba|cuban|reserv|soviet|missile|castro,1962-08-17 to 1963-01-19,7,"RH0870215;RS0870395;RH0870217;RH0870218",plus tagged RS0870381
 2026-12-05,rollcall,Voteview descriptions,10104,lebanon|beirut|marines|war powers|multinational,1983-05-23 to 1984-09-19,16,"RH0980342;RS0980260;RS0980264",plus 7 tagged
 2026-12-05,bill,congress.gov API v3 titles,10104,lebanon|beirut|multinational force,introduced 1983-05-23 to 1984-09-19,41,35 coded in bill_directions.csv,9 coded irrelevant
+2026-12-05,hearing,ProQuest Congressional,196,Cuba OR Cuban (not in full text),Jul 1962 to Jun 1963; hearings,,HRG-1962-FOR-0008,PDF downloaded by Michael; coded 16 positions 5 sentiment

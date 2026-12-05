@@ -1,0 +1,244 @@
+{
+ "source": {
+  "source_family": "hearing",
+  "source_id": "hrg-1962-for-0008",
+  "source_title": "Situation in Cuba: Hearing before the Senate Committees on Foreign Relations and Armed Services, 87th Cong., 2d sess., Sept. 17, 1962 (ProQuest Congressional HRG-1962-FOR-0008)",
+  "url": "https://congressional.proquest.com/congressional/docview/t29.d30.hrg-1962-for-0008"
+ },
+ "positions": [
+  {
+   "lawmaker": "Kenneth B. Keating",
+   "chamber": "Senate",
+   "state": "NY",
+   "date": "1962-09-17",
+   "position_category": "critical_admin_too_weak",
+   "contact_type": "hearing_testimony",
+   "quote": "I am not opposed to force if that is in the final analysis what has to be done to prevent a Russian Communist base from being strengthened",
+   "summary": "Witness for the Keating-Bush resolution (S.Res. 390): urged urgent multilateral action, then unilateral action 'if necessary'; would accept force and possibly a blockade; criticized administration officials' view that Cuba was no worse than a year ago."
+  },
+  {
+   "lawmaker": "Prescott Bush",
+   "chamber": "Senate",
+   "state": "CT",
+   "date": "1962-09-17",
+   "position_category": "critical_admin_too_weak",
+   "contact_type": "hearing_question",
+   "quote": "making a formal demand that they discontinue this buildup",
+   "summary": "Co-sponsor of S.Res. 390; pressed Rusk on whether the US should formally demand the Soviets halt the buildup as a Monroe Doctrine violation.",
+   "uncertain": true,
+   "uncertainty_note": "Inferred from questioning; no explicit statement on force."
+  },
+  {
+   "lawmaker": "Winston L. Prouty",
+   "chamber": "Senate",
+   "state": "VT",
+   "date": "1962-09-17",
+   "position_category": "favors_stronger_force",
+   "contact_type": "hearing_testimony",
+   "quote": "the greatest threat to peace today is a belief on the part of Russian leaders that the United States",
+   "summary": "Sponsor of a Formosa/Middle East-style resolution authorizing use of the Armed Forces; said the Reserve call-up resolution fell short and the US must show it will use force if necessary."
+  },
+  {
+   "lawmaker": "Jack Miller",
+   "chamber": "Senate",
+   "state": "IA",
+   "date": "1962-09-17",
+   "position_category": "favors_stronger_force",
+   "contact_type": "hearing_testimony",
+   "quote": "just as firm as steel",
+   "summary": "Sponsor of a resolution; urged a clear, 'ringing' resolution passed by both Houses reaffirming the Monroe Doctrine on self-defense grounds; said a watered-down text would be worse than none, though not belligerent.",
+   "uncertain": true,
+   "uncertainty_note": "Wants a firm resolution, not a specific use of force."
+  },
+  {
+   "lawmaker": "Wayne Morse",
+   "chamber": "Senate",
+   "state": "OR",
+   "date": "1962-09-17",
+   "position_category": "favors_limits_on_force",
+   "contact_type": "hearing_question",
+   "quote": "I happen to think that the proposals for unilateral action will take us outside the framework of international law",
+   "summary": "Opposed unilateral action and a unilateral blockade (an act of war) before OAS/UN avenues are exhausted, unless US security is directly attacked; called the Bush-Keating resolution a disguised authorization of force; warned against a resolution amounting to a predated declaration of war, while favoring some resolution."
+  },
+  {
+   "lawmaker": "Henry M. Jackson",
+   "chamber": "Senate",
+   "state": "WA",
+   "date": "1962-09-17",
+   "position_category": "favors_force_conditional",
+   "contact_type": "hearing_question",
+   "quote": "we authorize the use of the Armed Forces which is as clear a signal",
+   "summary": "Backed Russell's suggestion to use Formosa-style language authorizing use of the Armed Forces as a signal to the Soviets.",
+   "uncertain": true,
+   "uncertainty_note": "Supports authorizing force as deterrent signal; admin had not requested authorization."
+  },
+  {
+   "lawmaker": "Richard B. Russell",
+   "chamber": "Senate",
+   "state": "GA",
+   "date": "1962-09-17",
+   "position_category": "procedural_war_powers",
+   "contact_type": "hearing_question",
+   "quote": "why wouldn't it be preferable to use the same language we did in the Formosa resolution",
+   "summary": "Chairman; proposed authorizing the President to employ the Armed Forces (Formosa language) rather than asserting existing authority, then a 'United States is determined' formula to avoid a constitutional fight.",
+   "uncertain": true,
+   "uncertainty_note": "Wording proposals; supportive of a firm resolution but no explicit stance on using force."
+  },
+  {
+   "lawmaker": "Stuart Symington",
+   "chamber": "Senate",
+   "state": "MO",
+   "date": "1962-09-17",
+   "position_category": "critical_admin_too_weak",
+   "contact_type": "hearing_question",
+   "quote": "Are we perhaps overemphasizing the defensive nature of the",
+   "summary": "Questioned the administration premise that the Soviet buildup was defensive, noting missile ranges.",
+   "uncertain": true,
+   "uncertainty_note": "Skepticism about the threat assessment, not an explicit call for force."
+  },
+  {
+   "lawmaker": "Bourke B. Hickenlooper",
+   "chamber": "Senate",
+   "state": "IA",
+   "date": "1962-09-17",
+   "position_category": "critical_admin_too_weak",
+   "contact_type": "hearing_question",
+   "quote": "I don't like the declarations in the Mansfield amendment",
+   "summary": "Disliked the Mansfield resolution; probed whether treaties had curtailed the US right to act unilaterally in Cuba (Platt amendment, Caribbean policing).",
+   "uncertain": true,
+   "uncertainty_note": "Inferred from questioning."
+  },
+  {
+   "lawmaker": "John Stennis",
+   "chamber": "Senate",
+   "state": "MS",
+   "date": "1962-09-17",
+   "position_category": "critical_admin_too_weak",
+   "contact_type": "hearing_question",
+   "quote": "that leaves us in an apparent attitude of fear",
+   "summary": "Said the public needed reassurance; criticized Chester Bowles's speech warning a blockade could lead to nuclear war as projecting fear.",
+   "uncertain": true,
+   "uncertainty_note": "Criticism of tone, not an explicit call for force."
+  },
+  {
+   "lawmaker": "Barry Goldwater",
+   "chamber": "Senate",
+   "state": "AZ",
+   "date": "1962-09-17",
+   "position_category": "critical_admin_too_weak",
+   "contact_type": "hearing_question",
+   "quote": "these supplies constituted a definite threat",
+   "summary": "Challenged the President's statement that Cuba was not yet a threat; noted OAS consultation first, unilateral action last, in Keating's testimony.",
+   "uncertain": true,
+   "uncertainty_note": "Inferred from questioning."
+  },
+  {
+   "lawmaker": "George D. Aiken",
+   "chamber": "Senate",
+   "state": "VT",
+   "date": "1962-09-17",
+   "position_category": "procedural_war_powers",
+   "contact_type": "hearing_question",
+   "quote": "it was an indication that the Congres intended to back up the President",
+   "summary": "Asked about the President's power to use the Armed Forces without Congress and whether resolutions (Lebanon) were needed or were assurance of congressional backing."
+  },
+  {
+   "lawmaker": "George A. Smathers",
+   "chamber": "Senate",
+   "state": "FL",
+   "date": "1962-09-17",
+   "position_category": "supports_admin_unspecified",
+   "contact_type": "hearing_testimony",
+   "quote": "I am for the Mansfield resolution",
+   "summary": "Endorsed the administration-aligned Mansfield resolution (S.Res. 388); planned separate resolutions on a government in exile and a hemisphere military alliance."
+  },
+  {
+   "lawmaker": "Hubert H. Humphrey",
+   "chamber": "Senate",
+   "state": "MN",
+   "date": "1962-09-17",
+   "position_category": "favors_force_conditional",
+   "contact_type": "hearing_question",
+   "quote": "I do not say that any of these contingencies should deny",
+   "summary": "Asked Rusk to spell out Soviet responses elsewhere (Berlin) if the US took military action on Cuba, while saying such risks should not stop necessary action.",
+   "uncertain": true,
+   "uncertainty_note": "Turn mis-attributed to Russell by the speaker split; text clearly Humphrey's."
+  },
+  {
+   "lawmaker": "Clair Engle",
+   "chamber": "Senate",
+   "state": "CA",
+   "date": "1962-09-17",
+   "position_category": "no_clear_position",
+   "contact_type": "hearing_question",
+   "quote": "vote a socialistic form of government they can do it",
+   "summary": "Objected to resolution language on restoring a particular form of government in Cuba."
+  },
+  {
+   "lawmaker": "Alexander Wiley",
+   "chamber": "Senate",
+   "state": "WI",
+   "date": "1962-09-17",
+   "position_category": "no_clear_position",
+   "contact_type": "hearing_question",
+   "quote": "they have taken over Cuba",
+   "summary": "Asked Keating whether Soviet control, not just arms shipments, was what violated the Monroe Doctrine."
+  }
+ ],
+ "sentiment": [
+  {
+   "date": "1962-09-17",
+   "anticipated_or_actual": "anticipated",
+   "direction": "support_for_admin",
+   "speakers": "Kenneth B. Keating",
+   "lawmakers_discussed": "Congress",
+   "lawmakers_named": [],
+   "summary": "Keating predicted the President would have congressional support for strong action on Cuba.",
+   "quote": "I think that the President will be supported in whatever strong action"
+  },
+  {
+   "date": "1962-09-17",
+   "anticipated_or_actual": "anticipated",
+   "direction": "procedural_concern",
+   "speakers": "Richard B. Russell",
+   "lawmakers_discussed": "Senators",
+   "lawmakers_named": [],
+   "summary": "Russell warned that resolution wording implying presidential war authority would trigger a constitutional fight costing 10-12 Senate votes from members who otherwise favored the policy.",
+   "quote": "cause the loss of 10 or 12 votes of Senators who otherwise would favor this course of action"
+  },
+  {
+   "date": "1962-09-17",
+   "anticipated_or_actual": "actual",
+   "direction": "pressure_for_more_force",
+   "speakers": "Winston L. Prouty",
+   "lawmakers_discussed": "Senators labeled hawks",
+   "lawmakers_named": [
+    "Winston L. Prouty"
+   ],
+   "summary": "Prouty said some Senators felt the Reserve call-up resolution fell far short of the firm will Congress should express, and had been labeled war hawks by reporters.",
+   "quote": "There are some of us in the Senate who genuinely feel that the Reserve callup resolution falls far short"
+  },
+  {
+   "date": "1962-09-17",
+   "anticipated_or_actual": "actual",
+   "direction": "pressure_for_more_force",
+   "speakers": "John Stennis",
+   "lawmakers_discussed": "constituents/public",
+   "lawmakers_named": [],
+   "summary": "Stennis told Rusk that people throughout the country were disturbed about Cuba and needed reassurance.",
+   "quote": "The people are disturbed, I think, in all areas of this country"
+  },
+  {
+   "date": "1962-09-17",
+   "anticipated_or_actual": "actual",
+   "direction": "opposition_to_force",
+   "speakers": "Wayne Morse",
+   "lawmakers_discussed": "Congress",
+   "lawmakers_named": [
+    "Wayne Morse"
+   ],
+   "summary": "Morse warned Congress might, under the emotion of the time, pass a resolution amounting to a predated declaration of war and shift the burden to the President.",
+   "quote": "under the emotion of the time, we may pass a resolution here that goes beyond the"
+  }
+ ]
+}
