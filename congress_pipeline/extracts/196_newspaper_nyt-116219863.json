@@ -1,0 +1,18 @@
+{"source": {"source_family": "newspaper", "source_id": "nyt-116219863",
+  "source_title": "CAPITAL PRAISES KENNEDY'S STAND: Some Congressmen Caution on Khrushchev Pledges (NYT, Oct 29 1962, p. 21; UPI)",
+  "url": "https://www.proquest.com/hnpnewyorktimes/docview/116219863"},
+ "positions": [
+  {"lawmaker": "Kenneth B. Keating", "chamber": "Senate", "state": "NY", "date": "1962-10-28", "position_category": "supports_admin_unspecified", "contact_type": "tv_interview_reported",
+   "quote": "watch for some move elsewhere", "summary": "Praised Kennedy's firmness but urged continued surveillance of Cuba and caution about Khrushchev's pledges; said Congress would back the President."},
+  {"lawmaker": "Hale Boggs", "chamber": "House", "state": "LA", "date": "1962-10-28", "position_category": "supports_admin_unspecified", "contact_type": "tv_interview_reported",
+   "quote": "represents a very significant victory for the United States", "summary": "House Democratic whip called the outcome a significant US victory credited to the President."},
+  {"lawmaker": "Hugh Scott", "chamber": "Senate", "state": "PA", "date": "1962-10-28", "position_category": "supports_admin_unspecified", "contact_type": "tv_interview_reported",
+   "quote": "Khrushchev with his plans", "summary": "Said the President's action had caught Khrushchev with his plans down."},
+  {"lawmaker": "Thomas H. Kuchel", "chamber": "Senate", "state": "CA", "date": "1962-10-28", "position_category": "supports_admin_unspecified", "contact_type": "public_statement_reported",
+   "quote": "President's handling of the situation", "summary": "Republican whip shared America's pride in the President's handling; received Kennedy's thanks for congressional leaders' support."}
+ ],
+ "sentiment": [
+  {"date": "1962-10-28", "anticipated_or_actual": "actual", "direction": "support_for_admin", "speakers": "UPI (narrative)", "lawmakers_discussed": "Congressional leaders", "lawmakers_named": ["Thomas H. Kuchel"],
+   "summary": "Kennedy, via an aide, thanked congressional leaders for their support during the crisis.",
+   "quote": "the support"}
+ ]}
