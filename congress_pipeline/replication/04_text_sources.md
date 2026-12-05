@@ -59,4 +59,20 @@ quotes are verified against.
 * Committee roll calls in mark-ups (e.g. the unanimous Sept 19 vote, with proxies, to report S.J.Res. 230) are kept
   in the sentiment log, not as position rows, because the floor roll call is already in
   the vote rows.
-* Not yet coded: Lebanon 1983 hearings.
+* Lebanon 1983-84 (crisis 10104): ProQuest Congressional advanced search "Lebanon OR
+  Beirut", anywhere except full text, content type Hearings, years 1983-1984: 64 hits.
+  12 in-window hearings on the Marines/MNF/War Powers were kept (list in search_log.csv);
+  embassy-security-only, foreign-aid, budget and off-topic hits were dropped.
+* Retrieval: the PDF endpoint
+  `/congressional/result/congresult:pdfevent?rsId=<rsId>&pdf=<app-bin path>&uri=/app-gis/hearing/<id>`
+  fetched from a signed-in ProQuest tab, saved via a blob download into Michael's Downloads
+  as `<id>.lebanon.pdf` (Chrome allows one scripted download per tab, so one tab per file).
+  Fetching the bare `/app-bin/...pdf` path returns an HTML page, not the PDF.
+* Text: `pdftotext` (no -layout); all 12 have usable text layers (~390k words).
+* Coding: four parallel Claude subagents (claude-opus-5-5), each reading its hearings in
+  full under `replication/lebanon_hearing_brief.md` (one row per lawmaker per hearing;
+  recorded committee votes inform rows; executive witnesses only in sentiment rows).
+  All 153 position quotes and all sentiment quotes verify against the saved text.
+* HRG-1983-FOR-0129 is the unedited transcript of the Nov 15, 1983 SFRC meeting that is
+  also printed in HRG-1983-FOR-0035; its extract is kept in `extracts/duplicates/` and
+  not merged, to avoid double counting.

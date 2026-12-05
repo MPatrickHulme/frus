@@ -1,0 +1,93 @@
+{
+ "source": {
+  "source_family": "hearing",
+  "source_id": "hrg-1983-hap-0100",
+  "source_title": "Department of Defense Appropriations: Situation in Lebanon and Grenada, Hearing before the Subcommittee on Department of Defense of the House Committee on Appropriations, 98th Cong., 1st sess., Nov. 8, 1983 (ProQuest Congressional HRG-1983-HAP-0100)",
+  "url": "https://congressional.proquest.com/congressional/docview/t29.d30.hrg-1983-hap-0100"
+ },
+ "positions": [
+  {
+   "lawmaker": "John P. Murtha",
+   "chamber": "House",
+   "state": "PA",
+   "date": "1983-11-08",
+   "position_category": "critical_admin_too_weak",
+   "contact_type": "hearing_question",
+   "quote": "We have put these Marines in an impossible position and, consequently, it is a political decision, and they are paying the price.",
+   "summary": "Said political restraints and restrictive rules of engagement left the Marines unable to protect themselves, and that their protection should be paramount; repeatedly called their position impossible.",
+   "uncertain": true,
+   "uncertainty_note": "His criticism targets overly restrictive rules of engagement, but calling the position 'impossible' could equally point toward withdrawal; he states no view on keeping the Marines there."
+  },
+  {
+   "lawmaker": "Joseph P. Addabbo",
+   "chamber": "House",
+   "state": "NY",
+   "date": "1983-11-08",
+   "position_category": "opposes_force_favors_withdrawal",
+   "contact_type": "hearing_question",
+   "quote": "Hasn't the mission of the Marines been largely a failed mission, and isn't it really an impossible mission?",
+   "summary": "Subcommittee chairman; asked whether the Marines' mission had failed and was impossible given their size and position, and whether they would withdraw or reinforce if Syria moved in.",
+   "uncertain": true,
+   "uncertainty_note": "Inferred from the direction of his questions; he stated no explicit position on withdrawal at this session."
+  },
+  {
+   "lawmaker": "Jack Hightower",
+   "chamber": "House",
+   "state": "TX",
+   "date": "1983-11-08",
+   "position_category": "favors_force_conditional",
+   "contact_type": "hearing_question",
+   "quote": "we are still going to have togo back to the basic question of examining our mission",
+   "summary": "Questioned giving military forces a political mission, recalled assurances that the Marines would come home if war resumed, and said the mission needs reexamination with congressional guidance.",
+   "uncertain": true,
+   "uncertainty_note": "Skeptical questioning; he did not state whether the Marines should stay or leave."
+  },
+  {
+   "lawmaker": "Les AuCoin",
+   "chamber": "House",
+   "state": "OR",
+   "date": "1983-11-08",
+   "position_category": "favors_limits_on_force",
+   "contact_type": "hearing_question",
+   "quote": "caught in a web of circumstances in which we are no longer governing our choices",
+   "summary": "Warned that keeping Marines in a symbolic position while Syria mobilized and naval forces built up could force a move beyond the defensive mission and make withdrawal harder.",
+   "uncertain": true,
+   "uncertainty_note": "Position inferred from his warning against escalation; he did not propose a specific limit or withdrawal."
+  }
+ ],
+ "sentiment": [
+  {
+   "date": "1983-11-08",
+   "anticipated_or_actual": "actual",
+   "direction": "pressure_for_more_force",
+   "speakers": "John P. Murtha",
+   "lawmakers_discussed": "Rep. Dan Rostenkowski; Speaker Thomas P. O'Neill, Jr.",
+   "lawmakers_named": [
+    "Dan Rostenkowski",
+    "Thomas P. O'Neill, Jr."
+   ],
+   "summary": "Murtha reported that while he was briefing the Speaker, Rostenkowski remarked that the sentry would not have fired even with ammunition for fear of court-martial, illustrating complaints that the restraints on the Marines were excessive.",
+   "quote": "Congressman Danny Rostenkowski said, when I was briefing the Speaker, even if he had had"
+  },
+  {
+   "date": "1983-11-08",
+   "anticipated_or_actual": "actual",
+   "direction": "support_for_admin",
+   "speakers": "Jack Hightower",
+   "lawmakers_discussed": "Congress",
+   "lawmakers_named": [],
+   "summary": "Hightower noted that Congress had approved the Marines' mission as currently defined, and that a drive to expel foreign forces would be a drastic change from it.",
+   "quote": "drastic change in the mission as it is now defined and has been approved by Congress"
+  },
+  {
+   "date": "1983-11-08",
+   "anticipated_or_actual": "anticipated",
+   "direction": "mixed",
+   "speakers": "Jack Hightower",
+   "lawmakers_discussed": "Congress",
+   "lawmakers_named": [],
+   "summary": "Hightower said the administration would have to decide what the political mission entails, perhaps with oversight and guidance from Congress.",
+   "quote": "perhaps with some overview and guidance from the Congress as to just what the political mission entails"
+  }
+ ]
+}

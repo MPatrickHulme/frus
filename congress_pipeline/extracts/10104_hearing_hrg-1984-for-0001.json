@@ -1,0 +1,287 @@
+{
+ "source": {
+  "source_family": "hearing",
+  "source_id": "hrg-1984-for-0001",
+  "source_title": "Policy Options in Lebanon: Hearing before the Senate Committee on Foreign Relations, 98th Cong., 2d sess., Jan. 11, 1984 (ProQuest Congressional HRG-1984-FOR-0001)",
+  "url": "https://congressional.proquest.com/congressional/docview/t29.d30.hrg-1984-for-0001"
+ },
+ "positions": [
+  {
+   "lawmaker": "Claiborne Pell",
+   "chamber": "Senate",
+   "state": "RI",
+   "date": "1984-01-11",
+   "position_category": "opposes_force_favors_withdrawal",
+   "contact_type": "hearing_question",
+   "quote": "I believe American forces should be withdrawn, and, if possible, replaced",
+   "summary": "Ranking member; said U.S. and French forces are seen as protagonists and targeted, and the Marines should be withdrawn and replaced by UN or neutral forces; pressed for an early vote on his authorization-shortening motion as amended by Mathias (ending Feb. 25-26, 1984)."
+  },
+  {
+   "lawmaker": "Rudy Boschwitz",
+   "chamber": "Senate",
+   "state": "MN",
+   "date": "1984-01-11",
+   "position_category": "favors_force_as_taken",
+   "contact_type": "hearing_question",
+   "quote": "Having once put our troops in Lebanon or wherever else in the world, we must be extraordinarily cautious about withdrawing.",
+   "summary": "Defended the MNF mission, citing progress in Lebanon; warned that withdrawing or cutting the commitment would signal inconstancy and invite terrorism; questioned Dam on the costs of a precipitous withdrawal."
+  },
+  {
+   "lawmaker": "Joseph R. Biden, Jr.",
+   "chamber": "Senate",
+   "state": "DE",
+   "date": "1984-01-11",
+   "position_category": "opposes_force_favors_withdrawal",
+   "contact_type": "hearing_question",
+   "quote": "when I introduce my resolution for the departure of the Marines again",
+   "summary": "Called it the wrong policy, wrong role, and wrong time; said the mission was undefined and the objectives unachievable without force against Syria; planned to reintroduce a resolution for the Marines' departure while doubting that time limits help."
+  },
+  {
+   "lawmaker": "Larry Pressler",
+   "chamber": "Senate",
+   "state": "SD",
+   "date": "1984-01-11",
+   "position_category": "opposes_force_favors_withdrawal",
+   "contact_type": "hearing_question",
+   "quote": "I opposed sending our troops there in the first place. I do support an orderly withdrawal.",
+   "summary": "Said he supported an orderly withdrawal and a look at whether UN troops could do the peacekeeping; pressed Tower on a timetable."
+  },
+  {
+   "lawmaker": "John G. Tower",
+   "chamber": "Senate",
+   "state": "TX",
+   "date": "1984-01-11",
+   "position_category": "favors_force_as_taken",
+   "contact_type": "hearing_testimony",
+   "quote": "no substitute at this time for the presence of U.S. military forces in Lebanon",
+   "summary": "Armed Services chairman, back from the region; argued that precipitous or congressionally mandated withdrawal (even a 6-month deadline) would be disastrous, urged more aid to the Lebanese army, and opposed congressional deadlines."
+  },
+  {
+   "lawmaker": "John W. Warner",
+   "chamber": "Senate",
+   "state": "VA",
+   "date": "1984-01-11",
+   "position_category": "favors_force_as_taken",
+   "contact_type": "hearing_testimony",
+   "quote": "it remains a valid commitment of this Nation and one which should continue to receive the support of the Congress and the American people",
+   "summary": "Back from the region with Tower; defended the Marine mission as valid presence, opposed redeployment or congressionally mandated withdrawal before diplomatic gains, and urged holding Syria accountable while opposing force against Syrian territory."
+  },
+  {
+   "lawmaker": "Christopher J. Dodd",
+   "chamber": "Senate",
+   "state": "CT",
+   "date": "1984-01-11",
+   "position_category": "opposes_force_favors_withdrawal",
+   "contact_type": "hearing_question",
+   "quote": "there is littie likelihood that a continued U.S. military presence there is going to change that situation at all",
+   "summary": "Dissented from Tower and Warner's report, saying regional leaders and 6th Fleet commanders doubted the value of staying and that little had been achieved in 18 months, while noting no one favored precipitous withdrawal.",
+   "uncertain": true,
+   "uncertainty_note": "Skeptical of continued presence but did not explicitly call for withdrawal or a deadline."
+  },
+  {
+   "lawmaker": "Paul S. Sarbanes",
+   "chamber": "Senate",
+   "state": "MD",
+   "date": "1984-01-11",
+   "position_category": "favors_limits_on_force",
+   "contact_type": "hearing_question",
+   "quote": "I think there is a counterargument to be made on the side of limited time periods from the Congress",
+   "summary": "Said he differed with the administration's policy and faulted Dam for closing off the option to withdraw; urged a narrower mission and argued that a shorter congressional review period would force progress on reconciliation."
+  },
+  {
+   "lawmaker": "Charles H. Percy",
+   "chamber": "Senate",
+   "state": "IL",
+   "date": "1984-01-11",
+   "position_category": "supports_admin_unspecified",
+   "contact_type": "hearing_question",
+   "quote": "a precipitous withdrawal would bring chaos and despair to that area and would be an utter disaster",
+   "summary": "Chairman; opposed precipitous withdrawal but repeatedly urged rotating or replacing U.S. forces with other countries' troops; asked witnesses about the pending Mathias 6-month amendment without taking a side."
+  },
+  {
+   "lawmaker": "Robert T. Matsui",
+   "chamber": "House",
+   "state": "CA",
+   "date": "1984-01-11",
+   "position_category": "opposes_force_favors_withdrawal",
+   "contact_type": "hearing_testimony",
+   "quote": "I believe it is time to bring our Marines home from Lebanon",
+   "summary": "His Jan. 7, 1984 Democratic radio response, entered in the record by Pell, called for bringing the Marines home now and pursuing a diplomatic solution.",
+   "uncertain": true,
+   "uncertainty_note": "Not live testimony: a statement dated Jan. 7, 1984 that was inserted in the hearing record; contact_type is approximate."
+  }
+ ],
+ "sentiment": [
+  {
+   "date": "1984-01-11",
+   "anticipated_or_actual": "actual",
+   "direction": "pressure_for_restraint",
+   "speakers": "Claiborne Pell",
+   "lawmakers_discussed": "Senate Foreign Relations Committee and full Senate",
+   "lawmakers_named": [
+    "Claiborne Pell"
+   ],
+   "summary": "Pell recalled that his 6-month limit lost by one vote in committee and by 24 votes on the Senate floor.",
+   "quote": "I lost by 1 vote in this committee and by 24 votes on the floor."
+  },
+  {
+   "date": "1984-01-11",
+   "anticipated_or_actual": "actual",
+   "direction": "pressure_for_restraint",
+   "speakers": "Claiborne Pell",
+   "lawmakers_discussed": "Rep. Sam Gibbons",
+   "lawmakers_named": [
+    "Sam M. Gibbons"
+   ],
+   "summary": "Pell cited Rep. Gibbons' remark that the Marines are too few to fight and too many to die.",
+   "quote": "Congressman Gibbons was quoted as saying that if the Marines are in Lebanon to fight, they are too few"
+  },
+  {
+   "date": "1984-01-11",
+   "anticipated_or_actual": "actual",
+   "direction": "pressure_for_restraint",
+   "speakers": "Claiborne Pell",
+   "lawmakers_discussed": "Pell's Rhode Island constituents",
+   "lawmakers_named": [
+    "Claiborne Pell"
+   ],
+   "summary": "Pell said Rhode Island lost eight Marines and he had called their mothers or widows.",
+   "quote": "And I am particularly sensitive because in my State of Rhode Island we lost eight killed."
+  },
+  {
+   "date": "1984-01-11",
+   "anticipated_or_actual": "actual",
+   "direction": "pressure_for_restraint",
+   "speakers": "John G. Tower",
+   "lawmakers_discussed": "Members of Congress",
+   "lawmakers_named": [],
+   "summary": "Tower said some Members of Congress had called for immediate withdrawal, in line with part of public opinion.",
+   "quote": "some Members of Congress have called for an immediate withdrawal of U.S. Marines from Lebanon"
+  },
+  {
+   "date": "1984-01-11",
+   "anticipated_or_actual": "anticipated",
+   "direction": "pressure_for_restraint",
+   "speakers": "John G. Tower",
+   "lawmakers_discussed": "Congress",
+   "lawmakers_named": [],
+   "summary": "Tower reported regional leaders' view that a congressionally mandated 6-month deadline would be equivalent to immediate departure.",
+   "quote": "the view from the region is that a 6-month deadline would have the same effect as an immediate departure"
+  },
+  {
+   "date": "1984-01-11",
+   "anticipated_or_actual": "actual",
+   "direction": "pressure_for_restraint",
+   "speakers": "John G. Tower",
+   "lawmakers_discussed": "Congress",
+   "lawmakers_named": [],
+   "summary": "Tower said U.S. friends abroad were worried by congressional intrusion into foreign policy.",
+   "quote": "But they do feel that the congressional intrusion is something that gives them great concern."
+  },
+  {
+   "date": "1984-01-11",
+   "anticipated_or_actual": "actual",
+   "direction": "pressure_for_restraint",
+   "speakers": "John W. Warner",
+   "lawmakers_discussed": "Congress",
+   "lawmakers_named": [],
+   "summary": "Warner acknowledged that voices in Congress were questioning what the Marines were contributing.",
+   "quote": "Both in Congress and elsewhere there are voices legitimately questioning the contribution the Marines are making toward peace and stability."
+  },
+  {
+   "date": "1984-01-11",
+   "anticipated_or_actual": "actual",
+   "direction": "pressure_for_restraint",
+   "speakers": "Christopher J. Dodd",
+   "lawmakers_discussed": "Sen. Ernest Hollings",
+   "lawmakers_named": [
+    "Ernest F. Hollings"
+   ],
+   "summary": "Dodd said Jordan's chief of staff echoed Hollings' line that the Marines are too few to fight and too many to die.",
+   "quote": "The Chief of Staff of the Jordanian military in effect paraphrased what Senator Hollings has said."
+  },
+  {
+   "date": "1984-01-11",
+   "anticipated_or_actual": "actual",
+   "direction": "mixed",
+   "speakers": "Christopher J. Dodd",
+   "lawmakers_discussed": "Congress",
+   "lawmakers_named": [],
+   "summary": "Dodd said no one in Congress was proposing withdrawal next week.",
+   "quote": "I know of no one in Congress who is suggesting"
+  },
+  {
+   "date": "1984-01-11",
+   "anticipated_or_actual": "actual",
+   "direction": "support_for_admin",
+   "speakers": "Kenneth W. Dam",
+   "lawmakers_discussed": "Congress",
+   "lawmakers_named": [],
+   "summary": "Dam called the 18-month resolution an important expression of congressional support for U.S. goals in Lebanon.",
+   "quote": "That resolution was an important expression of congressional support for our goals in"
+  },
+  {
+   "date": "1984-01-11",
+   "anticipated_or_actual": "anticipated",
+   "direction": "pressure_for_restraint",
+   "speakers": "Kenneth W. Dam",
+   "lawmakers_discussed": "Congress",
+   "lawmakers_named": [],
+   "summary": "Dam warned that if Congress shortened the authorization, Syria would be encouraged to dig in.",
+   "quote": "If Congress were to curtail the period of its authorization for our Marines, then Syria would be encouraged"
+  },
+  {
+   "date": "1984-01-11",
+   "anticipated_or_actual": "anticipated",
+   "direction": "pressure_for_restraint",
+   "speakers": "James R. Schlesinger",
+   "lawmakers_discussed": "U.S. political leadership (Congress and public)",
+   "lawmakers_named": [],
+   "summary": "Schlesinger doubted there was political will at home to reinforce the Marines enough to change the balance of forces.",
+   "quote": "There is considerable question whether there exists the political will here for such reinforcement"
+  },
+  {
+   "date": "1984-01-11",
+   "anticipated_or_actual": "actual",
+   "direction": "pressure_for_restraint",
+   "speakers": "James R. Schlesinger",
+   "lawmakers_discussed": "Congress",
+   "lawmakers_named": [],
+   "summary": "Schlesinger said the administration had already gotten Congress's message and opposed legislating a new deadline.",
+   "quote": "the administration has clearly gotten a message from Capitol Hill and from the U.S. public"
+  },
+  {
+   "date": "1984-01-11",
+   "anticipated_or_actual": "anticipated",
+   "direction": "support_for_admin",
+   "speakers": "Joseph J. Sisco",
+   "lawmakers_discussed": "Congress",
+   "lawmakers_named": [],
+   "summary": "Sisco said Congress was responsible and understood that a time limit would help Syria.",
+   "quote": "the Congress is a responsible Congress, and it realizes that if you put a time tag on"
+  },
+  {
+   "date": "1984-01-11",
+   "anticipated_or_actual": "actual",
+   "direction": "pressure_for_restraint",
+   "speakers": "Joseph R. Biden, Jr.",
+   "lawmakers_discussed": "Biden and Sarbanes in the September floor debate",
+   "lawmakers_named": [
+    "Joseph R. Biden, Jr.",
+    "Paul S. Sarbanes"
+   ],
+   "summary": "Biden recalled that he and Sarbanes had argued at length on the floor against the 18-month resolution.",
+   "quote": "Senator Sarbanes and I spent a great deal of time on the floor of the Senate arguing against this resolution"
+  },
+  {
+   "date": "1984-01-11",
+   "anticipated_or_actual": "anticipated",
+   "direction": "pressure_for_restraint",
+   "speakers": "William E. Colby",
+   "lawmakers_discussed": "Congress",
+   "lawmakers_named": [],
+   "summary": "Colby warned that a frustrating stalemate raised the chance Congress would end the deployment by resolution.",
+   "quote": "the chances of our just having enough with it and either by congressional resolution or otherwise saying just, stop,"
+  }
+ ]
+}
