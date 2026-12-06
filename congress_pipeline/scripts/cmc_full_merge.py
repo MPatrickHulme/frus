@@ -103,6 +103,31 @@ def main(out):
     v = (ALL.medium == 'VOTE') & ALL.doc_title.str.contains('S.J.Res. 230', na=False) & ~ALL.doc_title.str.contains('recommit', na=False) \
         & (ALL.position_category == 'voted_against_force')
     ALL.loc[v, 'stance'] = 'hawk'; ALL.loc[v, 'uncertainty_note'] = 'voted no on S.J.Res. 230 because it was too weak (NYT 27 Sep 1962, CR); recoded hawk 2026-12-06'
+    # Wording-fight rule (Michael, 2026-12-06, decision card): code the direction of the change a lawmaker proposes or
+    # argues for, relative to the administration-cleared draft. Contested amendments (put to a vote or reserved for the
+    # floor) are the primary signal; consensus edits adopted without division ('offensive' dropped, 'whatever means may be
+    # necessary') only break ties. Defending the draft = supports_admin whatever the rationale. Applied to both records of
+    # the Sep 19 1962 SFRC/SASC mark-up of S.J.Res. 230.
+    WF = {'52': 'supports_admin', '1329': 'supports_admin', '1569': 'hawk', '1721': 'supports_admin', '2636': 'hawk',
+          '2987': 'supports_admin', '3658': 'supports_admin', '3704': 'dove', '4382': 'supports_admin', '4728': 'hawk',
+          '4851': 'hawk', '5767': 'dove', '5967': 'supports_admin', '8138': 'hawk', '8185': 'supports_admin',
+          '8764': 'supports_admin', '8883': 'hawk', '9141': 'hawk', '99369': 'hawk'}
+    WF_NOTE = {'5767': 'proposed narrowing (b) with "seriously" and (a) to "extending its control", though he also urged US forces if a government were about to fall',
+               '1721': 'defended the force qualifier (against broadening) for self-determination reasons; coded as defending the draft',
+               '2987': 'defended the force qualifier (against broadening); coded as defending the draft',
+               '8138': 'pushed "by whatever means may be necessary" (adopted) and opposed Long\'s narrowing',
+               '9141': 'argued for dropping "offensive" (adopted); no stated position on the Jackson amendment'}
+    sep19 = (ALL.doc_id == 'hrg-1962-sas-0063') | ((ALL.doc_id == 'sfrc-exec-1962-cuba') & (ALL.date == '1962-09-19'))
+    ALL['stance_orig'] = ALL.stance
+    ALL['stance_rule'] = ''
+    k = sep19 & ALL.icpsr.isin(list(WF))
+    ALL.loc[k, 'stance'] = ALL.loc[k, 'icpsr'].map(WF)
+    ALL.loc[k, 'stance_rule'] = 'wording_fight_direction_2026-12-06'
+    for ic, note in WF_NOTE.items():
+        m = k & (ALL.icpsr == ic)
+        ALL.loc[m, 'uncertainty_note'] = (ALL.loc[m, 'uncertainty_note'].fillna('') + ' | wording rule: ' + note).str.lstrip(' |')
+        ALL.loc[m & (ic == '5767'), 'uncertain'] = True
+    assert k.sum() == sep19.sum(), (k.sum(), sep19.sum())
     ALL.to_csv(out / 'cmc_full_positions.csv', index=False)
     # sentiment: new + pilot
     OS = pd.read_csv(PILOT / 'cmc_merged_sentiment_log.csv', dtype=str)
