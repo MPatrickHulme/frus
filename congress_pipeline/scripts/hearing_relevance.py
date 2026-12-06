@@ -65,6 +65,9 @@ def parent(c):
     return full[-1] if full else str(c)
 
 
+ADVERSARY = {'soviet', 'soviets', 'russia', 'russian', 'china', 'chinese', 'communist', 'communists'}
+
+
 def topic_of(q):
     q = str(q).strip()
     for p in PHRASES:
@@ -80,7 +83,9 @@ def topic_regex(q):
     if t in DEMONYM:
         alts.append(DEMONYM[t])
     # a two-place query ("Iran Soviet", "Turkey Syria") also counts the second place
-    rest = [x for x in str(q).split()[len(t.split()):] if x.lower() not in GENERIC]
+    # audit fix (2026-12-06): a great-power second term ("Afghanistan Soviet", "Taiwan China") is not a crisis mention;
+    # Cold War hearings mention the Soviet Union everywhere, which inflated topic counts for these crises
+    rest = [x for x in str(q).split()[len(t.split()):] if x.lower() not in GENERIC and x.lower() not in ADVERSARY]
     for r in rest:
         alts.append(re.escape(r))
         if r in DEMONYM: alts.append(DEMONYM[r])

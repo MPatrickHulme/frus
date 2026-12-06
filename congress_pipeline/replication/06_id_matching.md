@@ -76,8 +76,9 @@ Files: project files `congress_pipeline/audit/` (samples with hand judgments, fl
   of Financial Services or Banking is off-topic), the no-text rule applies the off-topic check, Public Buildings,
   Pensions, Indian Affairs, Claims and Financial Services join the off-topic list, and 22 commission hearings
   (US-China Economic and Security Review Commission, Commission on Wartime Contracting, Merchant Marine Commission)
-  are labelled `not_congressional`. New totals: 1,130 core, 723 related, 1,356 peripheral, 353 no text,
+  are labelled `not_congressional`. New totals: 1,111 core, 732 related, 1,363 peripheral, 356 no text,
   22 not congressional.
-* Known remaining weakness: two-place queries with "Soviet" (e.g. 303 "Afghanistan Soviet") count every Soviet
-  mention as a crisis mention, which inflates core for Cold War crises with a Soviet second term.
+* Two-place queries with a great-power second term (303 "Afghanistan Soviet", 471 "Ukraine Russia", 415 "Taiwan China")
+  counted every Soviet/Russia/China mention as a crisis mention. The second term is now ignored when it is Soviet,
+  Russia(n), China/Chinese or Communist(s): 15 core links became related and 7 related became peripheral (17 queries).
   `rel_sample_judged.csv`.
