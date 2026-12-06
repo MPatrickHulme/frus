@@ -193,10 +193,14 @@ statements, but leave stance classification for later.
   project files congress_pipeline/master/README.md. CR/Quorum counts come from an aggregate made on the Mac
   (master/inputs/cr_quorum_lawmaker_crisis.csv) because CR_crises_wide.csv is too large to move.
 
-## Cosponsors from ProQuest bill pages (2026-12-06, running)
+## Cosponsors from ProQuest bill pages (2026-12-06, done)
 - scripts/pq_cosponsors_browser.js re-runs the 161 bill-profile searches with hits, opens each hit (viewitemevent) and reads
   the BillSponsors tab via the doc view's getdocumentevent (JSON with bioguide ids). One current document per session, so
-  strictly sequential; results in IndexedDB pqcos on congressional.proquest.com, exported later.
+  strictly sequential; results in IndexedDB pqcos on congressional.proquest.com. viewitemevent's index is relative to the
+  result page the server last loaded, so the harvester loads page floor(i/100)+1 first (patch 2). Finished 05:02 UTC:
+  5,160 bill pages, 3,873 of 3,901 crisis bills, 9 misses after 2 repair passes. Export = one blob download of IndexedDB
+  (data/pq_bills/in/pq_cosponsors.json); `python3 scripts/pq_cos_build.py` builds bills_all/pq_bill_cosponsors.csv and
+  pq_bill_lawmaker_crisis_all.csv.
 
 ## NYT, crisis 166 only (manual, 2026-12-06)
 - One hand search in ProQuest Historical Newspapers (search_log family news_nyt), 221 hits; 23 lawmaker articles listed from

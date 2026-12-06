@@ -9,7 +9,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from csp import ids
 ROOT = Path(__file__).resolve().parents[1]; D = ROOT/'data'/'pq_bills'
-j = json.load(open(D/'in'/'pq_cosponsors.json'))
+j = json.load(open(D/'in'/'pq_cosponsors.json')); j = j.get('b', j)  # export may wrap as {b, k}
 cm = pd.read_csv(D/'pq_bill_crisis_measures.csv', dtype=str)
 m = ids.members(); m['bio'] = m.bioguide_id.astype(str).str.upper()
 mk = m.drop_duplicates(['bio','congress']).set_index(['bio','congress'])
