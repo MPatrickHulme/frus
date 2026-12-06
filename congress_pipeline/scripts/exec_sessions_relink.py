@@ -11,6 +11,11 @@ for f in ['hearing_meta.json','hearing_meta_pre1945.json']:
     m=json.load(open(f'{H}/{f}')); meta+= (m if isinstance(m,list) else list(m.values()))
 links=pd.read_csv(f'{H}/hearing_crisis_links.csv',dtype=str)
 vol=links[links.title.str.contains('Executive Session',case=False,na=False)][['hearing_id','title','published','committee']].drop_duplicates('hearing_id')
+# Vols IX (1957) and X (1958) also appear as reprint records dated by publication year (1979, 1980); the same sessions are
+# already in hrg-1957/1958-for-0001, and the reprint dates mis-assign Congress and crises, so drop them. Non-SFRC
+# 'Executive Session' items (other committees, 1972/1985) are not part of the series either.
+DROP={'hrg-1979-for-0043','hrg-1980-for-0026','hrg-1972-oph-0040','hrg-1985-cst-0074','hrg-1985-sjs-0091'}
+vol=vol[~vol.hearing_id.isin(DROP)]
 ids=set(vol.hearing_id)
 cr=pd.read_csv('/mnt/project-files/csumf/CSUMF_Crises_v2.csv',dtype=str).drop_duplicates('crisno')
 cr['s']=pd.to_datetime(cr.start_date,errors='coerce'); cr['e']=pd.to_datetime(cr.end_date,errors='coerce')
