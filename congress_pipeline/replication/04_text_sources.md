@@ -207,3 +207,12 @@ statements, but leave stance classification for later.
   headlines (news/crisis_166/nyt_166_lawmaker_articles.csv). 10 article PDFs fetched in-page and OCR'd with tesseract 300 dpi
   (news/crisis_166/ocr/); 25 verbatim statements, 16 lawmakers, in nyt_166_statements.csv. ProQuest's robot check returned
   after 10 PDFs; scripted reading stopped there.
+
+## Pre-1993 bill text (2026-12-06)
+- 329 war-relevant crisis bills before the 103rd Congress (same WAR_RE subset). scripts/pq_billtext_browser.js re-runs each
+  crisis's bill search, opens each bill page in a hidden iframe (the 'BillText' tab call returns 500 unless the doc page
+  has fully loaded), reads billTextLinkItemList (version, pdfId), fetches each PDF via congresult:pdfevent and extracts the
+  text layer with ProQuest's pdf.js. 328 bills, 404 versions; results exported from IndexedDB pqbt as one JSON
+  (data/bill_text/in/pq_billtext.json); `python3 scripts/bill_text_pre1993_build.py` -> bills_all/bill_text/bill_text_pre1993.csv.gz.
+- Operational notes: big PDFs can freeze the tab (pdf.js), so PDFs >8 MB are skipped and a localStorage marker skips a PDF
+  that froze the tab on restart (none ended up skipped). Transient 500s cleared on re-runs.
