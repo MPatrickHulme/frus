@@ -38,6 +38,8 @@ _e = [load(f'{CP}/hearings_all/exec_sessions/{f}', ['n_turns', 'n_chars'], date_
       for f in ('exec_session_lawmaker_crisis.csv', 'exec6768_lawmaker_crisis.csv', 'exec5152_lawmaker_crisis.csv')]  # 1947-66 relinked + 1967-68 govinfo + 1951-52 missed volumes
 _e = [x for x in _e if x is not None]
 src['execsess'] = (pd.concat([x[0] for x in _e]).groupby(['crisno', 'icpsr'], as_index=False).sum(), pd.concat([x[1] for x in _e]))
+# unpublished committee hearings 1969-84 (scripts/unpub_hearings_add.py; mostly closed sessions). Added 2026-12-06.
+src['unpub'] = load(f'{CP}/hearings_all/unpublished/unpub_lawmaker_crisis.csv', ['n_hearings', 'n_turns', 'n_turns_crisis_term', 'n_turns_strong', 'n_chars'], prefix='unpub')
 src['cq'] = load(f'{CP}/cq_all/cq_lawmaker_crisis.csv', ['n_statements', 'n_statements_crisis_para', 'n_docs'], date_cols=(), prefix='cq')
 cos = f'{CP}/bills_all/pq_bill_lawmaker_crisis_all.csv'
 if os.path.exists(cos):

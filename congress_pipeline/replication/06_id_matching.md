@@ -82,3 +82,10 @@ Files: project files `congress_pipeline/audit/` (samples with hand judgments, fl
   counted every Soviet/Russia/China mention as a crisis mention. The second term is now ignored when it is Soviet,
   Russia(n), China/Chinese or Communist(s): 15 core links became related and 7 related became peripheral (17 queries).
   `rel_sample_judged.csv`.
+
+## Unpublished hearings 1969-84 (2026-12-06)
+Typed transcripts need a normaliser before parser v2.2 (numbered lines, colon labels read by OCR as s/i/t). Senate
+"Mr./Mrs./Ms." labels are dropped as witnesses/staff. Chair turns: "X presiding" (unique member) else the dominant
+resolved chair of that (sub)committee and Congress (>=75%). Shared surnames: dominant resolution in the same parent
+committee and year (>=90%, >=3 turns). Lawmaker turns matched 93.8% (parser alone 74.9%); 46-turn hand check all plausible.
+Script: scripts/unpub_hearings_add.py; README in project files hearings_all/unpublished/.

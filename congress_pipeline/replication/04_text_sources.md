@@ -171,6 +171,13 @@ statements, but leave stance classification for later.
 * Known limits: turn text capped at 8,000 characters (truncated flag); fuzzy matches are unverified beyond spot checks;
   committee chamber is taken from the ProQuest committee name, so joint committees fall back to the label title only.
 
+## Unpublished committee hearings 1969-1984 (2026-12-06; collection + turns; stance NOT coded)
+- 1,117 "Hearings Unpublished" records of SFRC, HFAC/HIR, SASC, HASC, SSCI (1969-84) not already in hearings_all;
+  text read in Chrome (scripts/unpub_hearings_browser.js), export sha256 1cd4792d...a6a3.
+- `python3 scripts/unpub_hearings_add.py <export> <outdir>`: transcript normaliser, parser v2.2, post-parse chair and
+  surname resolution, crisis links (search_match / window_topic with FRUS topic regex). Details and counts in project
+  files hearings_all/unpublished/README.md. 71,174 lawmaker turns, 93.8% matched; 478 crisis links, 44 crises.
+
 ## Bills, all crises: ProQuest Congressional bill profiles (collection only; direction/stance NOT coded)
 
 - Run 2026-12-06 in Michael's signed-in Chrome on congressional.proquest.com (UF subscription). In-page code: scripts/pq_bills_browser.js.
