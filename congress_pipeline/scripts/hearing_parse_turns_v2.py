@@ -9,6 +9,10 @@ Changes vs v1 (which matched 84% of turns):
 4. "The Chairman": resolved to the most recent chair named before the turn ("Present: Senator Humphrey (chairman)",
    "Present: Chairman Fulbright", "X (chairman) presiding"), else the roster line "NAME, State, Chairman" whose
    member sat in that Congress (reprints list later rosters too, which this filters out).
+5. v2.1 (2026-12-06): one OCR-aware fuzzy step (canon(), garbled()) with title-dependent cutoffs; replaces the
+   v2 loose 0.6 OCR step and the old 0.75 fuzzy step, which matched witnesses ("Mr. SECORD") to members ("Ford").
+   When the label names a state ("of New Jersey"), an OCR cutoff of 0.6 is used among that state's members. OCR "rr" is
+   tried as both "it" and "ft"; a fuzzy surname shared by several members is narrowed like an exact one.
 Usage: python3 scripts/hearing_parse_turns_v2.py OUT.csv.gz IN1.jsonl.gz [IN2 ...]   (lines: id, published, committee, text)
 """
 import csv, gzip, json, re, sys, difflib
@@ -36,6 +40,24 @@ CH_PAREN = re.compile(r"\b([A-Z][A-Za-z'\-]{2,})\s*,?\s*\((?:acting\s+|temporary
 CH_PRESENT = re.compile(r"Present:?[^.]{0,40}?\bChair(?:man|woman)\s+([A-Z][A-Za-z'\-]{2,})")
 CH_ROSTER = re.compile(r"(?:Hon\.|HON\.|HoN\.|Hov\.)?\s*([A-Z][A-Z.'\-]+(?:\s+[A-Z][A-Z.'\-]+)*?)(?:,\s*JR\.)?,\s*(?:[A-Z][a-z]+(?:\s[A-Z][a-z]+)?,\s*)?Chair(?:man|woman)\b")
 
+_CANON = str.maketrans({'g': 'o', 'q': 'o', '0': 'o', '1': 'i', 'l': 'i', '!': 'i', '|': 'i', '5': 's', '8': 'b'})
+def canon(x, label=False):
+    """OCR-normalised surname: letters OCR confuses (g/o, l/i, ii/h, rn/m, vv/w; rr/it on labels) mapped together."""
+    x = str(x).lower()
+    if label: x = x.replace('rr', 'it')
+    x = x.replace('ii', 'h').replace('rn', 'm').replace('vv', 'w').translate(_CANON)
+    return re.sub(r'[^a-z]', '', x)
+def canon_label(x):
+    """OCR-normalised label surname variants: OCR reads both "it" and "ft" as "rr" (SMrrH = Smith, TArr = Taft)."""
+    x = str(x)
+    return {canon(x.replace('rr', 'it'), label=False), canon(x.replace('rr', 'ft'), label=False), canon(x)}
+def garbled(raw):
+    """True when a label surname looks OCR-damaged: stray marks/digits, or lower-case letters among capitals."""
+    x = str(raw).strip('.,:;')
+    if re.search(r"[^A-Za-z'\-]", x): return True
+    core = re.sub(r"^(Mc|Mac|O'|D'|De|Di|Du|La|Le|Van|Von)", '', x)
+    return sum(ch.isupper() for ch in core) >= 2 and any(ch.islower() for ch in core)
+
 class Ctx:
     def __init__(s, text, cg, ch):
         s.text, s.cg, s.ch = text, cg, ch
@@ -52,30 +74,55 @@ class Ctx:
         st = ABBR2NAME.get(r.state_abbrev)
         if st and re.search(re.escape(sur) + r"(?:,\s*jr\.)?,?\s+(?:of\s+)?" + re.escape(st), s.low): return True
         return False
-    def match(s, sur, chamber, state=None, fuzzy=True):
-        key = (sur.upper(), chamber, state)
-        if key in s.cache: return s.cache[key]
-        pool = pool_for(s.cg, chamber)
-        n = _norm(sur)
-        cand = pool[pool.surname == n].drop_duplicates('icpsr')
-        how = 'surname+chamber'
+    def narrow(s, cand, state):
+        """Shrink a multi-member candidate set by the label's state, then by given-name/state evidence in the hearing."""
         if state and len(cand) > 1:
             ab = STATES.get(state.lower().strip())
             c2 = cand[cand.state_abbrev == ab] if ab else cand
-            if len(c2) >= 1: cand, how = c2, 'surname+state'
+            if len(c2) >= 1: return c2, 'state'
         if len(cand) > 1:
             c2 = cand[[s.evidence(r) for r in cand.itertuples()]]
-            if len(c2) == 1: cand, how = c2, 'surname+hearing_evidence'
-        if len(cand) == 0 and fuzzy and len(n) >= 4:
-            close = difflib.get_close_matches(n, sorted(s.present if chamber == s.ch else set(pool.surname)), n=2, cutoff=0.75)
-            if len(close) == 1 or (len(close) == 2 and difflib.SequenceMatcher(None, n, close[0]).ratio() - difflib.SequenceMatcher(None, n, close[1]).ratio() > 0.1):
-                cand = pool[pool.surname == close[0]].drop_duplicates('icpsr'); how = 'fuzzy_surname+chamber'
+            if len(c2) == 1: return c2, 'hearing_evidence'
+        return cand, ''
+    def match(s, sur, chamber, state=None, fuzzy=True, title=None):
+        key = (sur, chamber, state, title)
+        if key in s.cache: return s.cache[key]
+        pool = pool_for(s.cg, chamber)
+        n = _norm(sur); sur_c = n
+        cand = pool[pool.surname == n].drop_duplicates('icpsr')
+        cand, how = s.narrow(cand, state)
+        how = 'surname+' + (how or 'chamber')
+        if len(cand) == 0 and fuzzy and state and len(n) >= 3:
+            # "Senator SMrrH of New Jersey": the state narrows the pool to a few members, so a looser OCR cutoff is safe
+            ab = STATES.get(state.lower().strip())
+            ps = pool[pool.state_abbrev == ab].drop_duplicates('icpsr') if ab else pool.iloc[0:0]
+            if len(ps):
+                cls = canon_label(sur)
+                sc = sorted(((max(difflib.SequenceMatcher(None, cl, canon(r.surname)).ratio() for cl in cls), r.icpsr) for r in ps.itertuples()), reverse=True)
+                if sc[0][0] >= 0.6 and (len(sc) == 1 or sc[0][0] - sc[1][0] >= 0.15):
+                    cand, how = ps[ps.icpsr == sc[0][1]], 'ocr_fuzzy_state'
+        if len(cand) == 0 and fuzzy and len(n) >= 3 and not (title or '').startswith(('Mrs', 'Miss', 'Ms')):
+            # OCR-garbled label (v2.1): compare OCR-normalised forms of the label and of member surnames. Members whose
+            # surname is spelled correctly somewhere in this hearing are the candidates (whole chamber pool when the
+            # title names another chamber). "Senator"/"Representative"/"Chairman" labels need a score of 0.75; "Mr."
+            # labels are often witnesses, so a clean-looking "Mr." label must be identical after normalisation and a
+            # visibly garbled one (mixed case, digits, stray marks) needs 0.8; "Mrs."/"Miss"/"Ms." labels never fuzzy-match.
+            # A surname shared by several members is then narrowed like an exact match (state, evidence, propagation).
+            cls = canon_label(sur)
+            pres = s.present if chamber == s.ch else set(pool.surname)
+            sc = sorted(((max(difflib.SequenceMatcher(None, cl, canon(c)).ratio() for cl in cls), c) for c in pres), reverse=True)
+            member_title = (title or '') in ('Senator', 'Senators', 'Representative', 'Congressman', 'Congresswoman', 'Chairman', 'Chairwoman', 'The Chairman')
+            need = 0.75 if member_title else 0.8 if garbled(sur) else 1.0
+            if sc and sc[0][0] >= need and (len(sc) == 1 or sc[0][0] - sc[1][0] >= 0.1) and abs(len(sc[0][1]) - len(n)) <= 3:
+                sur_c = sc[0][1]
+                c2, sfx = s.narrow(pool[pool.surname == sur_c].drop_duplicates('icpsr'), state)
+                cand, how = c2, ('ocr_fuzzy_present' if chamber == s.ch else 'fuzzy_surname+chamber') + ('+' + sfx if sfx else '')
         if len(cand) == 1:
             x = cand.iloc[0]
             res = dict(icpsr=int(x.icpsr), lawmaker_matched=x.display, party=x.party, state=x.state_abbrev, chamber=x.chamber, match_method=how)
-            s.resolved.setdefault((n, chamber), set()).add(int(x.icpsr))
+            s.resolved.setdefault((x.surname, chamber), set()).add(int(x.icpsr))
         elif len(cand) > 1:
-            res = dict(match_method='ambiguous', match_note='; '.join(cand.display), _cands=set(cand.icpsr.astype(int)))
+            res = dict(match_method='ambiguous', match_note='; '.join(cand.display), _cands=set(cand.icpsr.astype(int)), _sur=sur_c)
         else:
             res = dict(match_method='none')
         s.cache[key] = res
@@ -123,13 +170,13 @@ def parse(h):
             prior = [c for c in chairs if c[0] < s_ and c[2] != 'roster']
             tries = ([prior[-1]] if prior else []) + roster[:1]
             for c in tries:
-                r = C.match(c[1], ch, None, fuzzy=False)
+                r = C.match(c[1], ch, None, fuzzy=False, title='The Chairman')
                 if r.get('icpsr'):
                     res = dict(r); res['match_method'] = 'chair_' + c[2]; name = c[1]; break
         else:
             sm = re.match(r"(.+?)\s+of\s+(.+)$", name)
             sur, st = (sm.group(1), sm.group(2)) if sm else (name, None)
-            res = C.match(sur.split()[-1], mch, st)
+            res = C.match(sur.split()[-1], mch, st, title=t)
         explicit = t in ('Senator', 'Senators', 'Representative', 'Congressman', 'Congresswoman')
         if not explicit and res['match_method'] == 'none' and t != 'The Chairman':
             continue
@@ -138,18 +185,17 @@ def parse(h):
                          lawmaker_matched=res.get('lawmaker_matched', ''), party=res.get('party', ''), state=res.get('state', ''),
                          chamber=res.get('chamber', mch or ''), match_method=res['match_method'] + ('' if explicit or t == 'The Chairman' else '_title_mr'),
                          match_note=res.get('match_note', ''), n_chars=len(body), truncated=int(len(body) > 8000),
-                         statement=re.sub(r"[ \t]+", " ", body[:8000]), _cands=res.get('_cands')))
-    # propagation pass: ambiguous turns take the member this hearing resolved that surname to, if unique among candidates
+                         statement=re.sub(r"[ \t]+", " ", body[:8000]), _cands=res.get('_cands'), _sur=res.get('_sur')))
+    # propagation pass: ambiguous turns take the member this hearing resolved that (canonical) surname to, if unique among candidates
     for r in rows:
         if r['icpsr'] == '' and r['_cands']:
-            n = _norm(r['label'].split()[-1] if ' of ' not in r['label'] else re.sub(r'\s+of\s+.*$', '', r['label']).split()[-1])
-            hit = C.resolved.get((n, r['chamber'] or ch), set()) & r['_cands']
+            hit = C.resolved.get((r['_sur'], r['chamber'] or ch), set()) & r['_cands']
             if len(hit) == 1:
                 ic = hit.pop(); x = C.pool if (r['chamber'] or ch) == ch else pool_for(cg, r['chamber'])
                 x = x[x.icpsr == ic].iloc[0]
                 r.update(icpsr=ic, lawmaker_matched=x.display, party=x.party, state=x.state_abbrev, chamber=x.chamber,
                          match_method=r['match_method'].replace('ambiguous', 'hearing_propagated'))
-    for r in rows: r.pop('_cands', None)
+    for r in rows: r.pop('_cands', None); r.pop('_sur', None)
     return rows
 
 if __name__ == '__main__':

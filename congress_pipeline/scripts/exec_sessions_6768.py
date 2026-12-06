@@ -7,7 +7,7 @@ Input data/exec6768/sfrc_exec_1967_68.json; output project files hearings_all/ex
 import json, re, glob, os, sys, pandas as pd
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent)); sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from hearing_parse_turns import parse
+from hearing_parse_turns_v2 import parse
 OUT = '/mnt/project-files/congress_pipeline/hearings_all/exec_sessions'
 M = '/mnt/project-files/frus_all/replication/mapping'
 d = json.load(open('data/exec6768/sfrc_exec_1967_68.json'))

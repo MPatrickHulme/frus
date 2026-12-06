@@ -138,10 +138,21 @@ statements, but leave stance classification for later.
   elsewhere in the same hearing; Mr./Ms. labels with no member of that name are treated as witnesses and dropped.
   Result: 1,177,471 lawmaker turns in 2,358 hearings; 83.6% matched to one ICPSR (70.0% exact surname, 13.7% fuzzy),
   7.2% ambiguous, 4.9% unmatched explicit Senator/Representative labels, 4.3% unresolved "The Chairman".
+* Matcher v2.1 (2026-12-06, `scripts/hearing_parse_turns_v2.py`, run with `scripts/hearing_v2_run.py` per text part, then
+  `scripts/hearing_v2_swap.py`): same turn rules, better ICPSR matching. (1) "of <State>" labels mapped to postal codes
+  (v1 never used the state); (2) shared surnames narrowed by given name or state next to the surname in the hearing;
+  (3) hearing-level propagation of a surname's unique resolution; (4) "The Chairman" resolved from "(chairman)" /
+  "Present: Chairman X" / roster lines; (5) one OCR-aware fuzzy step: label and member surnames normalised for OCR
+  confusions (g/o, l/i, ii/h, rn/m, vv/w, lower-case "rr" as "it" or "ft"), candidates = members whose surname is spelled
+  correctly elsewhere in the hearing; cutoff 0.75 for Senator/Representative/Chairman labels, 0.8 for visibly garbled
+  "Mr." labels, exact-after-normalisation for clean "Mr." labels (often witnesses), never for Mrs./Miss/Ms.; 0.6 inside
+  the label's state. v1's loose fuzzy step had matched witnesses to members (e.g. "Mr. SECORD" -> Ford, "Mr. LEGGE" ->
+  Blair Lee, "Mr. ANSELL" -> Haskell, 2,766 turns); those are gone. Result: 1,113,788 lawmaker turns, 92.1% matched to one
+  ICPSR (v1 83.6%). The v1 tables are kept as hearings_all/v1/hearing_lawmaker_crisis_v1.csv. Tables below are v2.1.
 * `hearing_statements_crisis.csv` joins every turn to each crisis whose search returned the hearing (1,490,873 rows)
   and flags `crisis_term_in_turn` (any crisis search word of 4+ letters in the turn).
 * `scripts/hearing_lawmaker_table.py` -> `hearing_lawmaker_crisis.csv`: one row per matched lawmaker per crisis
-  (15,436 rows; 2,961 lawmakers; 191 crises; 8,269 rows with at least one crisis-term turn). stance blank.
+  (v2.1: 15,333 rows; 2,935 lawmakers; 191 crises; 8,381 rows with at least one crisis-term turn; v1 had 15,436). stance blank.
 * Known limits: turn text capped at 8,000 characters (truncated flag); fuzzy matches are unverified beyond spot checks;
   committee chamber is taken from the ProQuest committee name, so joint committees fall back to the label title only.
 
@@ -181,12 +192,14 @@ statements, but leave stance classification for later.
 - SFRC "Executive Sessions ... (Historical Series)" 1947-66 and HFAC "Selected Executive Session Hearings" were already in
   hearings_all but linked only to crises named in the abstract. `python3 scripts/exec_sessions_relink.py` links each volume
   to every crisis whose window overlaps the volume's year, keeping lawmaker turns that match the crisis's FRUS topic regex.
-  Output project files hearings_all/exec_sessions/ (934 lawmaker-crisis pairs, 57 crises, 470 new). Candidate links, not coded.
+  Output project files hearings_all/exec_sessions/ (v2.1 turns: 925 lawmaker-crisis pairs, 45 crises, 452 new; SFRC turns 90.5%
+  matched, v1 75.1%). Candidate links, not coded.
 - Vols. XIX (1967, S. Prt. 110-20) and XX (1968, S. Prt. 111-23) were added 2026-12-06 from GPO HTML on govinfo
   (CPRT-110SPRT31436, CPRT-111SPRT34737; fetched in Chrome because the container cannot reach govinfo). Run
   `python3 scripts/exec_sessions_6768.py`: splits volumes into 154 dated sessions, parses 16,985 speaker turns
-  (15,487 matched to ICPSR) with hearing_parse_turns.parse, links turns to 1967-68 crises by FRUS topic_regex
-  (in_window flag by session date). Outputs hearings_all/exec_sessions/exec6768_* (143 lawmaker-crisis pairs, 6 crises).
+  (rerun with parser v2.1: 16,894 turns, 99.2% matched to ICPSR), links turns to 1967-68 crises by FRUS topic_regex
+  (in_window flag by session date). Outputs hearings_all/exec_sessions/exec6768_* (144 lawmaker-crisis pairs, 6 crises).
+- Vols. III pt 2 (1951) and IV (1952): scripts/exec_sessions_5152.py, parser v2.1, 15,832 turns, 92.3% matched, 35 pairs.
 
 ## Master table (2026-12-06)
 - `python3 scripts/master_build.py` outer-joins all per-source lawmaker-crisis tables on (crisno, icpsr); see
