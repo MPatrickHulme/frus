@@ -160,3 +160,19 @@ statements, but leave stance classification for later.
   they come from congress.gov (scripts/bills_all.py).
 - Caveat: matching is on title/summary/index terms, so older bills whose titles omit the country (e.g. 1979 Central America aid)
   are missed; the hit set is broad and includes non-force bills (aid, trade, claims). Direction is left blank.
+
+## Committee reports, all crises (ProQuest Congressional; collection + views parsing; stance NOT coded)
+
+- Search 2026-12-06: content type House and Senate Documents/Reports (hsd), crisis term in "Anywhere except full text",
+  year-between window years; 258 searches (search_log family=report_pq). 2,621 unique docs; 1,710 inside a crisis window (166 crises).
+- Text extracted for the 1,272 Reports (Documents skipped: 40 GB of mostly presidential messages/statistical volumes).
+- `python3 scripts/report_build.py`: views sections (MINORITY / ADDITIONAL / DISSENTING / INDIVIDUAL / SEPARATE / SUPPLEMENTAL
+  VIEWS headers), signers matched by surname (+ first name when shared) to Voteview members of that Congress and chamber.
+  Result: 226 reports with views, 723 sections, 1,630 signer rows (1,503 ICPSR, 127 ambiguous); report_lawmaker_crisis.csv
+  1,027 crisis x lawmaker rows, 68 crises, 442 lawmakers. Caveat: header regex also catches some table-of-contents lines
+  (63 sections < 1,500 chars); signature matching can miss members named only in the body.
+
+## Roll calls (Voteview) and other sources
+- scripts/votes_candidates_all.py: 903 candidate roll calls, 130 crises (230 already tagged); `confirmed` blank for Michael.
+- Tweets (scripts/tweets_all.py) and press releases (scripts/press_all.py, Congress Press) were collected/partly downloaded,
+  then parked: Quorum_crises_wide.csv already holds both for 1993+.

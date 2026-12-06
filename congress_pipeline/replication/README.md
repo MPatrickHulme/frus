@@ -63,3 +63,8 @@ Outputs are copied to project files congress_pipeline/hearings_all/ (hearing tex
 ### Bills (congress.gov, 1973+, adds cosponsors)
 1. `python3 scripts/bills_all.py list` (page cache in data/congressgov/pages; key in data/.congress_key, never committed)
 2. `python3 scripts/bills_all.py build` (patterns: keywords/bill_patterns_all.csv)
+### Committee reports
+1. Chrome: scripts/report_browser.js (search + pdf.js extraction) -> pq_reports_search.json, report_text_c00..03.jsonl.gz
+2. Build links/search log (inline in commit c2d3c58 notes; pq_report_crisis_links.csv), then `python3 scripts/report_build.py`.
+### Roll-call candidates
+`python3 scripts/votes_candidates_all.py`
