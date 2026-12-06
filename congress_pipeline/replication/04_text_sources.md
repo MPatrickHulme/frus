@@ -176,3 +176,22 @@ statements, but leave stance classification for later.
 - scripts/votes_candidates_all.py: 903 candidate roll calls, 130 crises (230 already tagged); `confirmed` blank for Michael.
 - Tweets (scripts/tweets_all.py) and press releases (scripts/press_all.py, Congress Press) were collected/partly downloaded,
   then parked: Quorum_crises_wide.csv already holds both for 1993+.
+
+## Executive-session compilations re-linked (2026-12-06)
+- SFRC "Executive Sessions ... (Historical Series)" 1947-66 and HFAC "Selected Executive Session Hearings" were already in
+  hearings_all but linked only to crises named in the abstract. `python3 scripts/exec_sessions_relink.py` links each volume
+  to every crisis whose window overlaps the volume's year, keeping lawmaker turns that match the crisis's FRUS topic regex.
+  Output project files hearings_all/exec_sessions/ (934 lawmaker-crisis pairs, 57 crises, 470 new). Candidate links, not coded.
+- ProQuest Congressional has 41 hits for the series (38 hearings + 2 committee prints, vols. XIX-XX for 1967-68 published
+  2006-2010 as committee prints, not yet in hearings_all).
+
+## Cosponsors from ProQuest bill pages (2026-12-06, running)
+- scripts/pq_cosponsors_browser.js re-runs the 161 bill-profile searches with hits, opens each hit (viewitemevent) and reads
+  the BillSponsors tab via the doc view's getdocumentevent (JSON with bioguide ids). One current document per session, so
+  strictly sequential; results in IndexedDB pqcos on congressional.proquest.com, exported later.
+
+## NYT, crisis 166 only (manual, 2026-12-06)
+- One hand search in ProQuest Historical Newspapers (search_log family news_nyt), 221 hits; 23 lawmaker articles listed from
+  headlines (news/crisis_166/nyt_166_lawmaker_articles.csv). 10 article PDFs fetched in-page and OCR'd with tesseract 300 dpi
+  (news/crisis_166/ocr/); 25 verbatim statements, 16 lawmakers, in nyt_166_statements.csv. ProQuest's robot check returned
+  after 10 PDFs; scripted reading stopped there.
