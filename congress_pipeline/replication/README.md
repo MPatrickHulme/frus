@@ -56,3 +56,10 @@ of github.com/MPatrickHulme/frus (copy: `pipeline_code.tgz`). Outputs:
 4. `python scripts/hearing_parse_turns.py`
 5. `python scripts/hearing_lawmaker_table.py`
 Outputs are copied to project files congress_pipeline/hearings_all/ (hearing text split in 4 gzip parts).
+
+### Bills (ProQuest Congressional, all crises)
+1. In Chrome on congressional.proquest.com: scripts/pq_bills_browser.js (BQ built from hearing queries), export pq_bills_all.json.
+2. `python3 scripts/pq_bills_build.py` -> data/pq_bills/pq_bill_crisis_measures.csv, pq_bill_lawmaker_crisis.csv, pq_bill_search_log_rows.csv.
+### Bills (congress.gov, 1973+, adds cosponsors)
+1. `python3 scripts/bills_all.py list` (page cache in data/congressgov/pages; key in data/.congress_key, never committed)
+2. `python3 scripts/bills_all.py build` (patterns: keywords/bill_patterns_all.csv)

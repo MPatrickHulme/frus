@@ -144,3 +144,19 @@ statements, but leave stance classification for later.
   (15,436 rows; 2,961 lawmakers; 191 crises; 8,269 rows with at least one crisis-term turn). stance blank.
 * Known limits: turn text capped at 8,000 characters (truncated flag); fuzzy matches are unverified beyond spot checks;
   committee chamber is taken from the ProQuest committee name, so joint committees fall back to the label title only.
+
+## Bills, all crises: ProQuest Congressional bill profiles (collection only; direction/stance NOT coded)
+
+- Run 2026-12-06 in Michael's signed-in Chrome on congressional.proquest.com (UF subscription). In-page code: scripts/pq_bills_browser.js.
+- Search: advanced search, content type "Bills and Laws", document type "Bill Profile" only; query = the crisis term used for hearings
+  (data/hearing_scan/queries.json + queries_pre1945.json) in "Anywhere except full text"; date = year-between window years.
+  258 searches (one per crisis), 4 at a time, every result page fetched at 100/page. Each search is a row in search_log.csv (family=bill_pq).
+  A search with no hits returns no result set (81 crises, logged hits=0).
+- Raw export: pq_bills_all.json (sha256 in project files bills_all/pq_bills_all.sha256).
+- Build: `python3 scripts/pq_bills_build.py` keeps bill profiles introduced inside the crisis window (start-60d..end+60d), maps the
+  sponsor's bioguide id + Congress to ICPSR via Voteview HSall_members.
+- Result: 3,901 crisis x bill rows, 161 crises (1,616 rows / 53 crises before 1973, back to the 1890s); 3,655 sponsor ICPSR matches;
+  pq_bill_lawmaker_crisis.csv 2,287 crisis x sponsor rows, 1,209 lawmakers. Cosponsors are not in the result list; for 1973+
+  they come from congress.gov (scripts/bills_all.py).
+- Caveat: matching is on title/summary/index terms, so older bills whose titles omit the country (e.g. 1979 Central America aid)
+  are missed; the hit set is broad and includes non-force bills (aid, trade, claims). Direction is left blank.
