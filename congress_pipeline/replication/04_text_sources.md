@@ -113,3 +113,34 @@ statements, but leave stance classification for later.
     before analysis.
   - Only the top 30 results per crisis are taken.
   - Bare surname references are matched only after a full roster mention in the same article.
+
+## Hearings, all crises (collection + speaker-turn parsing; stance NOT coded) — 2026-12-05/06
+
+* Queries: `scripts/hearing_queries.py` -> `data/hearing_scan/queries.json` (229 crises from 1945 on: the CQ terms,
+  plus H_OVERRIDES for post-2010 crises). The 29 pre-1945 crises were added later with hand-written terms in
+  `queries_pre1945.json` (e.g. 'battleship Maine', 'lend-lease', 'neutrality', 'national defense').
+* Search (Chrome, signed in through UF, congressional.proquest.com): POST
+  `/congressional/search/advanced/advanced.advsearchbox.advsearchform` with hrg=on, field
+  all-fields-except-full-text, multiDateRange=year-between over the window years; then all result pages at 100/page via
+  the page's own `Base.Methods.getData` (code in `scripts/hearing_browser_extract.js`). Zero-hit searches were re-run
+  once with a broader term; both are logged in search_log.csv.
+* Result: 1945+ searches: 225 of 229 crises returned hearings (2,593 hearings; 2,171 with PDFs; the rest are listed
+  without a PDF). Pre-1945: 17 of 29 crises returned hearings (272, all with PDFs). Links: `hearing_crisis_links.csv`
+  (3,390 crisis x hearing rows). Matches are keyword + years, so some links are loose; see crisis_term_in_turn.
+* Text: each PDF was opened with ProQuest's own pdf.js 4.5.136 in the browser (text layer, no re-OCR), 9-13 tabs in
+  parallel, results held in IndexedDB and exported as 20 gzip JSONL chunks (sha256 in `hearing_text_exports.sha256`).
+  2,443 hearings, 0 errors. `scripts/hearing_build_text.py` drops ProQuest's duplicate split PDFs (the whole-hearing
+  file `_from_1_to_N.pdf` is kept when present) -> `hearing_text.jsonl` (1.89 billion characters) and
+  `hearing_text_files.csv`.
+* Turns: `scripts/hearing_parse_turns.py` (rules in its header). Speaker labels (Senator/Representative/Mr./Mrs./
+  Chairman X., The CHAIRMAN.) start a turn; members matched to Voteview for the hearing date's Congress and the
+  committee's chamber; OCR-garbled surnames fuzzy-matched only against members whose surname is spelled correctly
+  elsewhere in the same hearing; Mr./Ms. labels with no member of that name are treated as witnesses and dropped.
+  Result: 1,177,471 lawmaker turns in 2,358 hearings; 83.6% matched to one ICPSR (70.0% exact surname, 13.7% fuzzy),
+  7.2% ambiguous, 4.9% unmatched explicit Senator/Representative labels, 4.3% unresolved "The Chairman".
+* `hearing_statements_crisis.csv` joins every turn to each crisis whose search returned the hearing (1,490,873 rows)
+  and flags `crisis_term_in_turn` (any crisis search word of 4+ letters in the turn).
+* `scripts/hearing_lawmaker_table.py` -> `hearing_lawmaker_crisis.csv`: one row per matched lawmaker per crisis
+  (15,436 rows; 2,961 lawmakers; 191 crises; 8,269 rows with at least one crisis-term turn). stance blank.
+* Known limits: turn text capped at 8,000 characters (truncated flag); fuzzy matches are unverified beyond spot checks;
+  committee chamber is taken from the ProQuest committee name, so joint committees fall back to the label title only.

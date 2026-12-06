@@ -46,3 +46,13 @@ of github.com/MPatrickHulme/frus (copy: `pipeline_code.tgz`). Outputs:
 3. `python -I scripts/cq_build_tables.py data/cq_scan/in/cq_bundle_all.json data/cq_scan`
 4. `python scripts/cq_parse_statements.py data/cq_scan`
 5. `python scripts/cq_lawmaker_table.py data/cq_scan`
+
+### Hearings, all crises (no stance coding)
+1. `python scripts/hearing_queries.py` writes data/hearing_scan/queries.json (pre-1945 terms: queries_pre1945.json)
+2. In Chrome on a signed-in congressional.proquest.com results page, run the search and worker code in
+   `scripts/hearing_browser_extract.js` (search -> HPARTS -> HWORKER+HMOVER per tab -> HEXPORTER per new tab);
+   save hearing_search_all.json, hearing_search_pre1945.json and hearing_text_c00..c19.jsonl.gz to data/hearing_scan/in/
+3. `python scripts/hearing_build_text.py`
+4. `python scripts/hearing_parse_turns.py`
+5. `python scripts/hearing_lawmaker_table.py`
+Outputs are copied to project files congress_pipeline/hearings_all/ (hearing text split in 4 gzip parts).

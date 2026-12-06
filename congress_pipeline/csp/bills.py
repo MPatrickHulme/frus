@@ -41,9 +41,12 @@ def _key():
 
 def _get(url, **params):
     params.update(api_key=_key(), format="json")
-    for attempt in range(4):
-        r = requests.get(url, params=params, timeout=60)
-        if r.status_code == 429:
+    for attempt in range(6):
+        try:
+            r = requests.get(url, params=params, timeout=90)
+        except (requests.Timeout, requests.ConnectionError):
+            time.sleep(15 * (attempt + 1)); continue
+        if r.status_code in (429, 500, 502, 503, 504):
             time.sleep(10 * (attempt + 1)); continue
         r.raise_for_status()
         return r.json()
