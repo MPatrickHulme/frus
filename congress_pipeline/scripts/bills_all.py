@@ -75,7 +75,12 @@ def step_list():
     from csp import config
     def page(args):
         c, t, off = args
-        d = bills._get(f"{bills.API}/bill/{c}/{t}", limit=250, offset=off)
+        pc = config.DATA_DIR / "congressgov" / "pages" / f"{c}_{t}_{off}.json"   # page cache so a restart resumes
+        if pc.exists():
+            d = json.loads(pc.read_text())
+        else:
+            d = bills._get(f"{bills.API}/bill/{c}/{t}", limit=250, offset=off)
+            pc.parent.mkdir(parents=True, exist_ok=True); pc.write_text(json.dumps(d))
         return [{"congress": c, "type": t, "number": b["number"], "title": b.get("title", ""), "introduced": b.get("introducedDate", "")} for b in d.get("bills", [])], d["pagination"]["count"]
     todo = [c for c in range(FIRST, LAST + 1) if not (config.DATA_DIR / "congressgov" / f"bills_{c}.json").exists()]
     with ThreadPoolExecutor(16) as ex:
