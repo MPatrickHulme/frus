@@ -98,6 +98,16 @@ for c in ('first_date', 'last_date'):
 D = D.groupby(['crisno', 'icpsr']).agg(first_date=('first_date', 'min'), last_date=('last_date', 'max')).reset_index()
 m = m.merge(D, on=['crisno', 'icpsr'], how='left')
 
+# hearing relevance (scripts/hearing_relevance.py): counts restricted to core / core+related hearings. Not a separate
+# source (no has_ flag), so n_sources is unchanged. Added 2026-12-06.
+hr = f'{CP}/hearings_all/hearing_lawmaker_crisis_relevance.csv'
+if os.path.exists(hr):
+    H = pd.read_csv(hr)
+    H = H.rename(columns={c: f'hearing_{c}' for c in H if c not in ('crisno', 'icpsr')})
+    m = m.merge(H, on=['crisno', 'icpsr'], how='left')
+    hc2 = [c for c in H if c.startswith('hearing_')]
+    m[hc2] = m[hc2].fillna(0).astype(int)
+
 # names / crisis labels
 mem = pd.read_csv(f'{CP}/replication/inputs/HSall_members.csv', low_memory=False) if os.path.exists(f'{CP}/replication/inputs/HSall_members.csv') else pd.read_csv(f'{R}/frus_all/replication/inputs/HSall_members.csv', low_memory=False)
 mem = mem.sort_values('congress').groupby('icpsr').agg(bioname=('bioname', 'last'), bioguide_id=('bioguide_id', 'last'), party_code=('party_code', 'last'), state_abbrev=('state_abbrev', 'last')).reset_index()
