@@ -114,6 +114,21 @@ statements, but leave stance classification for later.
   - Only the top 30 results per crisis are taken.
   - Bare surname references are matched only after a full roster mention in the same article.
 
+### CQ Almanac, the five pilot crises (2026-12-06)
+* The all-crises query list skipped 196, 10104, 210, 213 and 10121 because they had hand-coded pilot rows. The same search
+  was run for them on 2026-12-06: `scripts/cq_add_pilots.py` (docstring has the in-page method). Queries: 196 Cuba (1962-63),
+  10104 Lebanon (1983-84), 210 Viet Nam (1964), 213 Viet Nam (1964-65), 10121 Viet Nam (1965). "Viet Nam" is CQ's 1960s
+  spelling ("Vietnam" finds 6 results in 1964 vs 20, and 1 in 1965 vs 58).
+* The results page now links each hit through javascript:popupDocLink(...); the doc id is the first cell ("Select <id>").
+* Same selection rule: 140 result rows, 128 crisis-article links, 99 articles (57 new, 42 already collected for other crises).
+  Raw bundle data/cq_scan/in/cq_pilots_bundle.json (sha256 ca3b2d24...9808), not committed.
+* Rerun of cq_parse_statements.py and cq_lawmaker_table.py: rows for all other crises are identical. 867 new article-level
+  statement rows (98.9% matched to ICPSR); 560 new lawmaker-crisis rows (10104: 140, 10121: 113, 196: 132, 210: 64, 213: 111).
+  Stance left blank, as for the other crises; the coded pilot rows stay in the master's pilot_ columns.
+* 2011-2020 volumes: rechecked 2026-12-06 18:25 UTC. The search form lists 66 volumes (1945-2010), a search over all
+  sources finds nothing after 2010, and a 2017 article opens as a preview only. Sage's landing page says 1945-2020 for the
+  product, but UF's licence stops at 2010.
+
 ## Hearings, all crises (collection + speaker-turn parsing; stance NOT coded) — 2026-12-05/06
 
 * Queries: `scripts/hearing_queries.py` -> `data/hearing_scan/queries.json` (229 crises from 1945 on: the CQ terms,
