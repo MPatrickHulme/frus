@@ -13,15 +13,9 @@ d = pd.read_csv(cy)
 s = pd.read_csv(cs)
 BLUE = '#1f5fbf'; TRACK = '#e6e9ef'; GRID = '#d5d9e0'; TXT = '#1a1a1a'; MUTED = '#5f6672'
 X0, X1 = 1870, 2027
-groups = [('CSUMF masters (crisis + war windows)', 'From the CSUMF masters (documents inside crisis and war windows only)'),
-          ('Collected in this project', 'Collected in this project (items linked to a CSUMF crisis)')]
-rows = []
-for g, title in groups:
-    rows.append(('header', title))
-    for r in s[s.group == g].itertuples():
-        rows.append(('row', r))
+rows = [('row', r) for r in s.sort_values(['first', 'last'], ascending=[True, False]).itertuples()]
 n = len(rows)
-fig_h = 0.27 * n + 2.0
+fig_h = 0.27 * n + 1.8
 fig = plt.figure(figsize=(13, fig_h))
 ax = fig.add_axes([0.25, 0.6 / fig_h, 0.56, 1 - 1.75 / fig_h])
 ax.set_xlim(X0, X1); ax.set_ylim(n, 0)
@@ -44,8 +38,8 @@ for i, (kind, r) in enumerate(rows):
     ax.text(-0.01, i + 0.5, r.medium, transform=ax.get_yaxis_transform(), ha='right', va='center', fontsize=8.5, color=TXT)
     ax.text(1.01, i + 0.5, f'{r.first}–{r.last}  ·  {r.total:,} {r.unit}', transform=ax.get_yaxis_transform(), ha='left', va='center', fontsize=7.5, color=MUTED)
 fig.text(0.02, 1 - 0.32 / fig_h, 'Coverage of congressional sources by year', fontsize=14, color=TXT, va='top')
-fig.text(0.02, 1 - 0.62 / fig_h, 'Shade = items that year on a log scale relative to that medium\'s busiest year; grey = inside the span, no items that year. '
-         'Masters hold only documents inside CSUMF crisis/war windows, so gaps there are years with no window.', fontsize=8, color=MUTED, va='top')
+fig.text(0.02, 1 - 0.62 / fig_h, 'Shade = items that year on a log scale relative to that medium\'s busiest year; grey = inside the span, no items that year.\n'
+         'All media in one list, ordered by first year. CR, Quorum and CR-corpus tweet rows come from the CSUMF masters, which hold only documents inside crisis/war windows.', fontsize=8, color=MUTED, va='top')
 fig.text(0.02, 0.18 / fig_h, 'Sources: CSUMF_WARS_RELEASE 01_masters (CR/Quorum crises + wars, by document_type); project files congress_pipeline/coverage/. '
          'CR masters end 2022; Quorum floor statements continue floor speech 1995–2026.', fontsize=7, color=MUTED)
 fig.savefig(out)
