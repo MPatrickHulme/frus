@@ -50,6 +50,36 @@ crf = f'{CP}/master/inputs/cr_quorum_lawmaker_crisis.csv'
 if os.path.exists(crf):
     src['floor'] = load(crf, ['n_speeches_cr', 'n_docs_quorum', 'n_relevant_cr_quorum', 'n_support_csumf', 'n_oppose_csumf', 'n_mixed_csumf'], prefix='floor')
 
+# pilot crises (196, 10104, 210, 213, 10121): skipped by the all-crises query lists, so their coded pilot rows are
+# folded in here (statements only; their roll calls are already in all_rollcall_positions). Added 2026-12-06.
+def pilot_rows():
+    parts = []
+    p = f'{R}/cmc_pilot/cmc_full/cmc_full_positions.csv'
+    if os.path.exists(p):
+        d = pd.read_csv(p, low_memory=False)
+        d = d[(d.in_scope == True) & (d.medium != 'VOTE')].copy(); d['crisno'] = 196
+        d['family'] = d.medium.str.lower().map({'archive_memo': 'memo'}).fillna(d.medium.str.lower())
+        parts.append(d)
+    for p in (f'{R}/vietnam_6465/vn_merged_lawmaker_positions.csv', f'{CP}/10104_lawmaker_positions.csv'):
+        if os.path.exists(p):
+            d = pd.read_csv(p, low_memory=False)
+            d = d[d.source_family != 'rollcall'].copy()
+            d['family'] = d.source_family.replace({'newspaper': 'news'})
+            parts.append(d)
+    if not parts: return None
+    d = pd.concat(parts, ignore_index=True)
+    d = d[d.icpsr.notna() & (d.icpsr.astype(str).str.strip() != '')].copy()
+    d['icpsr'] = d.icpsr.astype(float).astype(int); d['crisno'] = d.crisno.astype(int)
+    g = d.groupby(['crisno', 'icpsr'])
+    t = g.size().rename('pilot_n_rows').to_frame()
+    for st in ('hawk', 'supports_admin', 'dove'):
+        t[f'pilot_n_{st}'] = g.stance.apply(lambda s, st=st: (s == st).sum())
+    fam = d.pivot_table(index=['crisno', 'icpsr'], columns='family', values='stance', aggfunc='size', fill_value=0).add_prefix('pilot_n_')
+    t = t.join(fam).reset_index()
+    dd = g.date.agg(first_date='min', last_date='max').reset_index()
+    return t, dd
+src['pilot'] = pilot_rows()
+
 m = None; dates = []
 for k, v in src.items():
     if v is None: continue
