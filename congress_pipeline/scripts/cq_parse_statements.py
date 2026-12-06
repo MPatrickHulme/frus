@@ -78,6 +78,18 @@ def match_member(r, yr):
             if len(c2) >= 1: cand = c2
         if len(cand) == 1:
             x = cand.iloc[0]
+            # audit fix (2026-12-06): CQ sometimes misprints the state ("Robert C. Byrd, D-Va."). If the printed first
+            # initial fits none of the matched member's given names, and exactly one same-surname member of that
+            # Congress has a given name with that initial, take that member instead.
+            ini = toks[0][0].lower() if len(toks) > 1 else ''
+            gnames = [g[0] for g in re.findall(r"[A-Za-z]+", str(x.given).lower())]
+            if ini and ini not in gnames:
+                alt = m[m.congress.isin(cgs) & m.surname.isin(surs)].drop_duplicates('icpsr')
+                alt = alt[alt.given.str.lower().str.findall(r"[a-z]+").map(lambda gs: any(g[0] == ini for g in gs))]
+                if len(alt) == 1:
+                    x = alt.iloc[0]
+                    return {'icpsr': int(x.icpsr), 'lawmaker_matched': x.display, 'chamber': x.chamber, 'state': x.state_abbrev,
+                            'match_method': 'surname+given_state_misprint' + step}
             return {'icpsr': int(x.icpsr), 'lawmaker_matched': x.display, 'chamber': x.chamber, 'state': x.state_abbrev,
                     'match_method': 'surname+state' + step}
         if len(cand) > 1:

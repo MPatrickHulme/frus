@@ -13,6 +13,10 @@ Changes vs v1 (which matched 84% of turns):
    v2 loose 0.6 OCR step and the old 0.75 fuzzy step, which matched witnesses ("Mr. SECORD") to members ("Ford").
    When the label names a state ("of New Jersey"), an OCR cutoff of 0.6 is used among that state's members. OCR "rr" is
    tried as both "it" and "ft"; a fuzzy surname shared by several members is narrowed like an exact one.
+6. v2.2 (2026-12-06, matching audit): witness labels ("Secretary RUSK.", "General WHEELER.", "Dr. FOSTER.") and member
+   labels behind OCR junk ("-- Chairman PROXMIRE.") are turn boundaries. They end the previous turn but open no lawmaker
+   turn. v2.1 only split on member titles and "Mr./Mrs.", so 23% of lawmaker turns ran on into the witness's answer
+   (25% of lawmaker-turn characters were witness text). ICPSR matching is unchanged.
 Usage: python3 scripts/hearing_parse_turns_v2.py OUT.csv.gz IN1.jsonl.gz [IN2 ...]   (lines: id, published, committee, text)
 """
 import csv, gzip, json, re, sys, difflib
@@ -35,6 +39,22 @@ def pool_for(cg, ch):
     p = p[p.chamber == ch] if ch else p
     _PC[(cg, ch)] = p
     return p
+
+# v2.2 boundary-only labels: title + surname set in capitals (OCR may mix case) + period, at line start after optional
+# OCR junk. capsish() keeps in-speech mentions in normal case ("ask General Taylor.") from cutting a turn.
+BTITLES = (r"Mr|Mrs|Ms|Miss|Dr|Doctor|General|Gen|Admiral|Adm|Secretary|Colonel|Col|Captain|Capt|Commander|Comdr|Cmdr|Major|Maj|"
+           r"Ambassador|Senator|Representative|Chairman|Chairwoman|Judge|Governor|Gov|Lieutenant|Lt|Sergeant|Sgt|Professor|Prof|"
+           r"Father|Rabbi|Bishop|Reverend|Rev|Mayor|Justice|Attorney|Commissioner|Director|Undersecretary|Under Secretary|"
+           r"Assistant Secretary|Deputy Secretary")
+BOUND = re.compile(r"^[ \t\"'\u201c\u201d\u2018\u2019\-\u2013\u2014.,:;*_|~]*(?P<lab>(?:(?:" + BTITLES +
+                   r")\.?\s+(?:[A-Z]\.\s*)?(?P<n>(?:Mc|Mac|O'|De|Di|La|Van |St\. )?[A-Z][A-Za-z'\-]{2,}(?:\s+of\s+[A-Z][a-z]+(?:\s[A-Z][a-z]+)?)?)"
+                   r"|The\s+(?:CHAIRMAN|CHAIRWOMAN|PRESIDING OFFICER))\s?\.\s)", re.M)
+def capsish(n):
+    n = n.split(' of ')[0]
+    for p in ("Mc", "Mac", "O'", "De", "Di", "La", "Van ", "St. "):
+        if n.startswith(p) and len(n) > len(p) + 2: n = n[len(p):]; break
+    L = [c for c in n if c.isalpha()]
+    return len(L) >= 3 and sum(c.isupper() for c in L) / len(L) >= 0.6
 
 CH_PAREN = re.compile(r"\b([A-Z][A-Za-z'\-]{2,})\s*,?\s*\((?:acting\s+|temporary\s+)?(?:sub)?(?:committee\s+)?chair(?:man|woman)[^)]{0,30}\)")
 CH_PRESENT = re.compile(r"Present:?[^.]{0,40}?\bChair(?:man|woman)\s+([A-Z][A-Za-z'\-]{2,})")
@@ -156,10 +176,20 @@ def parse(h):
         marks.append((m.start(), m.end(), 'The Chairman', ''))
     marks.sort()
     import bisect
+    # v2.2: boundary-only marks for witness labels and junk-prefixed member labels not already covered by a label
+    starts = [a for a, _, _, _ in marks]; ends = [b for _, b, _, _ in marks]
+    extra = []
+    for m in BOUND.finditer(text):
+        if m.group('n') and not capsish(m.group('n')): continue
+        s0 = m.start('lab'); i = bisect.bisect_right(starts, s0) - 1
+        if i >= 0 and ends[i] > s0: continue
+        extra.append((s0, m.end(), 'BOUNDARY', ''))
+    if extra: marks = sorted(marks + extra)
     ff = [m.start() for m in re.finditer('\f', text)]
     rows = []
     for i, (s_, e, t, name) in enumerate(marks):
         end = marks[i + 1][0] if i + 1 < len(marks) else min(len(text), e + 8000)
+        if t == 'BOUNDARY': continue
         body = text[e:end].strip()
         if not body: continue
         if t in ('Senator', 'Senators'): mch = 'Senate'

@@ -55,7 +55,14 @@ FORCE = re.compile(r'\b(troops?|military|armed forces|use of force|by force|forc
                    r'declaration of war|act of war|shooting war)\b', re.I)
 COMMITTEE = re.compile(r'Foreign Relations|Foreign Affairs|International Relations|Armed Services|Intelligence|Defense|Military|National Security|Foreign Operations', re.I)
 DEFTITLE = re.compile(r'Defense|Military|Foreign Operations|Foreign Assistance|Mutual Security|Foreign Aid|Armed Forces|War Department|Navy|Army', re.I)
-OFFTOPIC = re.compile(r'Judiciary|Un-American|Internal Security|Agriculture|Finance|Banking|Interstate|Commerce|Immigration|Post Office|Education|Labor|Public Works|Interior|Ways and Means|Merchant Marine|District of Columbia|Veterans', re.I)
+OFFTOPIC = re.compile(r'Judiciary|Un-American|Internal Security|Agriculture|Finance|Banking|Interstate|Commerce|Immigration|Post Office|Education|Labor|Public Works|Interior|Ways and Means|Merchant Marine|District of Columbia|Veterans|Public Buildings|Pensions|Indian Affairs|Claims|Financial Services', re.I)
+# hearings of commissions (US-China Economic and Security Review, Wartime Contracting, Merchant Marine): no committee, no lawmakers
+COMMISSION = re.compile(r'^hrg-\d{4}-(esr|cwc|mmc)-')
+def parent(c):
+    """Full committee of a 'Subcommittee on X. Committee on Y. House' string."""
+    segs = [x.strip() for x in str(c).split('.') if x.strip()]
+    full = [x for x in segs if re.match(r'(Permanent |Special |Select |Joint )*(Select )?Committee', x)]
+    return full[-1] if full else str(c)
 
 
 def topic_of(q):
@@ -142,7 +149,11 @@ if __name__ == '__main__':
     D['days_out'] = ((s0 - D.date).dt.days.clip(lower=0) + (D.date - s1).dt.days.clip(lower=0)).fillna(9999).astype(int)
     D['title_hit'] = [bool(topic_regex(q)[1].search(f'{t} {s}')) for q, t, s in zip(D['query'], D.title.fillna(''), D.summary.fillna(''))]
     D['committee_hit'] = D.committee.fillna('').str.contains(COMMITTEE) | (D.committee.fillna('').str.contains('Appropriations') & D.title.fillna('').str.contains(DEFTITLE))
-    D['offtopic_committee'] = D.committee.fillna('').str.contains(OFFTOPIC) & ~D.committee_hit
+    # audit fix (2026-12-06): an off-topic full committee wins over a subcommittee name ("Subcommittee on National Security,
+    # Illicit Finance ... Committee on Financial Services")
+    par = D.committee.fillna('').map(parent)
+    D['offtopic_committee'] = (D.committee.fillna('').str.contains(OFFTOPIC) & ~D.committee_hit) | (par.str.contains(OFFTOPIC) & ~par.str.contains(COMMITTEE))
+    D.loc[D.offtopic_committee, 'committee_hit'] = False
     D['cooc_share'] = (D.n_cooc.fillna(0) / D.n_topic.fillna(0).clip(lower=1)).round(2)
     for c in ('chars', 'n_topic', 'n_cooc'):
         D[c] = D[c].fillna(0).astype(int)
@@ -151,7 +162,9 @@ if __name__ == '__main__':
     D['relevance'] = D.apply(classify, axis=1)
     D['basis'] = 'text'
     D.loc[D.no_text, 'basis'] = 'title_only (no text extracted)'
-    D.loc[D.no_text, 'relevance'] = D.loc[D.no_text].apply(lambda r: 'core' if r.title_hit and r.committee_hit and r.days_out <= 365 else 'unscored_no_text', axis=1)
+    D.loc[D.no_text, 'relevance'] = D.loc[D.no_text].apply(lambda r: 'core' if r.title_hit and r.committee_hit and not r.offtopic_committee and r.days_out <= 365 else 'unscored_no_text', axis=1)
+    com = D.hearing_id.str.match(COMMISSION) & D.committee.isna()
+    D.loc[com, 'relevance'] = 'not_congressional'; D.loc[com, 'basis'] = 'commission hearing (no lawmakers)'
     cols = ['crisno', 'crisname', 'hearing_id', 'query', 'topic', 'title', 'date', 'committee', 'subtype', 'relevance', 'title_hit',
             'committee_hit', 'offtopic_committee', 'days_out', 'chars', 'n_topic', 'density', 'n_cooc', 'cooc_share', 'basis', 'summary']
     D[cols].sort_values(['crisno', 'relevance', 'n_cooc'], ascending=[True, True, False]).to_csv(OUT, index=False)
