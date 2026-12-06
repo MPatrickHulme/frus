@@ -182,8 +182,16 @@ statements, but leave stance classification for later.
   hearings_all but linked only to crises named in the abstract. `python3 scripts/exec_sessions_relink.py` links each volume
   to every crisis whose window overlaps the volume's year, keeping lawmaker turns that match the crisis's FRUS topic regex.
   Output project files hearings_all/exec_sessions/ (934 lawmaker-crisis pairs, 57 crises, 470 new). Candidate links, not coded.
-- ProQuest Congressional has 41 hits for the series (38 hearings + 2 committee prints, vols. XIX-XX for 1967-68 published
-  2006-2010 as committee prints, not yet in hearings_all).
+- Vols. XIX (1967, S. Prt. 110-20) and XX (1968, S. Prt. 111-23) were added 2026-12-06 from GPO HTML on govinfo
+  (CPRT-110SPRT31436, CPRT-111SPRT34737; fetched in Chrome because the container cannot reach govinfo). Run
+  `python3 scripts/exec_sessions_6768.py`: splits volumes into 154 dated sessions, parses 16,985 speaker turns
+  (15,487 matched to ICPSR) with hearing_parse_turns.parse, links turns to 1967-68 crises by FRUS topic_regex
+  (in_window flag by session date). Outputs hearings_all/exec_sessions/exec6768_* (143 lawmaker-crisis pairs, 6 crises).
+
+## Master table (2026-12-06)
+- `python3 scripts/master_build.py` outer-joins all per-source lawmaker-crisis tables on (crisno, icpsr); see
+  project files congress_pipeline/master/README.md. CR/Quorum counts come from an aggregate made on the Mac
+  (master/inputs/cr_quorum_lawmaker_crisis.csv) because CR_crises_wide.csv is too large to move.
 
 ## Cosponsors from ProQuest bill pages (2026-12-06, running)
 - scripts/pq_cosponsors_browser.js re-runs the 161 bill-profile searches with hits, opens each hit (viewitemevent) and reads

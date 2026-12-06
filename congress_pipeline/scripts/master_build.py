@@ -34,7 +34,10 @@ src['rollcall'] = (r.reset_index(), rc.groupby(['crisno', 'icpsr']).date.agg(fir
 
 src['frus'] = load(f'{R}/frus_all/frus_all_lawmaker_by_crisis.csv', ['n_docs', 'n_rows'], prefix='frus', encoding='utf-8-sig')
 src['hearing'] = load(f'{CP}/hearings_all/hearing_lawmaker_crisis.csv', ['n_hearings', 'n_turns', 'n_chars', 'n_turns_term'], prefix='hearing')
-src['execsess'] = load(f'{CP}/hearings_all/exec_sessions/exec_session_lawmaker_crisis.csv', ['n_turns', 'n_chars'], date_cols=(), prefix='execsess')
+_e = [load(f'{CP}/hearings_all/exec_sessions/{f}', ['n_turns', 'n_chars'], date_cols=('first_date', 'last_date'), prefix='execsess')
+      for f in ('exec_session_lawmaker_crisis.csv', 'exec6768_lawmaker_crisis.csv')]  # 1947-66 relinked + 1967-68 govinfo volumes
+_e = [x for x in _e if x is not None]
+src['execsess'] = (pd.concat([x[0] for x in _e]).groupby(['crisno', 'icpsr'], as_index=False).sum(), pd.concat([x[1] for x in _e]))
 src['cq'] = load(f'{CP}/cq_all/cq_lawmaker_crisis.csv', ['n_statements', 'n_statements_crisis_para', 'n_docs'], date_cols=(), prefix='cq')
 cos = f'{CP}/bills_all/pq_bill_lawmaker_crisis_all.csv'
 if os.path.exists(cos):
