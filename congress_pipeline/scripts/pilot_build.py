@@ -74,6 +74,11 @@ PILOTS = {
                frus_core={'frus1964-68v01', 'frus1964-68v02', 'frus1964-68v03'},
                frus_terms=r'Viet|Indochin|Tonkin|Southeast Asia|Pleiku|Hanoi|Saigon',
                pres_terms=r'Viet|VIET|Indochin|Tonkin|Southeast Asia|Pleiku|Hanoi|Saigon|SEATO'),
+    # Lebanon 1983-84 (Marines in the multinational force; War Powers resolution fight). No FRUS volume released yet.
+    'leb': dict(cids=['10104'], president='Reagan', tapes=False, local=[], cq_prefix=('cqal83', 'cqal84'),
+                cq_terms=r'Leban|Beirut|multinational force|Marines|War Powers|Gemayel',
+                frus_vols=[], frus_core=set(), frus_terms=r'Leban|Beirut',
+                pres_terms=r'Leban|LEBAN|Beirut|BEIRUT|[Mm]ultinational [Ff]orce'),
 }
 L = Lookups()
 CFG = None
@@ -202,6 +207,8 @@ def last_date(text, year):
 
 
 CQNAME = re.compile(r"((?:[A-Z][\w.]*\.?\s+){0,3}?(?:Mc|Mac|O')?[A-Z][a-zA-Z'\-]+)\s*\(([DR])[\s.-]+([A-Z][A-Za-z.]*(?:\s[A-Z][A-Za-z.]*)?)\)")
+# 1970s-on CQ style: "Clement J. Zablocki, D-Wis.", "Howard H. Baker Jr., R-Tenn.", "Rudy Boschwitz R-Minn."
+CQNAME2 = re.compile(r"((?:[A-Z][\w.'\-]*\.?\s+){0,3}?(?:Mc|Mac|O')?[A-Z][a-zA-Z'\-]+)(?:,?\s+Jr\.)?[,.]?\s+([DR])-((?:[A-Z][A-Za-z]*\.(?:[A-Z][a-z]*\.)?)|[A-Z][a-z]+)")
 CQTITLE = re.compile(r"\b(Sens?\.|Senators?|Reps?\.|Representatives?|Speaker|Rep)\s*$")
 
 
@@ -237,12 +244,14 @@ def cq():
         per = []
         for pi, para in enumerate(paras):
             here = {}
-            for m in CQNAME.finditer(para):
+            for m in [*CQNAME.finditer(para), *CQNAME2.finditer(para)]:
                 nm = m.group(1).split(); sur = nm[-1]
                 st = TP.STATES.get(m.group(3).strip()) or AP_STATES.get(m.group(3).replace(' ', ''))
                 if not st: continue
                 pre = CQTITLE.search(para[:m.start()][-14:])
                 ch = title_chamber(pre.group(1)) if pre else None
+                tin = [w for w in nm[:-1] if re.fullmatch(r"Sens?\.|Senators?|Reps?\.|Representatives?|Speaker", w)]
+                if ch is None and tin: ch = title_chamber(tin[-1])
                 pl = H[(H.lastn == L_key(sur)) & (H.state_abbrev == st)]
                 if ch: pl = pl[pl.chx == ch] if (pl.chx == ch).any() else pl
                 if pl.icpsr.nunique() > 1: pl = pl[[bool(set(nm[:-1]) & given.get(i, set())) for i in pl.icpsr]]

@@ -48,6 +48,13 @@ RUNS = {  # run name: (prompt family, output tag, corpus file, schemes)
     'vn2_third':     ('third',    'v2t',  'vn_corpus_third.csv',  ('tri', '8item')),
     'vn2_pres':      ('pres',     'v2p',  'vn_corpus_pres.csv',   ('tri', '8item')),
     'vn2_letter':    ('letter',   'v2l',  'vn_corpus_letter.csv', ('tri', '8item')),
+    # Lebanon 1983-84 pilot (crisis 10104), built on the v2.3 corpus with prompt v2; run from ~/css-relabel/leb_pilot
+    'leb_first':     ('first',    'lbf',  'leb_corpus_first.csv',  ('tri', '8item')),
+    'leb_first_v2':  ('first_v2', 'lbf2', 'leb_corpus_first.csv',  ('tri',)),
+    'leb_third':     ('third',    'lbt',  'leb_corpus_third.csv',  ('tri', '8item')),
+    'leb_pres':      ('pres',     'lbp',  'leb_corpus_pres.csv',   ('tri', '8item')),
+    'leb_bill':      ('bill',     'lbb',  'leb_corpus_bill.csv',   ('tri', '8item')),
+    'leb_report':    ('report',   'lbr',  'leb_corpus_report.csv', ('tri', '8item')),
 }
 _orig = wb.war_config
 
