@@ -1,0 +1,210 @@
+"""Prompt families for coding the new-source statements with the CSUMF three-model machinery (CMC all-sources pilot,
+Dec 2026). Every family starts from last summer's QUORUM-adapted crisis prompts -- quorum_tri_pilot.SYSTEM (tripartite)
+and quorum_8item.SYSTEM_8Q (eight binary items) -- and changes only what the medium requires:
+
+  first     a lawmaker's own spoken turn in a transcript: committee hearing, executive session, unpublished hearing,
+            White House meeting recording. Base + TRANSCRIPTS block (OCR noise; questions; previous turn = context).
+            Same as hearings_quorum_prompt.py with the block generalised to non-hearing transcripts.
+  first_v2  first + RESOLUTION WORDING FIGHTS block (direction of the change argued for vs the administration's
+            draft; Michael's Dec 6 codebook rule in CSUMF's support/oppose terms). Recall test, tripartite only.
+  third     a third-person account of a TARGET lawmaker (CQ Almanac paragraph; FRUS memorandum/cable passage).
+            The opening paragraph is reworded to code the named target, plus a REPORTED POSITIONS block.
+  pres      a President's public statement (Presidency Project). Opening reworded; PRESIDENTIAL block.
+  bill      the text (or, when no text was collected, the ProQuest summary) of one bill or resolution, coded once
+            per bill; the label is later attached to the sponsor and every cosponsor. BILLS block.
+  report    one minority / additional / dissenting / supplemental views section of a committee report, coded once
+            per section and attached to each signer. VIEWS block; longer cut (12,000 chars).
+
+Corpus columns used: speech_id, crisis_name, start_date, end_date, date, document_type, text, prev_context, target.
+Speaker names and parties are not shown, except the target lawmaker's name in third-person passages (needed to say
+whom to code; the party is still withheld).
+"""
+from quorum_tri_pilot import SYSTEM as SYSTEM_QTRI, RF as RFT
+from quorum_8item import SYSTEM_8Q, RF as RF8
+
+TRI_OPEN = ("You are shown ONE congressional statement (it may be a floor speech, press release, committee remark, "
+            "newsletter, letter, or social-media post), the international crisis it concerns, and the dates that crisis "
+            "spans. Assign EXACTLY ONE overall label for the speaker's position on the use of American military force "
+            "IN THAT CRISIS: support, oppose, mixed, or irrelevant.")
+Q8_OPEN = ("You will be shown one congressional statement (it may be a floor speech, press release, committee remark, "
+           "newsletter, letter, or social-media post), the international crisis it concerns, and the dates that crisis "
+           "spans. Record the speaker's expressed policy preferences about the use of American military force IN THAT "
+           "CRISIS, as eight INDEPENDENT binary items.")
+Q8_BLIND = ("The speaker's name and party are withheld from you deliberately. Code the text. Do not guess at "
+            "partisanship and do not let an inferred party lean the classification.")
+for _s, _p in ((SYSTEM_QTRI, TRI_OPEN), (SYSTEM_8Q, Q8_OPEN), (SYSTEM_8Q, Q8_BLIND)):
+    assert _p in _s, _p[:60]
+
+
+def _swap(base, old, new):
+    return base.replace(old, new)
+
+
+# ------------------------------------------------------------------ blocks
+TRANSCRIPTS = r"""
+
+TRANSCRIPTS. Every statement here is one lawmaker's turn in a transcript: a congressional committee hearing or executive session (usually an exchange with an administration witness), or a recorded meeting with the President at the White House. Older transcripts were scanned or transcribed from tape, so expect errors: misspellings, stray characters, broken words, "[unclear]" marks, and occasionally a few lines of someone else's answer or an inserted document running on at the end of the turn. Read through the noise, and code only what the lawmaker says.
+- A QUESTION to a witness or to the President is not by itself a position. Code a question as support or oppose only when the question itself argues for or against U.S. military force ("Why haven't we bombed the missile sites yet?" leans support; "Isn't this exactly how we got into Vietnam?" leans oppose). Neutral fact-finding questions -- about costs, troop numbers, timelines, what the administration intends -- are irrelevant unless the lawmaker also takes a side.
+- Opening statements, ceremonial thanks, scheduling, and committee procedure are irrelevant.
+- When a PREVIOUS TURN is shown, it is context only: it was spoken by someone else (usually the witness or the President). Never code the previous turn's position; use it only to understand what the lawmaker is responding to."""
+
+WORDING = r"""
+
+RESOLUTION WORDING FIGHTS. When lawmakers argue over the text of a resolution or bill on this crisis (in committee mark-up, on the floor, or with administration officials), code the direction of the change the speaker argues for, compared with the draft the administration backs:
+- pressing for STRONGER language -- firmer commitment, explicit authority or determination to use force, fewer conditions -- is support;
+- pressing for TIGHTER LIMITS -- narrower authority, time limits, conditions, a further vote of Congress before force is used -- is oppose, or mixed if the speaker also clearly backs using force;
+- DEFENDING the administration's draft against changes, when that draft authorizes or threatens force, is support, whatever reason the speaker gives.
+This rule takes precedence over "opposing a specific amendment is not opposition" whenever the amendment fight is itself about how much force to authorize or threaten."""
+
+REPORTED = r"""
+
+REPORTED POSITIONS. The passage was written by a journalist or a government official, not by the lawmaker. Code ONLY the TARGET LAWMAKER named above the passage.
+- Count what the passage reports the target said, urged, proposed, introduced, voted for, or did -- in direct or indirect speech ("Sen. X urged a blockade of Cuba"; "X told the President he favored an air strike"; "X introduced a resolution authorizing the use of force").
+- The author's or an official's own views, guesses about how the target might react, and the bare fact that the target attended a meeting, was briefed, or received a letter are NOT the target's position: if that is all the passage says about the target, return irrelevant.
+- Positions of OTHER lawmakers or officials in the same passage are not the target's position, even when the target is named next to them -- unless the passage says the target joined or shared them.
+- Where the passage says the target agreed with, or objected to, a proposal or an administration action, code the target's position on that proposal or action.
+- key_quote must be copied verbatim from the passage (the reported words, not words you compose)."""
+
+PRES = r"""
+
+PRESIDENTIAL STATEMENTS. Code the President's position as stated in this public text.
+- Threats or ultimatums, announced military measures (a quarantine or blockade, alerts, reinforcements, deployments, strikes), warnings that force will be used, and demands backed by force are support.
+- Calls for negotiation, restraint, or a peaceful settlement that rule out or play down force are oppose; negotiation explicitly backed by a readiness to use force is support (or mixed if the President also sets real limits on force).
+- In press conferences and interviews, the reporters' questions are NOT the President's words: code only the President's answers and remarks. Answers on other subjects are irrelevant.
+- Read every passage for THIS crisis only; remarks about other conflicts are not a position on this one."""
+
+BILLS = r"""
+
+BILLS AND RESOLUTIONS. Code the position on U.S. military force in THIS crisis that the measure itself expresses -- what enacting it would do or declare. The label is applied to the sponsor and to every cosponsor, so code what the text commits its backers to.
+- Authorizing, endorsing, or declaring determination to use force (including "by whatever means may be necessary, including the use of arms"), approving or funding military action or deployments in the crisis, or urging a blockade, strikes, or intervention = support.
+- Prohibiting force or cutting off funds for it, requiring withdrawal, or requiring further congressional approval before force is used = oppose. Authorizing force while imposing substantial limits (time limits, narrow missions, conditions) = mixed.
+- Measures on other matters -- benefits or mail for service members, commemorations, refugees, trade, foreign aid in general, investigations -- that take no position on using force in this crisis = irrelevant.
+- When only a short official summary of the measure is shown (no bill text), code from the summary; use a LOWER confidence when it is vague."""
+
+VIEWS = r"""
+
+COMMITTEE REPORT VIEWS. The text is one section of a congressional committee report -- the minority, additional, dissenting, supplemental, separate or individual views signed by one or more members of the committee. Code the position on U.S. military force in THIS crisis that the signers take in this section. The label is applied to every signer.
+- Text quoted from the bill, the majority report, or witnesses is context; code what the signers argue.
+- Views on budget, aid, or procedure that take no position on using force in this crisis are irrelevant.
+- OCR errors are common in older reports; read through them."""
+
+# ------------------------------------------------------------------ systems
+SYS = {}
+SYS['first'] = (SYSTEM_QTRI + TRANSCRIPTS, SYSTEM_8Q + TRANSCRIPTS + "\nIf relevant is false, set all eight items to 0.")
+SYS['first_v2'] = (SYSTEM_QTRI + TRANSCRIPTS + WORDING,
+                   SYSTEM_8Q + TRANSCRIPTS + WORDING + "\nIf relevant is false, set all eight items to 0.")
+
+_T_TRI = ("You are shown ONE passage from a third-person account -- a CQ Almanac news summary, or a U.S. government record "
+          "such as a State Department or White House memorandum, cable, or meeting minutes -- that mentions a TARGET "
+          "LAWMAKER, together with the international crisis it concerns and the dates that crisis spans. Assign EXACTLY "
+          "ONE overall label for the TARGET LAWMAKER's position on the use of American military force IN THAT CRISIS, "
+          "as the passage reports it: support, oppose, mixed, or irrelevant.")
+_T_8Q = ("You will be shown one passage from a third-person account -- a CQ Almanac news summary, or a U.S. government "
+         "record such as a State Department or White House memorandum, cable, or meeting minutes -- that mentions a "
+         "TARGET LAWMAKER, together with the international crisis it concerns and the dates that crisis spans. Record "
+         "the TARGET LAWMAKER's expressed policy preferences about the use of American military force IN THAT CRISIS, "
+         "as the passage reports them, as eight INDEPENDENT binary items.")
+_T_BLIND = ("The target lawmaker is identified by name only so that you can find them in the passage; their party is "
+            "withheld. Do not guess at partisanship and do not let an inferred party lean the classification.")
+SYS['third'] = (_swap(SYSTEM_QTRI, TRI_OPEN, _T_TRI) + REPORTED,
+                _swap(_swap(SYSTEM_8Q, Q8_OPEN, _T_8Q), Q8_BLIND, _T_BLIND) + REPORTED
+                + "\nIf relevant is false, set all eight items to 0.")
+
+_P_TRI = ("You are shown ONE public statement by the President of the United States (a speech, address, press "
+          "conference, message, proclamation, or interview), the international crisis it concerns, and the dates that "
+          "crisis spans. Assign EXACTLY ONE overall label for the PRESIDENT's position on the use of American military "
+          "force IN THAT CRISIS: support, oppose, mixed, or irrelevant.")
+_P_8Q = ("You will be shown one public statement by the President of the United States (a speech, address, press "
+         "conference, message, proclamation, or interview), the international crisis it concerns, and the dates that "
+         "crisis spans. Record the PRESIDENT's expressed policy preferences about the use of American military force IN "
+         "THAT CRISIS, as eight INDEPENDENT binary items.")
+_P_BLIND = ("The President's name and party are withheld from you deliberately. Code the text. Do not guess at "
+            "partisanship and do not let an inferred party lean the classification.")
+SYS['pres'] = (_swap(SYSTEM_QTRI, TRI_OPEN, _P_TRI) + PRES,
+               _swap(_swap(SYSTEM_8Q, Q8_OPEN, _P_8Q), Q8_BLIND, _P_BLIND) + PRES
+               + "\nIf relevant is false, set all eight items to 0.")
+
+_B_TRI = ("You are shown the text (or, when no text was collected, the official summary) of ONE bill or resolution "
+          "introduced in the U.S. Congress, the international crisis it may concern, and the dates that crisis spans. "
+          "Assign EXACTLY ONE overall label for the position on the use of American military force IN THAT CRISIS that "
+          "the measure expresses: support, oppose, mixed, or irrelevant.")
+_B_8Q = ("You will be shown the text (or, when no text was collected, the official summary) of one bill or resolution "
+         "introduced in the U.S. Congress, the international crisis it may concern, and the dates that crisis spans. "
+         "Record the policy preferences about the use of American military force IN THAT CRISIS that the measure "
+         "expresses, as eight INDEPENDENT binary items.")
+_B_BLIND = ("The sponsors' names and parties are withheld from you deliberately. Code the text. Do not guess at "
+            "partisanship and do not let an inferred party lean the classification.")
+SYS['bill'] = (_swap(SYSTEM_QTRI, TRI_OPEN, _B_TRI) + BILLS,
+               _swap(_swap(SYSTEM_8Q, Q8_OPEN, _B_8Q), Q8_BLIND, _B_BLIND) + BILLS
+               + "\nIf relevant is false, set all eight items to 0.")
+
+_R_TRI = ("You are shown ONE section of a congressional committee report (minority, additional, dissenting, "
+          "supplemental, separate, or individual views), the international crisis it may concern, and the dates that "
+          "crisis spans. Assign EXACTLY ONE overall label for the SIGNERS' position on the use of American military "
+          "force IN THAT CRISIS: support, oppose, mixed, or irrelevant.")
+_R_8Q = ("You will be shown one section of a congressional committee report (minority, additional, dissenting, "
+         "supplemental, separate, or individual views), the international crisis it may concern, and the dates that "
+         "crisis spans. Record the SIGNERS' expressed policy preferences about the use of American military force IN "
+         "THAT CRISIS, as eight INDEPENDENT binary items.")
+_R_BLIND = ("The signers' names and parties are withheld where possible. Code the text. Do not guess at partisanship "
+            "and do not let an inferred party lean the classification.")
+SYS['report'] = (_swap(SYSTEM_QTRI, TRI_OPEN, _R_TRI) + VIEWS,
+                 _swap(_swap(SYSTEM_8Q, Q8_OPEN, _R_8Q), Q8_BLIND, _R_BLIND) + VIEWS
+                 + "\nIf relevant is false, set all eight items to 0.")
+
+RF = RFT
+MAXCHARS = {'first': 6000, 'first_v2': 6000, 'third': 6000, 'pres': 6000, 'bill': 6000, 'report': 12000}
+CTXCHARS = 1200
+NOUN = {'first': "this speaker's", 'first_v2': "this speaker's", 'third': "the TARGET LAWMAKER's",
+        'pres': "the President's", 'bill': "this measure's", 'report': "the signers'"}
+LABEL = {'first': 'STATEMENT', 'first_v2': 'STATEMENT', 'third': 'PASSAGE', 'pres': 'STATEMENT',
+         'bill': 'MEASURE', 'report': 'VIEWS SECTION'}
+
+
+def _s(v):
+    v = '' if v is None else str(v).strip()
+    return '' if v.lower() == 'nan' else v
+
+
+def _hdr(fam, row):
+    h = (f"CRISIS: {row['crisis_name']}  (U.S. debate spanning {row['start_date']} to {row['end_date']}).\n"
+         f"This {'measure' if fam == 'bill' else 'document'}'s date: {row['date']}.  "
+         f"Document type: {_s(row.get('document_type')) or 'Congressional statement'}.\n")
+    if fam == 'third' and _s(row.get('target')):
+        h += f"TARGET LAWMAKER: {_s(row.get('target'))}\n"
+    return h + "\n"
+
+
+def _body(fam, row):
+    ctx = _s(row.get('prev_context'))
+    pre = ''
+    if ctx and fam in ('first', 'first_v2'):
+        pre = f"PREVIOUS TURN (context only, NOT the speaker's words):\n...{ctx[-CTXCHARS:]}\n\n"
+    return pre + f"{LABEL[fam]}:\n" + _s(row['text'])[:MAXCHARS[fam]]
+
+
+def make_up(fam, scheme):
+    if scheme == 'tri':
+        def up(row):
+            return (_hdr(fam, row) + f"Classify {NOUN[fam]} overall position on American military force in THIS crisis "
+                    "as exactly ONE of: support, oppose, mixed, irrelevant.\n\n" + _body(fam, row))
+    else:
+        def up(row):
+            return (_hdr(fam, row) + f"Code {NOUN[fam]} position on the eight binary items for American military "
+                    "force in THIS crisis.\n\n" + _body(fam, row))
+    return up
+
+
+def config(fam, tag, corpus):
+    return dict(tag=tag, corpus=corpus,
+                tri=dict(system=SYS[fam][0], rf=RF, up=make_up(fam, 'tri'), maxtok=220),
+                **{'8item': dict(system=SYS[fam][1], rf=RF8, up=make_up(fam, '8item'), maxtok=400)})
+
+
+if __name__ == '__main__':
+    for f, (a, b) in SYS.items():
+        print(f, 'tri', len(a), '8item', len(b))
+    print(make_up('third', 'tri')({'crisis_name': 'Cuban Missiles (1962)', 'start_date': '1962-10-16',
+                                   'end_date': '1962-11-20', 'date': '1962-10-22', 'target': 'Richard B. Russell',
+                                   'document_type': 'Government record of a lawmaker (FRUS, third person)',
+                                   'text': 'Senator Russell said he favored an invasion.'}))

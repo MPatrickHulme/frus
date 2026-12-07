@@ -1,6 +1,7 @@
 """ProQuest Congressional 'Bills and Laws' (Bill Profile records), all crises: collect only, direction/stance NOT coded.
 
 Input : data/pq_bills/in/pq_bills_all.json  (in-browser export; see scripts/pq_bills_browser.js)
+        data/pq_bills/in/pq_bills_pilots.json (five pilot crises, same shape; scripts/pq_pilots_add.py)
         {log: {crisno|query: {c,q,y0,y1,found,got,rs,t} or {err}}, recs: {crisno|query: [bill profile records]}}
         Search: advanced search, content type Bills and Laws, document type Bill Profile only, query in
         'Anywhere except full text', year-between = window years. A search with no hits returns no result set
@@ -19,6 +20,9 @@ from csp.crises import load_crises
 ROOT = Path(__file__).resolve().parents[1]
 D = ROOT / 'data' / 'pq_bills'
 j = json.load(open(D / 'in' / 'pq_bills_all.json'))
+pil = D / 'in' / 'pq_bills_pilots.json'  # five pilot crises, searched 2026-12-07 (scripts/pq_pilots_add.py)
+if pil.exists():
+    jp = json.load(open(pil)); j['log'].update(jp['log']); j['recs'].update(jp['recs'])
 cs = load_crises().set_index('crisno')
 m = ids.members()
 m['bio'] = m.bioguide_id.astype(str).str.upper()

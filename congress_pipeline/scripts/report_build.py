@@ -1,14 +1,17 @@
 """Committee reports (ProQuest Congressional, House and Senate Reports): text + minority/additional/dissenting views.
 Collection + parsing only; stance NOT coded.
 
-Input : data/pq_reports/in/report_text_c0*.jsonl.gz (in-browser pdf.js extraction, scripts/report_browser.js)
+Input : data/pq_reports/in/report_text_c0*.jsonl.gz (in-browser pdf.js extraction, scripts/report_browser.js;
+        c04 = the five pilot crises, written by pq_pilots_add.py)
         data/pq_reports/pq_report_crisis_links.csv (search hits per crisis, in_window flag)
 Rules : a 'views' section starts at a line beginning MINORITY / ADDITIONAL / DISSENTING / INDIVIDUAL / SEPARATE /
         SUPPLEMENTAL / SUPPLEMENTARY [AND ...] VIEWS and runs to the next such header (max 60k chars).
         Signers = members of that Congress and chamber (Voteview HSall_members; chamber from the report number h.rp / s.rp)
-        whose surname appears as a word in the header line(s) or in the short lines (<70 chars) of the section's last
-        2,000 chars (signature block). If several members share the surname and the line has no matching first name,
+        whose surname appears as a word in the header line (plus continuation lines that are mostly capitals) or in the signature-like lines of the section's last
+        2,000 chars (under 70 chars and mostly capitals, or under 45 chars and at most 6 words). If several members share the surname and the line has no matching first name,
         match_status = ambiguous (all candidates listed, no ICPSR).
+        When ProQuest returned a whole-volume PDF plus its split parts (files[0].pages = sum of the rest), only the
+        whole volume is kept (before 2026-12-07 the parts were appended too, doubling 138 reports' text and views).
 Output: data/pq_reports/report_text.jsonl.gz, report_views.csv (one row per views section), report_view_signers.csv
         (one row per section x signer), report_lawmaker_crisis.csv (crisis x ICPSR, only reports in the crisis window)
 """
@@ -27,9 +30,16 @@ m = ids.members(); m = m[m.chamber.isin(['House', 'Senate'])].copy()
 m['surname'] = m.bioname.str.split(',').str[0].str.strip().str.upper()
 m['first'] = m.bioname.str.split(',').str[1].fillna('').str.strip().str.split().str[0].fillna('').str.upper()
 
+def caps(line):
+    # header continuation lines count only when they look like a list of names (mostly capitals), not body text (fix 2026-12-07)
+    a = [ch for ch in line if ch.isalpha()]
+    return len(a) >= 3 and sum(ch.isupper() for ch in a) / len(a) > 0.6
+
 def signers(cg, chamber, header, tail):
     pool = m[(m.congress == cg) & (m.chamber == chamber)]
-    lines = [header] + [l for l in tail.split('\n') if 0 < len(l.strip()) < 70]
+    # signature block: short lines that are mostly capitals or name-length (<45 chars, <=6 words); narrow OCR body
+    # lines under 70 chars used to count and pulled in members merely named in the text (fix 2026-12-07)
+    lines = [header] + [l for l in tail.split('\n') if 0 < len(l.strip()) < 70 and (caps(l) or (len(l.strip()) < 45 and len(l.split()) <= 6))]
     txt = '\n'.join(lines).upper()
     out = []
     for sn, grp in pool.groupby('surname'):
@@ -42,11 +52,18 @@ def signers(cg, chamber, header, tail):
     return out
 
 views, sig, docs = [], [], []
+seen = set()
 with gzip.open(D / 'report_text.jsonl.gz', 'wt') as fo:
-    for k in range(4):
-        for l in gzip.open(D / 'in' / f'report_text_c{k:02d}.jsonl.gz', 'rt'):
+    for fn in sorted((D / 'in').glob('report_text_c*.jsonl.gz')):  # c00-c03 all crises (Dec 6), c04 pilot crises (Dec 7)
+        for l in gzip.open(fn, 'rt'):
             d = json.loads(l); uri = d['uri']
-            text = '\n\f\n'.join(f['text'] for f in d['files'])
+            if uri in seen: continue
+            seen.add(uri)
+            fl = d['files']
+            if len(fl) > 1 and fl[0]['pages'] == sum(f['pages'] for f in fl[1:]):
+                fl = fl[:1]  # whole-volume PDF + its split parts: keep the whole volume only (fix 2026-12-07)
+            d['files'] = fl
+            text = '\n\f\n'.join(f['text'] for f in fl)
             mt = meta.loc[uri] if uri in meta.index else None
             pub = mt.pub if mt is not None else None
             chamber = 'Senate' if re.search(r's\.rp', uri) else 'House'
@@ -59,7 +76,9 @@ with gzip.open(D / 'report_text.jsonl.gz', 'wt') as fo:
                 sec = text[h.start():end]
                 header = re.sub(r'\s+', ' ', h.group(1)).strip()
                 kind = re.match(r'\s*(\w+)', header).group(1).lower()
-                sg = signers(cg, chamber, h.group(1), sec[-2000:]) if cg else []
+                hl = h.group(1).split('\n')
+                hdr = '\n'.join([hl[0]] + [x for x in hl[1:] if caps(x)])  # continuation lines only if names (caps)
+                sg = signers(cg, chamber, hdr, sec[-2000:]) if cg else []
                 vid = f'{uri}#v{i}'
                 views.append(dict(view_id=vid, uri=uri, pub=pub, congress=cg, chamber=chamber, kind=kind, header=header[:200],
                                   n_signers=len(sg), chars=len(sec), text=sec))

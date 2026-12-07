@@ -1,5 +1,6 @@
 """Build cosponsor tables from the ProQuest bill-page harvest (scripts/pq_cosponsors_browser.js).
 Input : data/pq_bills/in/pq_cosponsors.json  {uri: {p:[bio,name,party,state,title,type], c:[[...],...], key, idx}}
+        data/pq_bills/in/pq_cosponsors_pilots.json (five pilot crises, 2026-12-07; same shape under 'b')
 Output: data/pq_bills/pq_bill_cosponsors.csv          one row per crisis bill x cosponsor (crisis bills = pq_bill_crisis_measures)
         data/pq_bills/pq_bill_lawmaker_crisis_all.csv crisno x ICPSR with n_sponsored, n_cosponsored (sponsors from
         pq_bill_crisis_measures; cosponsors from the harvest). Collect only; no stance."""
@@ -10,6 +11,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from csp import ids
 ROOT = Path(__file__).resolve().parents[1]; D = ROOT/'data'/'pq_bills'
 j = json.load(open(D/'in'/'pq_cosponsors.json')); j = j.get('b', j)  # export may wrap as {b, k}
+_pil = D/'in'/'pq_cosponsors_pilots.json'  # five pilot crises, harvested 2026-12-07 (pq_pilots_add.py)
+if _pil.exists(): j.update(json.load(open(_pil)).get('b', {}))
 cm = pd.read_csv(D/'pq_bill_crisis_measures.csv', dtype=str)
 m = ids.members(); m['bio'] = m.bioguide_id.astype(str).str.upper()
 mk = m.drop_duplicates(['bio','congress']).set_index(['bio','congress'])
