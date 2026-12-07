@@ -15,10 +15,22 @@ and quorum_8item.SYSTEM_8Q (eight binary items) -- and changes only what the med
   report    one minority / additional / dissenting / supplemental views section of a committee report, coded once
             per section and attached to each signer. VIEWS block; longer cut (12,000 chars).
 
-Corpus columns used: speech_id, crisis_name, start_date, end_date, date, document_type, text, prev_context, target.
+Corpus columns used: speech_id, crisis_name, start_date, end_date, date, document_type, text, prev_context, target,
+doc_title (v2).
 Speaker names and parties are not shown, except the target lawmaker's name in third-person passages (needed to say
 whom to code; the party is still withheld).
+
+Prompt version (environment PROMPT_V, default 2; PROMPT_V=1 reproduces the Dec 7 CMC and Vietnam runs):
+  v2 (Dec 7 evening, after the face-validity reviews and Michael's 19:14 UTC codebook decision):
+  - AID AND BUDGETS line in the first, first_v2, third, letter and report families: votes or statements on general
+    military/foreign aid or defense budgets count for the crisis only when the text ties them to it.
+  - PRESIDENTIAL block: ending or offering to end a military measure, a no-invasion assurance, or welcoming a
+    settlement is oppose (mixed when the same text also threatens force); passing mentions are irrelevant.
+  - first / first_v2 header names the hearing or meeting (and the sitting's printed heading in multi-session
+    volumes, e.g. "BERLIN RESOLUTION (MARK-UP)"), so a turn that does not name its subject can be placed.
 """
+import os
+PROMPT_V = int(os.environ.get('PROMPT_V', '2'))
 from quorum_tri_pilot import SYSTEM as SYSTEM_QTRI, RF as RFT
 from quorum_8item import SYSTEM_8Q, RF as RF8
 
@@ -88,6 +100,17 @@ COMMITTEE REPORT VIEWS. The text is one section of a congressional committee rep
 - Views on budget, aid, or procedure that take no position on using force in this crisis are irrelevant.
 - OCR errors are common in older reports; read through them."""
 
+AID = r"""
+
+AID AND BUDGETS. Votes or statements on general military or foreign aid, defense budgets, or authorization and appropriation bills count as a position on THIS crisis only when the text itself ties them to this crisis (for example, money for the forces fighting in it, or aid explicitly meant for it). Otherwise they are irrelevant."""
+
+PRES_V2 = r"""
+- Ending or offering to end a military measure (lifting a quarantine or blockade, standing forces down, withdrawing), assuring that the United States will not attack or invade, or welcoming a settlement that ends the confrontation is oppose -- or mixed when the same text also threatens force or keeps it in reserve.
+- A text that mentions the crisis only in passing, while dealing with another subject, is irrelevant."""
+
+if PROMPT_V >= 2:
+    TRANSCRIPTS += AID; REPORTED += AID; VIEWS += AID; PRES += PRES_V2
+
 # ------------------------------------------------------------------ systems
 SYS = {}
 SYS['first'] = (SYSTEM_QTRI + TRANSCRIPTS, SYSTEM_8Q + TRANSCRIPTS + "\nIf relevant is false, set all eight items to 0.")
@@ -97,6 +120,7 @@ SYS['first_v2'] = (SYSTEM_QTRI + TRANSCRIPTS + WORDING,
 LETTERS = r"""
 
 LETTERS. Every statement here is a private letter or memorandum that the lawmaker wrote to the President or a senior administration official, as printed in the State Department's Foreign Relations of the United States series. Code the writer's own position. Advice counts as a position: urging more or firmer military action is support; urging restraint, negotiation, withdrawal, or limits on U.S. military involvement is oppose; backing the use of force while urging clear limits on it is mixed. Views the writer reports from other people (colleagues, constituents, foreign leaders) are context, not the writer's position, unless the writer adopts them."""
+if PROMPT_V >= 2: LETTERS += AID
 SYS['letter'] = (SYSTEM_QTRI + LETTERS, SYSTEM_8Q + LETTERS + "\nIf relevant is false, set all eight items to 0.")
 
 _T_TRI = ("You are shown ONE passage from a third-person account -- a CQ Almanac news summary, or a U.S. government record "
@@ -177,6 +201,8 @@ def _hdr(fam, row):
          f"Document type: {_s(row.get('document_type')) or 'Congressional statement'}.\n")
     if fam == 'third' and _s(row.get('target')):
         h += f"TARGET LAWMAKER: {_s(row.get('target'))}\n"
+    if PROMPT_V >= 2 and fam in ('first', 'first_v2') and _s(row.get('doc_title')):
+        h += f"Hearing or meeting: {_s(row.get('doc_title'))[:300]}\n"
     return h + "\n"
 
 

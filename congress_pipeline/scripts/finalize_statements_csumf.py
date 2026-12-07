@@ -27,9 +27,10 @@ SEED = 20261207
 out = Path(sys.argv[1]); parts = [Path(p) for p in sys.argv[2:]]
 out.mkdir(parents=True, exist_ok=True); (out / 'pilot').mkdir(exist_ok=True)
 MERGE = bool(parts)
-for name in (('hearings_core_related_csumf.csv', 'hearings_core_related_csumf_outside_window.csv') if MERGE else ()):
+for name in (('hearings_core_related_csumf.csv', 'hearings_core_related_csumf_outside_window.csv', 'hearings_core_related_csumf_offtopic.csv') if MERGE else ()):
     with open(out / name, 'w', encoding='utf-8', newline='') as fo:
         for i, p in enumerate(parts):
+            if not (p / name).exists(): continue
             with open(p / name, encoding='utf-8', newline='') as fi:
                 head = fi.readline()
                 if i == 0: fo.write(head)
@@ -49,7 +50,9 @@ if MERGE:
   json.dump(tot, open(out / 'hearings_build_log.json', 'w'), indent=1)
   print(json.dumps(tot, indent=1))
 
-# ---- pilot
+# ---- pilot (NO_PILOT=1: merge only; the hearings pilot drawn on Dec 7 was already coded)
+import os
+if os.environ.get('NO_PILOT'): sys.exit(0)
 m = pd.read_csv(out / 'hearings_core_related_csumf.csv', dtype=str, keep_default_na=False)
 side = pd.read_csv(out / 'hearings_core_related_sidecar.csv.gz', dtype=str, keep_default_na=False,
                    usecols=['uid', 'hearing_id', 'relevance', 'prev_label', 'prev_text', 'text_cut'])

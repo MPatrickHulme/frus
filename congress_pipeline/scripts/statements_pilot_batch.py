@@ -37,6 +37,17 @@ RUNS = {  # run name: (prompt family, output tag, corpus file, schemes)
     'vn_bill':      ('bill',     'vnb',  'vn_corpus_bill.csv',   ('tri', '8item')),
     'vn_report':    ('report',   'vnr',  'vn_corpus_report.csv', ('tri', '8item')),
     'vn_letter':    ('letter',   'vnl',  'vn_corpus_letter.csv', ('tri', '8item')),
+    # Re-code after the Dec 7 fixes (corpus v2.3 + prompt v2; run from cmc_pilot_v2 / vn_pilot_v2 folders with
+    # PROMPT_V=2, the default). Bills are unchanged and keep their first-run labels.
+    'cmc2_first':    ('first',    'c2f',  'cmc_corpus_first.csv', ('tri', '8item')),
+    'cmc2_first_v2': ('first_v2', 'c2f2', 'cmc_corpus_first.csv', ('tri',)),
+    'cmc2_third':    ('third',    'c2t',  'cmc_corpus_third.csv', ('tri', '8item')),
+    'cmc2_pres':     ('pres',     'c2p',  'cmc_corpus_pres.csv',  ('tri', '8item')),
+    'vn2_first':     ('first',    'v2f',  'vn_corpus_first.csv',  ('tri', '8item')),
+    'vn2_first_v2':  ('first_v2', 'v2f2', 'vn_corpus_first.csv',  ('tri',)),
+    'vn2_third':     ('third',    'v2t',  'vn_corpus_third.csv',  ('tri', '8item')),
+    'vn2_pres':      ('pres',     'v2p',  'vn_corpus_pres.csv',   ('tri', '8item')),
+    'vn2_letter':    ('letter',   'v2l',  'vn_corpus_letter.csv', ('tri', '8item')),
 }
 _orig = wb.war_config
 

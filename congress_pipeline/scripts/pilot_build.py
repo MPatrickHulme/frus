@@ -28,7 +28,7 @@ Rows under 100 characters are dropped. Newspapers are left out (ProQuest HNP on 
 
 Usage: python3 pilot_build.py cmc|vn OUTDIR
 """
-import collections, csv, gzip, json, re, sys, html
+import os, collections, csv, gzip, json, re, sys, html
 from pathlib import Path
 import pandas as pd
 from lxml import etree
@@ -42,8 +42,8 @@ csv.field_size_limit(10 ** 9)
 
 PROJ = Path('/mnt/project-files')
 DATA = HERE.parent / 'data'
-HFILE = Path('/home/user/sb/final/hearings_core_related_csumf.csv')
-SIDE = PROJ / 'congress_pipeline/statements_csumf/hearings_core_related/hearings_core_related_sidecar.csv.gz'
+HFILE = Path(os.environ.get('HFILE', '/home/user/sb/final23/hearings_core_related_csumf.csv'))   # v2.3 hearing build
+SIDE = Path(os.environ.get('HSIDE', '/home/user/sb/final23/hearings_core_related_sidecar.csv.gz'))
 TAPES_TXT = Path('/home/user/cmc_full/txt')
 FRUS_VOLS = Path('/home/user/frus/volumes')
 CQ = PROJ / 'congress_pipeline/cq_all'
@@ -67,14 +67,17 @@ LOCAL_HEARINGS = [   # hearings missing from the ProQuest collection, OCR of Mic
 PILOTS = {
     'cmc': dict(cids=['196'], president='Kennedy', tapes=True, local=LOCAL_HEARINGS, cq_prefix=('cqal62',), cq_terms=r'Cuba|Castro|missile|quarantine|blockade',
                 frus_vols=['frus1961-63v10', 'frus1961-63v10-12mSupp', 'frus1961-63v11', 'frus1961-63v06'],
-                frus_core={'frus1961-63v11'}, frus_terms=r'Cuba|Castro|missile|quarantine|blockade'),
+                frus_core={'frus1961-63v11'}, frus_terms=r'Cuba|Castro|missile|quarantine|blockade',
+                pres_terms=r'Cuba|Castro|[Qq]uarantine|Havana'),
     'vn': dict(cids=['210', '213', '10121'], president='Johnson', tapes=False, local=[], cq_prefix=('cqal64', 'cqal65'), cq_terms=r'Viet|Tonkin|Southeast Asia|Indochin|Hanoi|Saigon|Pleiku|SEATO',
                frus_vols=['frus1964-68v01', 'frus1964-68v02', 'frus1964-68v03', 'frus1964-68v27', 'frus1964-68v28'],
                frus_core={'frus1964-68v01', 'frus1964-68v02', 'frus1964-68v03'},
-               frus_terms=r'Viet|Indochin|Tonkin|Southeast Asia|Pleiku|Hanoi|Saigon'),
+               frus_terms=r'Viet|Indochin|Tonkin|Southeast Asia|Pleiku|Hanoi|Saigon',
+               pres_terms=r'Viet|VIET|Indochin|Tonkin|Southeast Asia|Pleiku|Hanoi|Saigon|SEATO'),
 }
 L = Lookups()
 CFG = None
+GIVEN_ALL = set()
 
 
 def base_row(cid, date):
@@ -107,6 +110,14 @@ def congress_of(date):
 
 
 # ------------------------------------------------------------------ hearings (already built)
+def htitle(s):
+    """Hearing title, plus the sitting's printed heading in multi-session volumes when it says something new."""
+    t, st = (s.get('hearing_title') or '').strip().rstrip(' ,;:-'), (s.get('sitting_title') or '').strip()
+    if st and not re.fullmatch(r"(?:EXECUTIVE SESSION|MINUTES|HEARINGS?)\W*", st) and st.lower()[:25] not in t.lower():
+        t = f"{t} -- session: {st}" if t else st
+    return t
+
+
 def hearings():
     cids = set(CFG['cids'])
     side = {}
@@ -117,7 +128,7 @@ def hearings():
     for ch in pd.read_csv(HFILE, dtype=str, keep_default_na=False, chunksize=50000):
         for r in ch[ch.crisis_id.isin(cids)].to_dict('records'):
             s = side.get(r['uid'], {})
-            out.append((r, dict(source='hearings', family='first', doc_id=s.get('hearing_id', ''), doc_title=s.get('hearing_title', ''),
+            out.append((r, dict(source='hearings', family='first', doc_id=s.get('hearing_id', ''), doc_title=htitle(s),
                                 prev_context=s.get('prev_text', ''), prev_label=s.get('prev_label', ''), target='', url='',
                                 match=s.get('match_method', ''))))
     return out
@@ -211,6 +222,8 @@ def cq():
         if d['id'] in want: docs[d['id']] = d
     tre = re.compile(CFG['cq_terms'], re.I)
     hs = L.hs
+    global GIVEN_ALL
+    GIVEN_ALL = {g for x in hs.given.dropna() for g in re.findall(r"[A-Z][a-z]+", str(x))[:1]} - {'The', 'In', 'On', 'At', 'But', 'And'}
     out, seen = [], set()
     for cid, doc in zip(links.crisno, links.doc_id):
         if doc not in docs: continue
@@ -243,9 +256,13 @@ def cq():
                 if ic in here: continue
                 strict = sur in COMMON or sur_n[L_key(sur)] > 1
                 tw = {'Sen', 'Sens', 'Senator', 'Senators'} if chx.get(ic) == 'S' else {'Rep', 'Reps', 'Representative', 'Representatives', 'Speaker'}
-                for m in re.finditer(r"(?:\b([A-Z][a-z]+)\.?\s+)?\b" + re.escape(sur) + r"\b", para):
+                ms = list(re.finditer(r"(?:\b([A-Z][a-z]+)\.?\s+)?\b" + re.escape(sur) + r"\b", para))
+                # another person with this surname in the paragraph ("columnist Paul Scott"): bare mentions are theirs
+                other = any(m.group(1) in GIVEN_ALL and m.group(1) not in given.get(ic, set()) and m.group(1) not in tw
+                            and m.group(1) not in OKPRE for m in ms)
+                for m in ms:
                     g = m.group(1)
-                    if g in tw or g in given.get(ic, set()) or (not strict and (g is None or g in ('Mr', 'Chairman', 'Leader', 'Whip', 'and'))):
+                    if g in tw or g in given.get(ic, set()) or (not strict and not other and (g is None or g in ('Mr', 'Chairman', 'Leader', 'Whip', 'and'))):
                         here[ic] = sur; break
             if not here or not (title_rel or tre.search(para)): continue
             date = None
@@ -586,6 +603,8 @@ def bills():
                 if uri in seen: continue
                 seen.add(uri)
                 bid = uri.rsplit('/', 1)[1]
+                if re.search(r"\bproviding for (?:the )?consideration of\b", f"{r.get('title') or ''} {r.get('summary') or ''}", re.I):
+                    continue    # House special rules (procedural; the Rules Committee member is listed as sponsor)
                 vs = sorted([v for v in (TT.get(uri) or {}).get('versions', []) if v.get('text')], key=lambda v: v.get('pubDate') or '')
                 if vs:
                     text, dt, ver = norm(vs[0]['text'].replace('\f', ' ')), DOC['bill'], vs[0].get('title', '')
@@ -637,14 +656,37 @@ def reports():
 
 
 # ------------------------------------------------------------------ presidential statements
+PRES_MAX = 6000
+
+
+def focus(excerpt, rx, maxc=PRES_MAX):
+    """Long presidential texts: keep the paragraphs that name the crisis with one paragraph either side (the
+    reporter's question and the rest of the answer), "[...]" between gaps, so the coder sees the crisis passages
+    rather than the first 6,000 characters."""
+    if len(norm(excerpt)) <= maxc: return norm(excerpt)
+    paras = [p for p in str(excerpt).split('\n') if p.strip() and p.strip() != '[...]']
+    hit = [i for i, p in enumerate(paras) if rx.search(p)]
+    for win in ((-1, 0, 1), (0, 1), (0,)):    # narrower context until the crisis passages fit
+        keep = sorted({i + d for i in hit for d in win if 0 <= i + d < len(paras)})
+        out, last = [], -2
+        for j in keep:
+            if j != last + 1 and out: out.append('[...]')
+            out.append(norm(paras[j])); last = j
+        txt = ' '.join(out)
+        if len(txt) <= maxc: break
+    return txt
+
+
 def presidency():
     out = []
+    prx = re.compile(CFG['pres_terms'])
     for cid in CFG['cids']:
         f = next((d / f'{cid}.json' for d in APP_DIRS if (d / f'{cid}.json').exists()), None)
         if f is None: print('no presidency harvest for', cid); continue
         for x in json.load(open(f))['docs']:
             date = x['iso_date'][:10]
-            text = norm(x['excerpt'])
+            if not prx.search(x['excerpt']): continue     # "missile" alone: aerospace, space, strikes (CMC review)
+            text = focus(x['excerpt'], prx)
             if len(text) < 100: continue
             row, inw = base_row(cid, date)
             row.update(uid=f"{cid}:app-{x['node']}", corpus='Presidency', speaker_id=f"president:{CFG['president']}", lawmaker=x['person'],

@@ -7,7 +7,9 @@ for the LLM run (human_labeled = 0). Extras that are not master columns go to a 
 Source implemented so far: published hearings (ProQuest Congressional, hearings_all), restricted as Michael asked
 for the pilot (Dec 7): hearing x crisis links rated core or related (hearing_relevance.csv), lawmaker turns whose
 cleaned text has at least 100 characters. Turns come from statements_hearings_parse.py (full-length turns, previous
-segment, sitting date).
+segment, sitting date). v2.3 (Dec 7): in-window turns whose crisis topic is not named in the turn, within 3,000
+characters before it, in the sitting title, or densely in the sitting (topic_ctx) go to
+hearings_core_related_csumf_offtopic.csv instead of the main file.
 
 Usage: python3 build_statements_csumf.py hearings OUTDIR HFULL_1.csv.gz [HFULL_2 ...]
 """
@@ -16,6 +18,7 @@ from pathlib import Path
 import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from csumf_lookups import Lookups, C4
+ON_TOPIC = {'turn', 'near', 'title', 'sitting_dense'}   # statements_hearings_parse.py v2.3 topic_ctx
 
 COLS = ("uid corpus crisis_id crisis_name era period date start_date end_date us_force_init crisis_status combat_status "
         "speaker_id lawmaker bioname icpsr state district party chamber fp_elite cmte_foreign_affairs_relations "
@@ -37,11 +40,20 @@ PAGENUM = re.compile(r'^\s*[\[(]?\d{1,4}[\])]?\s*$')
 RUNHEAD = re.compile(r'^\s*(\d{1,4}\s+[A-Z][A-Z0-9 ,.\'&-]{3,70}|[A-Z][A-Z0-9 ,.\'&-]{3,70}\s+\d{1,4})\s*$')
 
 
+def capsline(s):
+    letters = [c for c in s if c.isalpha()]
+    return len(letters) >= 6 and not any(c.islower() for c in letters) and len(s) <= 100
+
+
 def clean(t):
     """OCR'd GPO transcript text -> prose: drop page numbers and running heads at page breaks, rejoin hyphenated
-    line ends, one space between lines."""
+    line ends, one space between lines. v2.3 (2026-12-07): all-capital lines anywhere in the turn (running heads
+    without page numbers, editors' section headings such as "SITUATION IN CUBA" or "A SERIOUS THREAT") are dropped,
+    unless most of the turn's lines are capitals (typed all-caps transcripts)."""
     if not t: return ''
     lines, after_ff = [], 0
+    raw = [x.strip() for x in t.replace('\r', '').replace('\f', '\n').split('\n') if x.strip()]
+    drop_caps = sum(capsline(x) for x in raw) < 0.5 * max(1, len(raw))
     for ln in t.replace('\r', '').split('\n'):
         if '\f' in ln:
             after_ff = 2; ln = ln.replace('\f', ' ')
@@ -52,6 +64,7 @@ def clean(t):
         if len(s) < 40 and sum(ch.isalpha() for ch in s) < 0.4 * len(s): continue
         if after_ff and RUNHEAD.match(s) and len(s) <= 80:
             after_ff -= 1; continue
+        if drop_caps and capsline(s): continue
         after_ff = max(0, after_ff - 1)
         lines.append(s)
     out = ''
@@ -98,17 +111,19 @@ def build_hearings(outdir, parts):
     outdir = Path(outdir); outdir.mkdir(parents=True, exist_ok=True)
     fmain = open(outdir / 'hearings_core_related_csumf.csv', 'w', newline='', encoding='utf-8')
     fout = open(outdir / 'hearings_core_related_csumf_outside_window.csv', 'w', newline='', encoding='utf-8')
+    foff = open(outdir / 'hearings_core_related_csumf_offtopic.csv', 'w', newline='', encoding='utf-8')
     fside = gzip.open(outdir / 'hearings_core_related_sidecar.csv.gz', 'wt', newline='', encoding='utf-8')
     kw = dict(quoting=csv.QUOTE_ALL, doublequote=True, lineterminator='\n')
-    wm, wo = csv.writer(fmain, **kw), csv.writer(fout, **kw)
-    wm.writerow(COLS); wo.writerow(COLS)
+    wm, wo, wf = csv.writer(fmain, **kw), csv.writer(fout, **kw), csv.writer(foff, **kw)
+    wm.writerow(COLS); wo.writerow(COLS); wf.writerow(COLS)
     SIDE = ['uid', 'speech_id', 'source', 'hearing_id', 'hearing_title', 'committee', 'subtype', 'relevance', 'published',
             'date_source', 'n_sittings', 'page', 'turn_index', 'char_offset', 'label', 'label_title', 'match_method',
-            'match_note', 'inst_source', 'n_chars_raw', 'n_chars_text', 'text_cut', 'in_window', 'prev_label', 'prev_text']
+            'match_note', 'inst_source', 'n_chars_raw', 'n_chars_text', 'text_cut', 'in_window', 'sitting_title', 'topic_context',
+            'on_topic', 'prev_label', 'prev_text']
     ws = csv.DictWriter(fside, SIDE, **kw); ws.writeheader()
     reprints = set()
     c = dict(turns=0, drop_reprint=0, drop_unmatched_mr=0, drop_short=0, drop_delegate=0, drop_no_voteview=0, rows_main=0,
-             rows_outside=0, matched_rows=0, unmatched_rows=0)
+             rows_outside=0, rows_offtopic=0, matched_rows=0, unmatched_rows=0)
     for p in parts:
         for t in pd.read_csv(p, dtype=str, keep_default_na=False, chunksize=50000).__iter__():
             for r in t.itertuples(index=False):
@@ -119,6 +134,8 @@ def build_hearings(outdir, parts):
                 if r.icpsr == '' and r.label_title in UNMATCHED_DROP:
                     c['drop_unmatched_mr'] += 1; continue
                 text, cutwhy = cut(clean(r.statement_full))
+                if getattr(r, 'body_cut', ''): cutwhy = '+'.join(x for x in (r.body_cut, cutwhy) if x)
+                tctx = dict(x.split(':', 1) for x in (getattr(r, 'topic_ctx', '') or '').split(';') if ':' in x)
                 if len(text) < 100:
                     c['drop_short'] += 1; continue
                 date = r.session_date
@@ -147,8 +164,10 @@ def build_hearings(outdir, parts):
                                document_type=EXEC_DOCTYPE if exec_ else DOCTYPE.get(lk.subtype, 'Committee hearing remarks (transcript)'),
                                is_social='False', human_labeled='0')
                     inw = cf['crisis_status'] in ('pre_crisis', 'during_crisis')
-                    (wm if inw else wo).writerow([row[k] for k in COLS])
-                    c['rows_main' if inw else 'rows_outside'] += 1
+                    tflag = tctx.get(lk.crisno, '')
+                    on = tflag in ON_TOPIC or not tctx      # no topic flags (older parse): keep
+                    (wm if inw and on else wo if not inw else wf).writerow([row[k] for k in COLS])
+                    c['rows_main' if inw and on else 'rows_outside' if not inw else 'rows_offtopic'] += 1
                     c['matched_rows' if r.icpsr else 'unmatched_rows'] += 1
                     ws.writerow(dict(uid=row['uid'], speech_id=speech_id, source='hearings_all', hearing_id=r.hearing_id,
                                      hearing_title=lk.title, committee=r.committee, subtype=lk.subtype, relevance=lk.relevance,
@@ -156,9 +175,10 @@ def build_hearings(outdir, parts):
                                      page=r.page, turn_index=r.turn_index, char_offset=r.char_offset, label=r.label,
                                      label_title=r.label_title, match_method=r.match_method, match_note=r.match_note,
                                      inst_source=inst_src, n_chars_raw=r.n_chars, n_chars_text=len(text), text_cut=cutwhy, in_window=int(inw),
+                                     sitting_title=getattr(r, 'sitting_title', ''), topic_context=tflag, on_topic=int(on),
                                      prev_label=r.prev_label, prev_text=prev))
             print(p, c, flush=True)
-    for f in (fmain, fout, fside): f.close()
+    for f in (fmain, fout, foff, fside): f.close()
     log.update(c); log['reprint_hearings_dropped'] = sorted(reprints)
     json.dump(log, open(outdir / 'hearings_build_log.json', 'w'), indent=1)
     print(json.dumps(log, indent=1))
