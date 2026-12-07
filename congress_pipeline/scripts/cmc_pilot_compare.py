@@ -137,7 +137,7 @@ def odir(r):
 
 
 def ocollapse(ds):
-    s = set(d for d in ds if d)
+    s = set(d for d in ds if isinstance(d, str) and d)   # unclear rows are None, NaN after groupby
     if not s: return 'unclear'
     if s == {'admin'}: return 'admin_pre'
     s -= {'admin'}
