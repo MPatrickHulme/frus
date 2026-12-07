@@ -29,6 +29,14 @@ RUNS = {  # run name: (prompt family, output tag, corpus file, schemes)
     'cmc_pres':     ('pres',     'cmp',  'cmc_corpus_pres.csv',  ('tri', '8item')),
     'cmc_bill':     ('bill',     'cmb',  'cmc_corpus_bill.csv',  ('tri', '8item')),
     'cmc_report':   ('report',   'cmr',  'cmc_corpus_report.csv', ('tri', '8item')),
+    # Vietnam 1964-65 pilot (crises 210 Tonkin, 213 Pleiku, 10121 escalation)
+    'vn_first':     ('first',    'vnf',  'vn_corpus_first.csv',  ('tri', '8item')),
+    'vn_first_v2':  ('first_v2', 'vnf2', 'vn_corpus_first.csv',  ('tri',)),
+    'vn_third':     ('third',    'vnt',  'vn_corpus_third.csv',  ('tri', '8item')),
+    'vn_pres':      ('pres',     'vnp',  'vn_corpus_pres.csv',   ('tri', '8item')),
+    'vn_bill':      ('bill',     'vnb',  'vn_corpus_bill.csv',   ('tri', '8item')),
+    'vn_report':    ('report',   'vnr',  'vn_corpus_report.csv', ('tri', '8item')),
+    'vn_letter':    ('letter',   'vnl',  'vn_corpus_letter.csv', ('tri', '8item')),
 }
 _orig = wb.war_config
 

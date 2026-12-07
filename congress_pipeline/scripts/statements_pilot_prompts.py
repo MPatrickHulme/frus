@@ -94,6 +94,11 @@ SYS['first'] = (SYSTEM_QTRI + TRANSCRIPTS, SYSTEM_8Q + TRANSCRIPTS + "\nIf relev
 SYS['first_v2'] = (SYSTEM_QTRI + TRANSCRIPTS + WORDING,
                    SYSTEM_8Q + TRANSCRIPTS + WORDING + "\nIf relevant is false, set all eight items to 0.")
 
+LETTERS = r"""
+
+LETTERS. Every statement here is a private letter or memorandum that the lawmaker wrote to the President or a senior administration official, as printed in the State Department's Foreign Relations of the United States series. Code the writer's own position. Advice counts as a position: urging more or firmer military action is support; urging restraint, negotiation, withdrawal, or limits on U.S. military involvement is oppose; backing the use of force while urging clear limits on it is mixed. Views the writer reports from other people (colleagues, constituents, foreign leaders) are context, not the writer's position, unless the writer adopts them."""
+SYS['letter'] = (SYSTEM_QTRI + LETTERS, SYSTEM_8Q + LETTERS + "\nIf relevant is false, set all eight items to 0.")
+
 _T_TRI = ("You are shown ONE passage from a third-person account -- a CQ Almanac news summary, or a U.S. government record "
           "such as a State Department or White House memorandum, cable, or meeting minutes -- that mentions a TARGET "
           "LAWMAKER, together with the international crisis it concerns and the dates that crisis spans. Assign EXACTLY "
@@ -153,12 +158,12 @@ SYS['report'] = (_swap(SYSTEM_QTRI, TRI_OPEN, _R_TRI) + VIEWS,
                  + "\nIf relevant is false, set all eight items to 0.")
 
 RF = RFT
-MAXCHARS = {'first': 6000, 'first_v2': 6000, 'third': 6000, 'pres': 6000, 'bill': 6000, 'report': 12000}
+MAXCHARS = {'first': 6000, 'first_v2': 6000, 'third': 6000, 'pres': 6000, 'bill': 6000, 'report': 12000, 'letter': 12000}
 CTXCHARS = 1200
 NOUN = {'first': "this speaker's", 'first_v2': "this speaker's", 'third': "the TARGET LAWMAKER's",
-        'pres': "the President's", 'bill': "this measure's", 'report': "the signers'"}
+        'pres': "the President's", 'bill': "this measure's", 'report': "the signers'", 'letter': "the writer's"}
 LABEL = {'first': 'STATEMENT', 'first_v2': 'STATEMENT', 'third': 'PASSAGE', 'pres': 'STATEMENT',
-         'bill': 'MEASURE', 'report': 'VIEWS SECTION'}
+         'bill': 'MEASURE', 'report': 'VIEWS SECTION', 'letter': 'LETTER'}
 
 
 def _s(v):
