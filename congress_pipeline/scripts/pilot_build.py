@@ -28,7 +28,7 @@ Rows under 100 characters are dropped. Newspapers are left out (ProQuest HNP on 
 
 Usage: python3 pilot_build.py cmc|vn OUTDIR
 """
-import csv, gzip, json, re, sys, html
+import collections, csv, gzip, json, re, sys, html
 from pathlib import Path
 import pandas as pd
 from lxml import etree
@@ -65,10 +65,10 @@ LOCAL_HEARINGS = [   # hearings missing from the ProQuest collection, OCR of Mic
          title='Authorizing the President to order units and members in the Ready Reserve to active duty (S.J.Res. 224)',
          file='HRG-1962-SAS-0016.txt')]
 PILOTS = {
-    'cmc': dict(cids=['196'], president='Kennedy', tapes=True, local=LOCAL_HEARINGS, cq_prefix=('cqal62',),
+    'cmc': dict(cids=['196'], president='Kennedy', tapes=True, local=LOCAL_HEARINGS, cq_prefix=('cqal62',), cq_terms=r'Cuba|Castro|missile|quarantine|blockade',
                 frus_vols=['frus1961-63v10', 'frus1961-63v10-12mSupp', 'frus1961-63v11', 'frus1961-63v06'],
                 frus_core={'frus1961-63v11'}, frus_terms=r'Cuba|Castro|missile|quarantine|blockade'),
-    'vn': dict(cids=['210', '213', '10121'], president='Johnson', tapes=False, local=[], cq_prefix=('cqal64', 'cqal65'),
+    'vn': dict(cids=['210', '213', '10121'], president='Johnson', tapes=False, local=[], cq_prefix=('cqal64', 'cqal65'), cq_terms=r'Viet|Tonkin|Southeast Asia|Indochin|Hanoi|Saigon|Pleiku|SEATO',
                frus_vols=['frus1964-68v01', 'frus1964-68v02', 'frus1964-68v03', 'frus1964-68v27', 'frus1964-68v28'],
                frus_core={'frus1964-68v01', 'frus1964-68v02', 'frus1964-68v03'},
                frus_terms=r'Viet|Indochin|Tonkin|Southeast Asia|Pleiku|Hanoi|Saigon'),
@@ -190,33 +190,80 @@ def last_date(text, year):
     return f'{year}-{ds[-1][0]:02d}-{ds[-1][1]:02d}' if ds else None
 
 
+CQNAME = re.compile(r"((?:[A-Z][\w.]*\.?\s+){0,3}?(?:Mc|Mac|O')?[A-Z][a-zA-Z'\-]+)\s*\(([DR])[\s.-]+([A-Z][A-Za-z.]*(?:\s[A-Z][A-Za-z.]*)?)\)")
+CQTITLE = re.compile(r"\b(Sens?\.|Senators?|Reps?\.|Representatives?|Speaker|Rep)\s*$")
+
+
 def cq():
-    s = pd.read_csv(CQ / 'cq_statements_crisis.csv', dtype=str, keep_default_na=False)
-    s = s[s.crisno.isin(CFG['cids']) & s.doc_id.str[:6].isin(CFG['cq_prefix']) & (s.crisis_term_in_para == '1') & (s.icpsr != '')]
-    want = set(s.doc_id)
+    """CQ Almanac paragraphs naming a lawmaker, in the crisis articles of the pilot's almanac years. A lawmaker is
+    identified by CQ's "Name (D State.)" form (surname + state + party resolve to one member of the Congress then
+    sitting; chamber from a preceding "Sen./Rep." when given), and later in the same article by surname alone (with
+    "Sen./Rep." or given name when the surname is a common word or shared). A paragraph counts when the article title
+    names the crisis or the paragraph has a crisis term. Passage = that paragraph; date = its last date, else the
+    nearest earlier paragraph's. (The all-crises CQ statement table keeps only sentences with a verb of saying;
+    this scan also keeps sponsorships, votes and lists, as the Opus pilots coded.)"""
+    links = pd.read_csv(CQ / 'cq_crisis_docs.csv', dtype=str, keep_default_na=False)
+    links = links[links.crisno.isin(CFG['cids']) & links.doc_id.str[:6].isin(CFG['cq_prefix'])].drop_duplicates(['crisno', 'doc_id'])
+    want = set(links.doc_id)
     docs = {}
     for l in gzip.open(CQ / 'cq_docs.jsonl.gz', 'rt'):
         d = json.loads(l)
         if d['id'] in want: docs[d['id']] = d
-    out = []
-    for (cid, doc, ic, pi), g in s.groupby(['crisno', 'doc_id', 'icpsr', 'para_idx']):
-        year = 1900 + int(doc[4:6])
-        paras = [p for p in re.split(r'\n\s*\n', docs[doc]['text']) if p.strip()]
-        pi = int(pi); para = norm(paras[pi])
-        date = None
-        for j in range(pi, -1, -1):   # this paragraph's last date, else the nearest earlier paragraph's
-            date = last_date(paras[j], year)
-            if date: break
-        date = date or f'{year}-12-31'
-        row, inw = base_row(cid, date)
-        src = person_row(row, ic, date, g.chamber.iloc[0])
-        if src is None: continue
-        prev = norm(paras[pi - 1]) if pi else ''
-        row.update(uid=f'{cid}:{doc}_p{pi:03d}_{ic}', corpus='CQ', speaker_id=f'icpsr:{ic}', lawmaker=g.lawmaker_matched.iloc[0],
-                   text=para, document_type=DOC['cq'])
-        out.append((row, dict(source='cq_almanac', family='third', doc_id=doc, doc_title=docs[doc]['title'], prev_context=prev[-1500:],
-                              prev_label='', target=g.lawmaker_matched.iloc[0], target_text=g.lawmaker_text.iloc[0], url='',
-                              match=g.match_method.iloc[0], date_source='paragraph' if last_date(paras[pi], year) else 'earlier_paragraph')))
+    tre = re.compile(CFG['cq_terms'], re.I)
+    hs = L.hs
+    out, seen = [], set()
+    for cid, doc in zip(links.crisno, links.doc_id):
+        if doc not in docs: continue
+        year = 1900 + int(doc[4:6]); cg = congress_of(f'{year}-06-30')
+        H = hs[hs.congress == cg]
+        given = {r.icpsr: set(re.findall(r"[A-Z][a-z]+", r.given)) for r in H.itertuples()}
+        chx = dict(zip(H.icpsr, H.chx))
+        title_rel = bool(tre.search(docs[doc]['title']))
+        paras = [norm(p) for p in re.split(r'\n\s*\n', docs[doc]['text']) if p.strip()]
+        found = {}   # icpsr -> surname, in article order
+        per = []
+        for pi, para in enumerate(paras):
+            here = {}
+            for m in CQNAME.finditer(para):
+                nm = m.group(1).split(); sur = nm[-1]
+                st = TP.STATES.get(m.group(3).strip()) or AP_STATES.get(m.group(3).replace(' ', ''))
+                if not st: continue
+                pre = CQTITLE.search(para[:m.start()][-14:])
+                ch = title_chamber(pre.group(1)) if pre else None
+                pl = H[(H.lastn == L_key(sur)) & (H.state_abbrev == st)]
+                if ch: pl = pl[pl.chx == ch] if (pl.chx == ch).any() else pl
+                if pl.icpsr.nunique() > 1: pl = pl[[bool(set(nm[:-1]) & given.get(i, set())) for i in pl.icpsr]]
+                if pl.icpsr.nunique() == 1:
+                    ic = pl.icpsr.iloc[0]; here[ic] = sur; found.setdefault(ic, sur)
+            per.append(here)
+        sur_n = collections.Counter(L_key(v) for v in found.values())
+        for pi, para in enumerate(paras):
+            here = dict(per[pi])
+            for ic, sur in found.items():   # later mentions by surname
+                if ic in here: continue
+                strict = sur in COMMON or sur_n[L_key(sur)] > 1
+                tw = {'Sen', 'Sens', 'Senator', 'Senators'} if chx.get(ic) == 'S' else {'Rep', 'Reps', 'Representative', 'Representatives', 'Speaker'}
+                for m in re.finditer(r"(?:\b([A-Z][a-z]+)\.?\s+)?\b" + re.escape(sur) + r"\b", para):
+                    g = m.group(1)
+                    if g in tw or g in given.get(ic, set()) or (not strict and (g is None or g in ('Mr', 'Chairman', 'Leader', 'Whip', 'and'))):
+                        here[ic] = sur; break
+            if not here or not (title_rel or tre.search(para)): continue
+            date = None
+            for j in range(pi, -1, -1):
+                date = last_date(paras[j], year)
+                if date: break
+            date = date or f'{year}-12-31'
+            for ic, sur in here.items():
+                if (cid, doc, pi, ic) in seen: continue
+                seen.add((cid, doc, pi, ic))
+                row, inw = base_row(cid, date)
+                if person_row(row, ic, date) is None: continue
+                row.update(uid=f'{cid}:{doc}_p{pi:03d}_{ic}', corpus='CQ', speaker_id=f'icpsr:{ic}', lawmaker=name_of(ic),
+                           text=para, document_type=DOC['cq'])
+                out.append((row, dict(source='cq_almanac', family='third', doc_id=doc, doc_title=docs[doc]['title'],
+                                      prev_context=(paras[pi - 1] if pi else '')[-1500:], prev_label='', target=name_of(ic),
+                                      target_text=sur, url='', match='name_state' if ic in per[pi] else 'surname_in_article',
+                                      date_source='paragraph' if last_date(para, year) else 'earlier_paragraph')))
     return out
 
 
@@ -493,7 +540,7 @@ def frus():
 
 def title_chamber(t):
     w = t.split()[0]
-    return 'S' if w.startswith('Sen') else ('H' if re.match(r'Congressm|Representativ|Rep\.|Speaker', w) else None)
+    return 'S' if w.startswith('Sen') else ('H' if re.match(r'Congressm|Rep|Speaker', w) else None)
 
 
 def text_date(t, dmin, dmax):
