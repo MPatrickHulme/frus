@@ -1,8 +1,8 @@
 #!/bin/bash
 # STEP 2 of the new-media WAR files: hearings found by the new war-year ProQuest searches (Dec 8 2026), first-person
-# statements only. 173,194 units in 7 runs warh_<war>_first (tags y<W>f), coded three-way (tri) AND 8-item in one pass,
+# statements only, crisis hearing screen applied (core/related hearings only, war_hearing_relevance.py). 118,156 units in 7 runs warh_<war>_first (tags y<W>f), coded three-way (tri) AND 8-item in one pass,
 # Opus tiebreak on three-way splits (tri only, TB_ONE=0). Same prompts as war_<war>_first (system sha256 identical; see
-# warh8_prompts_sha256.csv). Estimated ~$585 (Grok ~$355, Gemini ~$187, Luna ~$35, Opus ~$7). Submit needs Michael's typed OK.
+# warh8_prompts_sha256.csv). Estimated ~$400 (Grok ~$242, Gemini ~$128, Luna ~$24, Opus ~$5); Michael approved up to $585 (Dec 8 18:03 UTC). Submit needs Michael's typed OK.
 # Run on the Mac from ~/css-relabel (.env, war_batch.py, <war>_war_prompt*.py modules, data/, out/):
 #   cd ~/css-relabel && caffeinate -i bash "$SRC/run_war2.sh" setup
 #   ... check | submit | status | retrieve | tb_select | tb_submit | tb_status | tb_retrieve | collect
