@@ -234,6 +234,13 @@ _CQDOCS = None
 _CQCG = {}
 
 
+def cq_year(doc):
+    """Almanac year from the doc id ("cqal65-..." = 1965, "cqal03-..." = 2003). Dec 8 fix: the full run read every id
+    as 19xx, so the 2000-2010 almanacs (146 article links, 18 crises) were matched against 1900s rosters and gave no rows."""
+    yy = int(doc[4:6])
+    return (1900 if yy >= 40 else 2000) + yy
+
+
 def cq():
     """CQ Almanac paragraphs naming a lawmaker, in the crisis articles of the pilot's almanac years. A lawmaker is
     identified by CQ's "Name (D State.)" form (surname + state + party resolve to one member of the Congress then
@@ -242,8 +249,11 @@ def cq():
     names the crisis or the paragraph has a crisis term. Passage = that paragraph; date = its last date, else the
     nearest earlier paragraph's. (The all-crises CQ statement table keeps only sentences with a verb of saying;
     this scan also keeps sponsorships, votes and lists, as the Opus pilots coded.)"""
-    links = pd.read_csv(CQ / 'cq_crisis_docs.csv', dtype=str, keep_default_na=False)
-    links = links[links.crisno.isin(CFG['cids']) & links.doc_id.str[:6].isin(CFG['cq_prefix'])].drop_duplicates(['crisno', 'doc_id'])
+    if CFG.get('cq_links') is not None:   # war files (war_build.py): articles chosen by date and war terms
+        links = CFG['cq_links']
+    else:
+        links = pd.read_csv(CQ / 'cq_crisis_docs.csv', dtype=str, keep_default_na=False)
+        links = links[links.crisno.isin(CFG['cids']) & links.doc_id.str[:6].isin(CFG['cq_prefix'])].drop_duplicates(['crisno', 'doc_id'])
     want = set(links.doc_id)
     global _CQDOCS
     if _CQDOCS is None:   # all-crises builds call cq() once per crisis: read the almanac once
@@ -258,7 +268,7 @@ def cq():
     out, seen = [], set()
     for cid, doc in zip(links.crisno, links.doc_id):
         if doc not in docs: continue
-        year = 1900 + int(doc[4:6]); cg = congress_of(f'{year}-06-30')
+        year = cq_year(doc); cg = congress_of(f'{year}-06-30')
         if cg not in _CQCG:   # per-Congress member tables, built once
             H0 = hs[hs.congress == cg]
             _CQCG[cg] = (H0, {r.icpsr: set(re.findall(r"[A-Z][a-z]+", r.given)) for r in H0.itertuples()}, dict(zip(H0.icpsr, H0.chx)),
@@ -671,7 +681,9 @@ def bills():
     (uid = <cid>:bill-<id>-<icpsr>) carrying the same text. Text = earliest ProQuest bill-text version (pdf.js OCR
     layer); the ProQuest summary when no text was collected (only war-relevant bills were fetched). Date = introduced."""
     from csp import ids
-    if CFG.get('bills_all'):    # non-pilot crises: the Dec 6 all-crises exports (bills_all/)
+    if CFG.get('bills_inputs') is not None:   # war files: records pooled from every crisis search
+        S, H, TT = CFG['bills_inputs']
+    elif CFG.get('bills_all'):    # non-pilot crises: the Dec 6 all-crises exports (bills_all/)
         S, H, TT = bills_all_inputs()
     else:
         S = json.load(open(PQP / 'pq_pilots_bills_reports_search.json'))
@@ -741,8 +753,11 @@ def reports():
     """Views sections (report_build.py) of reports linked to a pilot crisis; one unit per crisis x section, one row per
     signer matched to an ICPSR (ambiguous signers dropped). Date = report publication date."""
     R = DATA / 'pq_reports'
-    lk = pd.read_csv(R / 'pq_report_crisis_links.csv', dtype=str, keep_default_na=False)
-    lk = lk[lk.crisno.isin(CFG['cids'])].drop_duplicates(['crisno', 'uri'])
+    if CFG.get('report_links') is not None:   # war files
+        lk = CFG['report_links']
+    else:
+        lk = pd.read_csv(R / 'pq_report_crisis_links.csv', dtype=str, keep_default_na=False)
+        lk = lk[lk.crisno.isin(CFG['cids'])].drop_duplicates(['crisno', 'uri'])
     vw = pd.read_csv(R / 'report_views.csv', dtype=str, keep_default_na=False)
     sg = pd.read_csv(R / 'report_view_signers.csv', dtype=str, keep_default_na=False)
     sg = sg[sg.icpsr != '']
@@ -801,9 +816,13 @@ def presidency():
     out = []
     prx = re.compile(CFG['pres_terms'])
     for cid in CFG['cids']:
-        f = next((d / f'{cid}.json' for d in APP_DIRS if (d / f'{cid}.json').exists()), None)
-        if f is None: print('no presidency harvest for', cid); continue
-        for x in json.load(open(f))['docs']:
+        if CFG.get('pres_docs') is not None:   # war files: documents pooled from every crisis harvest
+            docs = CFG['pres_docs']
+        else:
+            f = next((d / f'{cid}.json' for d in APP_DIRS if (d / f'{cid}.json').exists()), None)
+            if f is None: print('no presidency harvest for', cid); continue
+            docs = json.load(open(f))['docs']
+        for x in docs:
             if x.get('error') or not x.get('iso_date'): continue   # failed fetches in the harvest
             date = x['iso_date'][:10]
             if not prx.search(x['excerpt']): continue     # "missile" alone: aerospace, space, strikes (CMC review)

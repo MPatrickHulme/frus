@@ -1,0 +1,120 @@
+"""Prompt families for the new-media WAR files (2026-12-08), the war counterpart of statements_pilot_prompts.py.
+
+Base = CSUMF's own war instrument for each war (06_code/<war>_war_prompt.py: the tripartite system prompt written for
+CR_wars_wide, plus its dated TIMELINE of U.S. action), so new-media war labels are judged exactly as the Record's war
+labels: support / oppose RELATIVE TO WHAT THE UNITED STATES WAS DOING AT THE STATEMENT'S DATE. Changes, and only these:
+  1. Opening paragraph: "coding U.S. lawmakers' statements" (not "floor speeches"); who is blinded depends on the family.
+  2. Second paragraph names the medium instead of "ONE Congressional Record speech", and the subject being coded (the
+     speaker, the TARGET LAWMAKER, the President, the measure, the signers, the writer).
+  3. "speech" -> "statement" in the instructions; the CR-specific TEXT CONVENTIONS paragraph -> a general OCR note.
+  4. The medium blocks of the crisis families are appended (TRANSCRIPTS, REPORTED POSITIONS, PRESIDENTIAL STATEMENTS
+     incl. the v2 lines, BILLS AND RESOLUTIONS, COMMITTEE REPORT VIEWS, LETTERS), with "crisis" -> "war". The crisis
+     families' AID AND BUDGETS block is NOT added: each war instrument has its own aid / appropriations carve-outs
+     (e.g. WWII treats Lend-Lease as force-adjacent), and those govern.
+  5. User message: the CONFLICT line and the TIMELINE come FIRST and the statement's date after them, so the long fixed
+     part of every request is one cacheable prefix (CSUMF put the date between them). Same content otherwise.
+Usage: config(war, fam, tag, corpus) -> war_batch config (tripartite only)."""
+import os, re, sys
+CODE = os.environ.get('CSUMF_CODE', os.path.expanduser('~/Documents/CSUMF_WARS_RELEASE/06_code'))
+if CODE not in sys.path: sys.path.insert(0, CODE)
+import importlib
+import statements_pilot_prompts as SP
+
+MOD = {'wwi': ('wwi_war_prompt', 'SYSTEM_WW1', 'TIMELINE_WW1'), 'wwii': ('wwii_war_prompt', 'SYSTEM_WW2', 'TIMELINE_WW2'),
+       'korea': ('korea_war_prompt', 'SYSTEM_KW', 'TIMELINE_KOREA'), 'vietnam': ('vietnam_war_prompt', 'SYSTEM_VW', 'TIMELINE'),
+       'gulf': ('gulf_war_prompt', 'SYSTEM_GW', 'TIMELINE_GULF'), 'afghanistan': ('afghan_war_prompt', 'SYSTEM_AW', 'TIMELINE_AFGHAN'),
+       'iraq': ('iraq_war_prompt', 'SYSTEM_IW', 'TIMELINE_IRAQ')}
+REFERENT = {'wwi': 'in the European war', 'wwii': 'against the Axis', 'korea': 'in Korea', 'vietnam': 'in Indochina',
+            'gulf': 'against Iraq', 'afghanistan': 'in Afghanistan', 'iraq': 'in Iraq'}
+OPEN0 = ("You are a nonpartisan congressional analyst coding U.S. floor speeches for a political science project on war "
+         "powers. The speaker's name and party are withheld; judge only the text, and never guess partisanship.")
+NEW0 = "You are a nonpartisan congressional analyst coding U.S. lawmakers' statements for a political science project on war powers. "
+BLIND = {'first': "The speaker's name and party are withheld; judge only the text, and never guess partisanship.",
+         'third': "The target lawmaker is named only so that you can find them in the passage; their party is withheld. Judge only the text, and never guess partisanship.",
+         'pres': "The President's name and party are withheld; judge only the text, and never guess partisanship.",
+         'bill': "The sponsors' names and parties are withheld; judge only the text, and never guess partisanship.",
+         'report': "The signers' names and parties are withheld where possible; judge only the text, and never guess partisanship.",
+         'letter': "The writer's name and party are withheld; judge only the text, and never guess partisanship."}
+MEDIUM = {'first': "ONE lawmaker's turn in a transcript (a congressional committee hearing or executive session, or a recorded meeting with the President at the White House)",
+          'third': "ONE passage from a third-person account (a CQ Almanac news summary, or a U.S. government record such as a State Department or White House memorandum, cable, or meeting minutes) that mentions a TARGET LAWMAKER",
+          'pres': "ONE public statement by the President of the United States (a speech, address, press conference, message, proclamation, or interview)",
+          'bill': "the text (or, when no text was collected, the official summary) of ONE bill or resolution introduced in the U.S. Congress",
+          'report': "ONE section of a congressional committee report (the minority, additional, dissenting, supplemental, separate, or individual views)",
+          'letter': "ONE letter or memorandum that a lawmaker wrote to the President or a senior administration official, as printed in the State Department's Foreign Relations of the United States series"}
+SUBJECT = {'first': "the speaker's position", 'third': "the TARGET LAWMAKER's position, as the passage reports it,",
+           'pres': "the PRESIDENT's position", 'bill': "the position that the measure expresses", 'report': "the SIGNERS' position",
+           'letter': "the writer's position"}
+TEXTCONV = ("TEXT CONVENTIONS: much of this text was scanned from print or typescript, so expect OCR errors (broken or run-together "
+            "words, stray characters, periods where commas belong, running page heads) -- read through them as prose. Some entries "
+            "begin or end mid-sentence; code whatever is expressed, else irrelevant.")
+
+
+def _war(text):
+    for a, b in (("THIS crisis", "THIS war"), ("this crisis", "this war"), ("the crisis", "the war")):
+        text = text.replace(a, b)
+    return text
+
+
+BLOCKS = {'first': SP.TRANSCRIPTS.split(SP.AID)[0], 'third': SP.REPORTED.split(SP.AID)[0], 'pres': SP.PRES,
+          'bill': SP.BILLS, 'report': SP.VIEWS.split(SP.AID)[0], 'letter': SP.LETTERS.split(SP.AID)[0]}
+BLOCKS = {k: _war(v) for k, v in BLOCKS.items()}
+
+
+def base(war):
+    m, s, t = MOD[war]
+    mod = importlib.import_module(m)
+    src = open(mod.__file__).read()
+    conflict = re.search(r'CONFLICT: ([^"\\]+)', src).group(1).strip()
+    return getattr(mod, s), getattr(mod, t), conflict
+
+
+def system(war, fam):
+    S, _, _ = base(war)
+    assert S.startswith(OPEN0), war
+    paras = S.split('\n\n')
+    paras[0] = NEW0 + BLIND[fam]
+    p1 = paras[1]
+    assert p1.startswith('You are shown ONE Congressional Record speech'), (war, p1[:80])
+    p1 = p1.replace('ONE Congressional Record speech', MEDIUM[fam], 1)
+    assert "label for the speaker's position" in p1, (war, p1[:300])
+    p1 = p1.replace("label for the speaker's position", "label for " + SUBJECT[fam], 1)
+    paras[1] = p1
+    k = [i for i, p in enumerate(paras) if p.startswith('TEXT CONVENTIONS')]
+    assert len(k) == 1, war
+    paras[k[0]] = TEXTCONV
+    out = '\n\n'.join(paras)
+    out = re.sub(r"\bspeeches\b", "statements", out); out = re.sub(r"\bspeech\b", "statement", out)
+    out = re.sub(r"\bSpeech\b", "Statement", out); out = re.sub(r"\bSPEECH\b", "STATEMENT", out)
+    return out + BLOCKS[fam]
+
+
+NOUN = {'first': "this speaker's", 'third': "the TARGET LAWMAKER's", 'pres': "the President's", 'bill': "this measure's",
+        'report': "the signers'", 'letter': "the writer's"}
+
+
+def make_up(war, fam):
+    _, T, conflict = base(war)
+    pre = (f"CONFLICT: {conflict}\n\nWHAT THE UNITED STATES WAS ACTUALLY DOING (use the statement's date with the timeline "
+           f"below to fix what was under debate AT THIS DATE, and judge the position relative to that):\n{T}\n\n")
+    def up(row):
+        h = (f"This {'measure' if fam == 'bill' else 'document'}'s date: {row['date']}.  "
+             f"Document type: {SP._s(row.get('document_type')) or 'Congressional statement'}.\n")
+        if fam == 'third' and SP._s(row.get('target')): h += f"TARGET LAWMAKER: {SP._s(row.get('target'))}\n"
+        if fam == 'first' and SP._s(row.get('doc_title')): h += f"Hearing or meeting: {SP._s(row.get('doc_title'))[:300]}\n"
+        return (pre + h + f"\nClassify {NOUN[fam]} overall position on American military force {REFERENT[war]} as exactly "
+                "ONE of: support, oppose, mixed, irrelevant.\n\n" + SP._body(fam, row))
+    return up
+
+
+def config(war, fam, tag, corpus):
+    return dict(tag=tag, corpus=corpus, tri=dict(system=system(war, fam), rf=SP.RF, up=make_up(war, fam), maxtok=220))
+
+
+if __name__ == '__main__':
+    for w in MOD:
+        for f in BLOCKS:
+            s = system(w, f); u = make_up(w, f)({'date': '1966-05-04', 'text': 'x', 'document_type': 'Committee hearing remarks (transcript)', 'target': 'Sen. J. W. Fulbright'})
+            print(w, f, 'system', len(s), 'user prefix', len(u))
+    print(system('vietnam', 'first')[:1500]); print('...'); print(system('vietnam', 'first')[-2500:])
+    print(make_up('gulf', 'third')({'date': '1990-11-30', 'text': 'Sen. Nunn urged that sanctions be given more time.', 'target': 'Sen. Sam Nunn',
+                                    'document_type': 'CQ Almanac account of a lawmaker (third person)'})[-700:])
