@@ -56,7 +56,8 @@ def intervals():
         L += yaml.load(open(LEGIS / f), Loader=getattr(yaml, 'CSafeLoader', yaml.SafeLoader))
     T, B = {}, {}
     for p in L:
-        tt = [(legal_start(dt.date.fromisoformat(t['start'])), dt.date.fromisoformat(t['end'])) for t in p['terms']]
+        tt = [(legal_start(dt.date.fromisoformat(t['start'])), dt.date.fromisoformat(t['end']),
+               'House' if t['type'] == 'rep' else 'Senate') for t in p['terms']]
         if p['id'].get('bioguide'): B[p['id']['bioguide']] = tt
         if p['id'].get('icpsr') is not None: T.setdefault(int(p['id']['icpsr']), []).extend(tt)
     # Voteview gives party switchers a new ICPSR (Morse, Riegle, Thurmond, Shelby ...); congress-legislators keeps
@@ -68,24 +69,26 @@ def intervals():
     # 1967-69): add each Voteview House/Senate membership (one Congress) that no listed term overlaps.
     # Voteview also lists members re-elected who died before the new Congress met (Rivers 1970, Ryan 1978): skip a
     # Congress that starts after the death year, and any Congress a listed term already touches (Truman 1945,
-    # Biden 2009 left days into it).
+    # Biden 2009 left days into it). Overlap is checked within a chamber: a House Congress is filled even when the
+    # member moved to the Senate during it (Bender 1954, Goodell 1968, Mead 1938).
     H = pd.read_csv(MEMBERS, usecols=['congress', 'chamber', 'icpsr', 'died'], dtype=str)
     H = H[(H.chamber != 'President') & H.icpsr.notna()]
-    for c, ic, died in H[['congress', 'icpsr', 'died']].drop_duplicates(['congress', 'icpsr']).itertuples(index=False):
+    for c, ic, died, chamber in H[['congress', 'icpsr', 'died', 'chamber']].drop_duplicates(
+            ['congress', 'icpsr', 'chamber']).itertuples(index=False):
         s, e = congress_span(int(c)); tt = T.setdefault(int(ic), [])
         if isinstance(died, str) and died.strip() and int(float(died)) < s.year: continue
-        if not any((min(b, e) - max(a, s)).days > 0 for a, b in tt): tt.append((s, e))
+        if not any(ch == chamber and (min(b, e) - max(a, s)).days > 0 for a, b, ch in tt): tt.append((s, e, chamber))
     for ic, tt in EXTRA_TERMS.items():
-        T.setdefault(ic, []).extend((dt.date.fromisoformat(a), dt.date.fromisoformat(b)) for a, b in tt)
+        T.setdefault(ic, []).extend((dt.date.fromisoformat(a), dt.date.fromisoformat(b), '') for a, b in tt)
     for ic, (left, back) in EARLY_EXIT.items():
         left = dt.date.fromisoformat(left); back = dt.date.fromisoformat(back) if back else None
         new = []
-        for s, e in T.get(ic, []):
-            if s <= left <= e: new.append((s, left))
-            elif back and s >= back: new.append((s, e))
-            elif e < left: new.append((s, e))
+        for s, e, ch in T.get(ic, []):
+            if s <= left <= e: new.append((s, left, ch))
+            elif back and s >= back: new.append((s, e, ch))
+            elif e < left: new.append((s, e, ch))
         T[ic] = new
-    return {ic: sorted(set(tt)) for ic, tt in T.items()}
+    return {ic: sorted({(s, e) for s, e, _ in tt}) for ic, tt in T.items()}
 
 
 def load_terms():
