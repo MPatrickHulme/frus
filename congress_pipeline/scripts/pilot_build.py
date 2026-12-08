@@ -216,8 +216,12 @@ DATE_RE = re.compile(r'\b(Jan|Feb|March|Mar|April|Apr|May|June|July|Aug|Sept|Sep
 
 def last_date(text, year):
     ds = [(MONTHS[m.group(1)[:3].lower()], int(m.group(2))) for m in DATE_RE.finditer(text)]
-    ds = [d for d in ds if 1 <= d[1] <= 31]
-    return f'{year}-{ds[-1][0]:02d}-{ds[-1][1]:02d}' if ds else None
+    import datetime as _dt
+    ok = []
+    for mo, dy in ds:
+        try: _dt.date(int(year), mo, dy); ok.append((mo, dy))
+        except ValueError: pass       # "Feb. 30" (OCR) is not a date
+    return f'{year}-{ok[-1][0]:02d}-{ok[-1][1]:02d}' if ok else None
 
 
 CQNAME = re.compile(r"((?:[A-Z][\w.]*\.?\s+){0,3}?(?:Mc|Mac|O')?[A-Z][a-zA-Z'\-]+)\s*\(([DR])[\s.-]+([A-Z][A-Za-z.]*(?:\s[A-Z][A-Za-z.]*)?)\)")
@@ -569,18 +573,56 @@ def frus():
                                      if (ref and ref in pr and (sur not in COMMON or bare(sur, ic, t, True)))   # tagged "Long An"
                                      or titled_re.search(t) or bare(sur, ic, t, strict)})
                 if not hp: continue
+                # Dec 8 QA: a member named only in an attendee list, appointment log or footnote ID got a unit with no
+                # position in it, and group statements ("a unanimous reaction of the Members of Congress", "their full
+                # agreement") were cut away. Short documents now go whole; otherwise naming paragraphs plus the
+                # paragraphs that state the group's view; list-only passages with no group statement are dropped.
+                main_hp = [i for i in hp if i < nmain]
+                substantive = [i for i in main_hp if not listlike(pel[i][0])]
+                how2 = how
+                if len(whole) <= FRUS_WHOLE_MAX:
+                    hp = list(range(nmain)); how2 = how + '+whole_doc'
+                elif not substantive:
+                    grp = [i for i in range(nmain) if GROUP.search(pel[i][0]) and i not in hp]
+                    if not grp: continue                                           # attendee list / footnote only
+                    hp = sorted(set(main_hp) | set(grp)); how2 = how + '+group_statement'
+                else:
+                    grp = [i for i in range(nmain) if GROUP.search(pel[i][0]) and any(listlike(pel[j][0]) for j in main_hp)]
+                    if grp: hp = sorted(set(hp) | set(grp)); how2 = how + '+group_statement'
                 parts, last = [], None
                 for i in hp:
                     if last is not None and i > last + 1: parts.append('[...]')
                     parts.append(pel[i][0]); last = i
                 text = ' '.join(parts)
                 if len(text) < 100: continue
+                how = how2
                 date = None
                 if ednote:
                     date = text_date(pel[hp[0]][0], dmin, dmax)
                     if not date: continue
                 emit(ic, text, 'third', how, 'frus', sur, date)
     return out
+
+
+FRUS_WHOLE_MAX = 3000   # documents up to this many characters (main text) are sent whole
+LISTHEAD = re.compile(r"^\W{0,3}(?:Participants|PARTICIPANTS|Present|PRESENT|Others [Pp]resent|Also [Pp]resent|Attendees|Distribution|"
+                      r"cc:|Copies to|Those present|The following (?:were present|attended)|I met with the following|Senators? present|"
+                      r"Congressional (?:leaders|leadership)\s*:|Bipartisan [Ll]eadership\s*:|Leadership [Mm]eeting\s*:|\[Footnote\])")
+GROUP = re.compile(r"\b(?:unanimous\w*|all agreed|general agreement|full agreement|(?:were|was) in agreement|agreed that|consensus|"
+                   r"the (?:congressional |Congressional )?(?:leaders|leadership|group|Members of Congress|Senators|Congressmen|legislators)|"
+                   r"(?:they|all of them|each of them|everyone|none of them) (?:all |had |were |was )?(?:agreed|felt|said|thought|believed|urged|"
+                   r"opposed|supported|favored|expressed|indicated|made clear|insisted|warned|asked|wanted|approved|objected))\b")
+
+
+def listlike(t):
+    """Attendee list, appointment-log line or bare footnote identification: no statement attributed to anyone."""
+    if LISTHEAD.match(t): return True
+    words = re.findall(r"[A-Za-z][\w'\-]*", t)
+    if not words: return True
+    caps = sum(w[0].isupper() for w in words) / len(words)
+    verbs = re.search(r"\b(?:said|says|stated|asked|told|thought|felt|believed|urged|agreed|opposed|supported|favored|expressed|"
+                      r"indicated|warned|argued|suggested|proposed|wanted|would|should|could|will|is|are|was|were)\b", t)
+    return (caps >= 0.6 and t.count(',') + t.count(';') >= 3) or (len(t) < 160 and not verbs)
 
 
 def title_chamber(t):
@@ -612,6 +654,10 @@ def name_of_row(row):
 
 
 # ------------------------------------------------------------------ bills and resolutions
+BILL_SUM_MIN = 300
+SKIPPED = []
+
+
 def bills():
     """One coded unit per crisis x bill (corpus speech_id = <cid>:bill-<id>); one 102-column row per sponsor/cosponsor
     (uid = <cid>:bill-<id>-<icpsr>) carrying the same text. Text = earliest ProQuest bill-text version (pdf.js OCR
@@ -640,7 +686,14 @@ def bills():
                 if vs:
                     text, dt, ver = norm(vs[0]['text'].replace('\f', ' ')), DOC['bill'], vs[0].get('title', '')
                 else:
-                    text, dt, ver = f"{r.get('cite')}: {norm(r.get('summary') or '')}", DOC['bill_sum'], 'summary'
+                    # Dec 8 QA: 151 of 278 bills were coded from a one-line summary (H.Res. 97: oppose from 12 words).
+                    # A summary-only bill is coded only when the summary is a real digest (>= BILL_SUM_MIN characters);
+                    # the title is added so the coder sees what the measure is.
+                    summ = norm(r.get('summary') or '')
+                    if len(summ) < BILL_SUM_MIN:
+                        SKIPPED.append(dict(crisis_id=cid, bill=bid, cite=r.get('cite'), title=r.get('title'), summary=summ, reason='short_summary_no_text'))
+                        continue
+                    text, dt, ver = f"{r.get('cite')}: {norm(r.get('title') or '')}. Summary: {summ}", DOC['bill_sum'], 'summary'
                 h = H.get(uri) or {}
                 people = ([('sponsor', h['p'])] if h.get('p') else [('sponsor', [r.get('spBio') or '', r.get('sp') or ''])]) + \
                          [('cosponsor', c) for c in (h.get('c') or [])]
@@ -724,6 +777,18 @@ def focus(excerpt, rx, maxc=PRES_MAX):
     return txt
 
 
+PRES_PARTY = {'Roosevelt': 'D', 'Truman': 'D', 'Eisenhower': 'R', 'Kennedy': 'D', 'Johnson': 'D', 'Nixon': 'R', 'Ford': 'R',
+              'Carter': 'D', 'Reagan': 'R', 'Bush': 'R', 'Clinton': 'D', 'Obama': 'D', 'Trump': 'R', 'Biden': 'D',
+              'Hoover': 'R', 'Coolidge': 'R', 'Harding': 'R', 'Wilson': 'D', 'Taft': 'R', 'McKinley': 'R', 'Cleveland': 'D'}
+
+
+def pres_party(person, fallback=''):
+    """Party of the President who made the statement (Dec 8 QA: every presidential row had party D)."""
+    for k, v in PRES_PARTY.items():
+        if re.search(r"\b" + k + r"\b", person or ''): return v
+    return PRES_PARTY.get(fallback, '')
+
+
 def presidency():
     out = []
     prx = re.compile(CFG['pres_terms'])
@@ -737,7 +802,7 @@ def presidency():
             if len(text) < 100: continue
             row, inw = base_row(cid, date)
             row.update(uid=f"{cid}:app-{x['node']}", corpus='Presidency', speaker_id=f"president:{CFG['president']}", lawmaker=x['person'],
-                       party='D', text=text, document_type=DOC['pres'])
+                       party=pres_party(x['person'], CFG['president']), text=text, document_type=DOC['pres'])
             out.append((row, dict(source='presidency_project', family='pres', doc_id=x['node'], doc_title=x['title'], prev_context='',
                                   prev_label='', target='', url=x['url'], match='', excerpt_is_full=x.get('excerpt_is_full', ''))))
     return out
@@ -768,6 +833,8 @@ def main(name, outdir):
         (wm if inw else wo).writerow([row[k] for k in COLS]); n['main' if inw else 'outside'] += 1
         s = dict(s, uid=row['uid'], in_window=int(inw)); ws.writerow(s)
         if not inw: continue
+        if str(row.get('speaker_id', '')).startswith('hearing_label:'):   # Dec 8: unresolved speaker, cannot be aggregated
+            n['unresolved_not_coded'] = n.get('unresolved_not_coded', 0) + 1; continue
         if s.get('unit'):   # coded once per unit (bill, views section); the other rows share its label
             if s['unit'] in units: continue
             units.add(s['unit'])
@@ -782,6 +849,7 @@ def main(name, outdir):
             document_type=row['document_type'], text=row['text'], prev_context=s.get('prev_context', ''), target=tgt,
             doc_title=s.get('doc_title', ''), lawmaker=row['lawmaker'], source=s['source']))
     for f in (fm, fo, side): f.close()
+    if SKIPPED: pd.DataFrame(SKIPPED).to_csv(out / f'{name}_bills_not_coded.csv', index=False)
     for fam, rows in corp.items():
         pd.DataFrame(rows).to_csv(out / f'{name}_corpus_{fam}.csv', index=False, quoting=csv.QUOTE_ALL, lineterminator='\n')
         print('corpus', fam, len(rows))

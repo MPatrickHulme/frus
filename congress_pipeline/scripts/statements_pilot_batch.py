@@ -76,6 +76,15 @@ RUNS = {  # run name: (prompt family, output tag, corpus file, schemes)
     'dbp_pres':      ('pres',     'dbpp', 'dbp_corpus_pres.csv',   ('tri',)),
     'dbp_bill':      ('bill',     'dbb',  'dbp_corpus_bill.csv',   ('tri',)),
     'dbp_report':    ('report',   'dbr',  'dbp_corpus_report.csv', ('tri',)),
+    # Full run, every crisis (Michael, Dec 8 11:46 UTC: "two hundred ish. Let's run it once we fixed the bugs").
+    # all_build.py corpora (hearing file v2.4, FRUS whole short documents / group statements, president party, bills
+    # with text or a real summary, multi-signer views); prompt v3 (PROMPT_V=3, the default); run from ~/css-relabel/full_run
+    'all_first':     ('first',    'af',   'all_corpus_first.csv',  ('tri',)),
+    'all_third':     ('third',    'at',   'all_corpus_third.csv',  ('tri',)),
+    'all_letter':    ('letter',   'al',   'all_corpus_letter.csv', ('tri',)),
+    'all_pres':      ('pres',     'ap',   'all_corpus_pres.csv',   ('tri',)),
+    'all_bill':      ('bill',     'ab',   'all_corpus_bill.csv',   ('tri',)),
+    'all_report':    ('report',   'ar',   'all_corpus_report.csv', ('tri',)),
 }
 _orig = wb.war_config
 

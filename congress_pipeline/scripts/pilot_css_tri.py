@@ -83,6 +83,19 @@ def main(res, kit, out, pilot):
         t, f, k2, r2 = spec.split(':')
         parts.append(units(r2, k2, PREFIX[pilot], t, f))
     u = pd.concat(parts, ignore_index=True)
+    rows_dir = os.environ.get('ROWS')   # pilot build dir: bill/report labels go to every sponsor/cosponsor/signer row
+    if rows_dir:
+        pre = PREFIX[pilot]
+        sc = pd.read_csv(f'{rows_dir}/{pre}_pilot_sidecar.csv', dtype=str, keep_default_na=False, usecols=['uid', 'unit'])
+        rw = pd.read_csv(f'{rows_dir}/{pre}_pilot_csumf.csv', dtype=str, keep_default_na=False,
+                         usecols=['uid', 'icpsr', 'lawmaker', 'party', 'chamber']).rename(columns={'icpsr': 'speakerid'})
+        mp = sc[sc.unit != ''].merge(rw, on='uid')
+        multi = u[u.family.isin(['bill', 'report'])]
+        ex = multi.drop(columns=['speakerid', 'lawmaker', 'party', 'chamber'], errors='ignore').merge(
+            mp.rename(columns={'unit': 'speech_id'}).drop(columns=['uid']), on='speech_id', how='left')
+        ex['speakerid'] = ex.speakerid.fillna(''); ex['lawmaker'] = ex.lawmaker.fillna('')
+        u = pd.concat([u[~u.family.isin(['bill', 'report'])], ex], ignore_index=True)
+        print('bill/report units', len(multi), '-> lawmaker rows', len(ex))
     u['spk'] = u.speakerid.where(u.speakerid != '', u.lawmaker)
     u.drop(columns=['text', 'prev_context'], errors='ignore').to_csv(f'{out}/{pilot}_units_tri.csv', index=False)
     law = u[u.family != 'pres']
