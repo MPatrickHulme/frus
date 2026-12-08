@@ -32,6 +32,11 @@ def main(cs, nm, out, mn='5'):
     if NB: W = W[~W.corpus.isin(['Bills', 'Reports'])]
     W = W[(W.us_force_init == '') | (W.date < W.us_force_init)]
     names = W.drop_duplicates('crisis_id').set_index('crisis_id')[['crisis_name', 'start_date']]
+    kf = os.environ.get('CRISES', '/mnt/project-files/csumf/CSUMF_Crises_v2.csv')   # names for crises with no new-media rows
+    if os.path.exists(kf):
+        K = pd.read_csv(kf, dtype=str, keep_default_na=False).drop_duplicates('crisno').set_index('crisno')
+        K = K.rename(columns={'crisname': 'crisis_name'})[['crisis_name', 'start_date']]
+        names = pd.concat([names, K[~K.index.isin(names.index)]])
     rows = []
     for m, _ in MODELS:
         x = W[W[f'{m}_tri_num'] != ''].copy(); x['v'] = x[f'{m}_tri_num'].astype(float)
@@ -50,7 +55,7 @@ def main(cs, nm, out, mn='5'):
     T.to_csv(out / f'crisis_cr_vs_newmedia{tag}_all.csv', index=False)
 
     fig, axs = plt.subplots(2, 2, figsize=(11.5, 11.2), sharex=True, sharey=True)
-    fig.subplots_adjust(left=0.08, right=0.98, top=0.86, bottom=0.07, hspace=0.16, wspace=0.08)
+    fig.subplots_adjust(left=0.08, right=0.98, top=0.85 if Q else 0.86, bottom=0.07, hspace=0.16, wspace=0.08)
     summ = []
     for ax, (m, lab) in zip(axs.flat, MODELS):
         d = T[(T.model == m) & (T.cr_lawmakers >= mn) & (T.new_lawmakers >= mn)].copy()
@@ -87,9 +92,9 @@ def main(cs, nm, out, mn='5'):
     axs[0, 0].legend(loc='upper left', frameon=False, fontsize=8, title='point size = lawmakers\n(smaller side)', title_fontsize=8)
     fig.suptitle('Congressional sentiment on the use of force, crisis by crisis: Congressional Record vs non-Record material' + (', bills left out' if NB else ''), x=0.02, ha='left', y=0.975, fontsize=13.5, fontweight='bold')
     src = ('hearings, executive sessions, unpublished transcripts, White House tapes, CQ Almanac, FRUS' + ('' if NB else ', bills, report views')
-           + ('; plus Quorum social media, press releases, newsletters, letters and hearing statements (Quorum floor statements left out: they copy the Record)' if Q else ''))
+           + (';\nplus Quorum social media, press releases, newsletters, letters and hearing statements (Quorum floor statements left out: they copy the Record)' if Q else ''))
     fig.text(0.02, 0.945, f'One point per CSUMF crisis with at least {mn} lawmakers taking a position on each side. CSS = mean lawmaker support score − 0.5 (−0.5 all oppose force, +0.5 all support).\n'
-             f'Non-Record = {src}; lawmakers only (presidential statements left out).\n'
+             f'Non-Record = {src}. Lawmakers only (presidential statements left out).\n'
              'Where the U.S. used force, only statements dated before the first use of force count. Dashed line = equal CSS. Labels: biggest gaps among crises with 40+ lawmakers on each side.',
              fontsize=8.4, color='#444', va='top')
     for ext in ('png', 'pdf'): fig.savefig(out / f'crisis_cr_vs_newmedia{tag}.{ext}', dpi=200 if ext == 'png' else None)
