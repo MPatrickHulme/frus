@@ -19,10 +19,11 @@ Rules (same as the crisis file):
      (crisis_screen_keep == 0: peripheral / not congressional).
   2. Step 2: keep only units in the screened step-2 kit (the 118,156 coded units).
   3. Drop rows flagged by service_check.py (lawmaker not in Congress that day).
-  4. Drop copies within a war: same war, speaker, date and first 200
+  4. FLAG (not drop) copies within a war: same war, speaker, date and first 200
      normalised characters of text (mostly turns printed twice in one hearing,
-     or a prepared statement and its oral reading). Keep the longest version,
-     then step 1 over step 2.
+     or a prepared statement and its oral reading); the longest version, then
+     step 1, is the original. Sidecar column copy_within_war; medium_dedupe.py
+     gives the same keep flag for all six master files.
 Dropped rows are written to war_combined_excluded.csv.gz with a reason, so
 nothing is lost. Outputs: war_csumf_all.csv.gz (102 cols), war_sidecar_all.csv.gz
 (sidecar + step, crisis_screen_keep, hearing_relevance), counts csv, log json.
@@ -91,7 +92,11 @@ def main(outdir):
     rank = pd.DataFrame({'k': key, 'len': -W.text.str.len(), 'step': S.step,
                          'i': range(len(W))})[live].sort_values(['k', 'len', 'step', 'i'])
     dup_idx = rank.index[rank.k.duplicated(keep='first')]
-    reason[dup_idx] = 'copy within war (same speaker, date, opening text)'
+    # Copies are FLAGGED, not dropped (Dec 8: all six master files keep rows and
+    # carry a keep flag from medium_dedupe.py). Sidecar column copy_within_war=1.
+    S['copy_within_war'] = 0
+    S.loc[dup_idx, 'copy_within_war'] = 1
+    n_copies = len(dup_idx)
     # cross-step copies dated differently (diagnostic only, not dropped)
     k_nodate = S.war + '|' + spk + '|' + W.text.map(norm)
     live = reason == ''
@@ -119,6 +124,7 @@ def main(outdir):
     log = dict(inputs=P, rows_step1=len(W1), rows_step2=len(W2), rows_out=int(keep.sum()),
                dropped=X.reason.value_counts().to_dict(),
                dropped_by_step={f'{a}|{b}': int(n) for (a, b), n in X.groupby(['step', 'reason']).size().items()},
+               copies_flagged=int(n_copies),
                cross_step_same_text_diff_date_kept=xstep_nodate,
                uid_unique=bool(Wk.uid.is_unique),
                by_war_step=bystep.to_dict(orient='index'))
