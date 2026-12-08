@@ -20,7 +20,8 @@ doc_title (v2).
 Speaker names and parties are not shown, except the target lawmaker's name in third-person passages (needed to say
 whom to code; the party is still withheld).
 
-Prompt version (environment PROMPT_V, default 2; PROMPT_V=1 reproduces the Dec 7 CMC and Vietnam runs):
+Prompt version (environment PROMPT_V, default 3; PROMPT_V=1 reproduces the Dec 7 CMC and Vietnam runs, PROMPT_V=2 the
+Dec 8 pilot runs; v3 drops "public" from the opening line because the new media include private records):
   v2 (Dec 7 evening, after the face-validity reviews and Michael's 19:14 UTC codebook decision):
   - AID AND BUDGETS line in the first, first_v2, third, letter and report families: votes or statements on general
     military/foreign aid or defense budgets count for the crisis only when the text ties them to it.
@@ -30,7 +31,7 @@ Prompt version (environment PROMPT_V, default 2; PROMPT_V=1 reproduces the Dec 7
     volumes, e.g. "BERLIN RESOLUTION (MARK-UP)"), so a turn that does not name its subject can be placed.
 """
 import os
-PROMPT_V = int(os.environ.get('PROMPT_V', '2'))
+PROMPT_V = int(os.environ.get('PROMPT_V', '3'))
 from quorum_tri_pilot import SYSTEM as SYSTEM_QTRI, RF as RFT
 from quorum_8item import SYSTEM_8Q, RF as RF8
 
@@ -110,6 +111,12 @@ PRES_V2 = r"""
 
 if PROMPT_V >= 2:
     TRANSCRIPTS += AID; REPORTED += AID; VIEWS += AID; PRES += PRES_V2
+# v3 (Michael, Dec 8 09:11 UTC): the new media include private records (executive sessions, White House tapes, FRUS),
+# so the opening line no longer calls them "public" statements. The Dec 8 pilot runs used v2.
+if PROMPT_V >= 3:
+    _OLD, _NEW = "coding U.S. lawmakers' public statements", "coding U.S. lawmakers' statements"
+    assert _OLD in SYSTEM_QTRI and _OLD in SYSTEM_8Q
+    SYSTEM_QTRI = SYSTEM_QTRI.replace(_OLD, _NEW); SYSTEM_8Q = SYSTEM_8Q.replace(_OLD, _NEW)
 
 # ------------------------------------------------------------------ systems
 SYS = {}
