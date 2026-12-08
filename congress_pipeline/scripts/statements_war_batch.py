@@ -1,0 +1,63 @@
+"""Three-model batch run (06_code/war_batch.py: Luna, Gemini, Grok; tripartite) on the new-media WAR files built by
+war_build.py (2026-12-08), with CSUMF's war instruments adapted per source family (statements_war_prompts.py).
+Same machinery and outputs as statements_pilot_batch.py; one run per war x family:
+
+  run name  war_<war>_<family>    corpus war_corpus_<war>_<family>.csv    tag x<W><F>
+  W: 1 WWI, 2 WWII, k Korea, v Vietnam, g Gulf, a Afghanistan, i Iraq;  F: f first, t third, p pres, b bill, r report, l letter
+
+Run from the summer-run folder (~/css-relabel: .env with the three keys, war_batch.py, data/, out/), with this file,
+statements_war_prompts.py, statements_pilot_prompts.py and the corpora in PILOT_DIR, 06_code on CSUMF_CODE (for the
+<war>_war_prompt.py instruments). Keep the Mac awake (caffeinate -i).
+  python3 statements_war_batch.py submit|status|retrieve [run names]
+Tiebreak: statements_tiebreak.py with TB_BATCH=statements_war_batch uses RUNS and config_for() from here.
+"""
+import os, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+CODE = os.environ.get('CSUMF_CODE', os.path.expanduser('~/Documents/CSUMF_WARS_RELEASE/06_code'))
+for p in (HERE, CODE):
+    if p not in sys.path: sys.path.insert(0, p)
+import war_batch as wb
+import statements_war_prompts as WP
+
+PILOT = os.environ.get('PILOT_DIR', HERE)
+WL = {'wwi': '1', 'wwii': '2', 'korea': 'k', 'vietnam': 'v', 'gulf': 'g', 'afghanistan': 'a', 'iraq': 'i'}
+FL = {'first': 'f', 'third': 't', 'pres': 'p', 'bill': 'b', 'report': 'r', 'letter': 'l'}
+RUNS = {f'war_{w}_{f}': (f'{w}:{f}', f'x{wl}{fl}', f'war_corpus_{w}_{f}.csv', ('tri',))
+        for w, wl in WL.items() for f, fl in FL.items()}
+
+
+def config_for(fam, tag, corpus):
+    """fam = '<war>:<family>' (RUNS); same return shape as statements_pilot_prompts.config."""
+    war, f = fam.split(':', 1)
+    return WP.config(war, f, tag, corpus)
+
+
+_orig = wb.war_config
+
+
+def _cfg(w):
+    if w in RUNS:
+        fam, tag, f, _ = RUNS[w]
+        return config_for(fam, tag, os.path.join(PILOT, f))
+    return _orig(w)
+
+
+wb.war_config = _cfg
+PROVS = ('luna', 'gemini', 'grok')
+
+if __name__ == '__main__':
+    cmd = sys.argv[1]
+    for w in (sys.argv[2:] or list(RUNS)):
+        fam, tag, f, schemes = RUNS[w]
+        if not os.path.exists(os.path.join(PILOT, f)):
+            continue
+        if cmd == 'status':
+            print(f'== {w} ({tag})', flush=True); wb.status(w); continue
+        for p in PROVS:
+            for s in schemes:
+                print(f'== {cmd} {w} ({tag}) {p} {s}', flush=True)
+                try:
+                    if cmd == 'submit': wb.submit(w, p, s)
+                    elif cmd == 'retrieve': wb.retrieve(w, p, s)
+                except Exception as e:
+                    print(f'ERROR {w} {p} {s}: {str(e)[:300]}', flush=True)

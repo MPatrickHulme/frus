@@ -4,7 +4,7 @@ Score per year = mean tri_num over that year's relevant statements - 0.5 (suppor
 always support, -.5 = always oppose. Years with fewer than MIN relevant statements are not plotted.
 CR_CSV: year,sum,size,src,model,icpsr (made on the Mac from CR_wars_wide / CR_crises_wide).
 NEW_CSV: uid,year,date,document_type,family,luna,gemini (the lawmaker's new-media units, one row per statement).
-Usage: python3 lawmaker_war_plot.py NAME CR_CSV NEW_CSV OUT.pdf"""
+Usage: python3 lawmaker_war_plot.py NAME CR_CSV NEW_CSV OUT.pdf [WAR]     WAR = vietnam (default) | iraq (CFG below)"""
 import sys
 import numpy as np, pandas as pd
 import matplotlib
@@ -13,13 +13,29 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 NUM = {'support': 1.0, 'mixed': 0.5, 'oppose': 0.0}
 COL = {'luna': '#257de0', 'gemini': '#f47230', 'human': '#3d3d3d'}
-YRS = list(range(1961, 1976))
 MIN = 3
-EVENTS = ((1964.6, 'Tonkin'), (1966.1, 'Fulbright hearings'), (1968.1, 'Tet'), (1970.35, 'Cambodia'), (1973.1, 'Paris accords'),
-          (1975.3, 'Saigon falls'))
+CFG = {
+    'vietnam': dict(yrs=range(1961, 1976), label='the Vietnam War',
+                    events=((1964.6, 'Tonkin'), (1966.1, 'Fulbright hearings'), (1968.1, 'Tet'), (1970.35, 'Cambodia'),
+                            (1973.1, 'Paris accords'), (1975.3, 'Saigon falls')),
+                    note="Record = CSUMF's continuous Vietnam War file (1954–75);\nnew media = hearings, executive sessions, unpublished "
+                         "transcripts, CQ, FRUS in the 13 Vietnam crisis windows only."),
+    'vietnam54': dict(yrs=range(1954, 1976), label='the Vietnam War',
+                      events=((1954.3, 'Dien Bien Phu'), (1964.6, 'Tonkin'), (1968.1, 'Tet'),
+                              (1970.35, 'Cambodia'), (1973.1, 'Paris accords')),
+                      note="Record = CSUMF's continuous Vietnam War file (1954–75);\nnew media = hearings, executive sessions, unpublished "
+                           "transcripts, CQ, FRUS in the 13 Vietnam crisis windows only."),
+    'iraq': dict(yrs=range(2002, 2012), label='the Iraq War',
+                 events=((2002.78, 'AUMF vote'), (2007.05, 'Surge'), (2008.9, 'SOFA'), (2010.9, 'Last troops out')),
+                 note="Record = CSUMF's continuous Iraq War file (2002–11);\n"
+                      "new media = hearings, CQ, bills in the Iraq 2003 and surge crisis windows only; Quorum floor statements (Record copies) left out."),
+}
+YRS, EVENTS = list(CFG['vietnam']['yrs']), CFG['vietnam']['events']
 
 
-def main(name, cr, new, out):
+def main(name, cr, new, out, war='vietnam'):
+    global YRS, EVENTS
+    cf = CFG[war]; YRS, EVENTS = list(cf['yrs']), cf['events']
     C = pd.read_csv(cr, dtype={'year': int}); C = C[C.src == 'CR_war']
     N = pd.read_csv(new, dtype=str, keep_default_na=False); N['year'] = N.year.astype(int)
     rows = []
@@ -63,14 +79,13 @@ def main(name, cr, new, out):
         d = full(D[(D.series == ser) & (D.model == m)]).fillna({'n': 0})
         bx.bar(np.array(YRS) + (k - 1.5) * w, d.n, width=w * 0.9, color=COL[m] if ser == 'new' else 'white', edgecolor=COL[m], lw=1.2)
     bx.set_ylabel('statements\nwith a position', fontsize=8.5, color='#666666'); bx.set_xticks(YRS)
-    fig.text(0.08, 0.975, f'{name} on the Vietnam War by year: new media vs the Congressional Record', fontsize=13, color='#191919', va='top')
-    fig.text(0.08, 0.94, 'Score = mean of his relevant statements that year (support 1, mixed .5, oppose 0) − 0.5. Record = CSUMF\'s continuous Vietnam War file (1954–75);\n'
-             'new media = hearings, executive sessions, unpublished transcripts, CQ, FRUS in the 13 Vietnam crisis windows only (none in 1966). '
-             f'Years with fewer than {MIN}\nrelevant statements not plotted. Grok and the tiebreak still pending. Bars: statements with a position (filled = new media, hollow = Record).',
+    fig.text(0.08, 0.975, f'{name} on {cf["label"]} by year: new media vs the Congressional Record', fontsize=13, color='#191919', va='top')
+    fig.text(0.08, 0.94, 'Score = mean of the lawmaker\'s relevant statements that year (support 1, mixed .5, oppose 0) − 0.5. ' + cf['note'] +
+             f' Years with fewer than {MIN} relevant statements not plotted.\nGrok and the tiebreak still pending. Bars: statements with a position (filled = new media, hollow = Record).',
              fontsize=8, color='#666666', va='top')
     fig.savefig(out); fig.savefig(out.replace('.pdf', '.png'), dpi=150)
     print(D.pivot_table(index='year', columns=['series', 'model'], values=['score', 'n']).round(2).to_string())
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:5])
+    main(*sys.argv[1:6])

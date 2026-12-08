@@ -34,8 +34,10 @@ spb = config = None   # statements_pilot_batch (needs war_batch on CSUMF_CODE) i
 def _load():
     global spb, config
     if spb is None:
-        import statements_pilot_batch as _spb          # RUNS, PILOT, war_batch path setup
-        from statements_pilot_prompts import config as _cfg
+        import importlib   # TB_BATCH=statements_war_batch for the war files (RUNS + config_for there)
+        _spb = importlib.import_module(os.environ.get('TB_BATCH', 'statements_pilot_batch'))   # RUNS, PILOT, war_batch path setup
+        _cfg = getattr(_spb, 'config_for', None)
+        if _cfg is None: from statements_pilot_prompts import config as _cfg
         spb, config = _spb, _cfg
 
 MODEL = os.environ.get('TB_MODEL', 'claude-opus-5-5')   # tiebreaker model test: claude-sonnet-5-5, claude-haiku-5-5

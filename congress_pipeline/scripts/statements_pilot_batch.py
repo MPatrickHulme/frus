@@ -85,6 +85,8 @@ RUNS = {  # run name: (prompt family, output tag, corpus file, schemes)
     'all_pres':      ('pres',     'ap',   'all_corpus_pres.csv',   ('tri',)),
     'all_bill':      ('bill',     'ab',   'all_corpus_bill.csv',   ('tri',)),
     'all_report':    ('report',   'ar',   'all_corpus_report.csv', ('tri',)),
+    # Dec 8 add-on: CQ Almanac 2000-2010 articles the full run missed (cq_year bug; 18 crises, 18 units)
+    'all_third_cq2000': ('third', 'ax',   'all_corpus_third_cq2000.csv', ('tri',)),
 }
 _orig = wb.war_config
 
