@@ -23,7 +23,7 @@ MODELS = [('ensemble', 'Ensemble (2 of 3 models)'), ('luna', 'Luna'), ('gemini',
 def main(cs, nm, out, mn='5'):
     out = Path(out); out.mkdir(parents=True, exist_ok=True); mn = int(mn)
     Q = os.environ.get('QUORUM') == '1'; NB = os.environ.get('NOBILLS') == '1'
-    tag = ('_plus_quorum' if Q else '') + ('_nobills' if NB else '')
+    tag = ('_plus_quorum' if Q else '') + ('_nobills' if NB else '') + ('' if mn == 5 else f'_min{mn}')
     S = pd.read_csv(cs, dtype=str, keep_default_na=False)
     S = S[(S.slice == 'pre') & (S.icpsr != '')].copy(); S['s'] = S.s.astype(float); S['n'] = S.n.astype(float)
     cols = ['crisis_id', 'crisis_name', 'date', 'us_force_init', 'icpsr', 'corpus', 'start_date'] + [f'{m}_tri_num' for m, _ in MODELS]
