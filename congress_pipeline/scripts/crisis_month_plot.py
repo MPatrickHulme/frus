@@ -2,7 +2,8 @@
 Congressional Record (CSUMF CR_crises_wide, same models), plus presidential statements. Generalises gulf_month_plot.py.
 CSS per month = mean over lawmakers of their ISS (mean tri_num over that month's relevant statements) - 0.5.
 CR_MONTH_SPEAKER_CSV: crisis_id,month,icpsr,s,n,party,model (sum and count of tri_num per lawmaker-month), made on the
-Mac from CR_crises_wide.csv (crmonth.py).
+Mac from CR_crises_wide.csv (crmonth.py); or a pre-aggregated table model,month,mean_iss,n_lawmakers (cr_war_month.py
+summary for the war files; month 'all' = whole war).
 Usage: python3 crisis_month_plot.py KEY RESULTS_DIR FULL_DIR CR_MONTH_SPEAKER_CSV OUTDIR      KEY in CFG below"""
 import sys
 from pathlib import Path
@@ -43,6 +44,15 @@ CFG = {
                  events=[('1961-03-23', 'Kennedy Laos press conference', 0, 'left'), ('1961-04-17', 'Bay of Pigs', 1, 'left'),
                          ('1961-05-03', 'Ceasefire', 2, 'left'), ('1962-05-06', 'Nam Tha falls', 0, 'left'),
                          ('1962-05-15', 'U.S. troops to Thailand', 1, 'left'), ('1962-06-11', 'Coalition agreement', 2, 'right')]),
+    'korea': dict(crises=['132', '133', '140'], cr=['korea'], months=months('1950-04', '1953-08'), title='the Korean War',
+                  window='new media: CSUMF crises 132, 133 and 140 (Korean War I–III, each plus 90 days before); the war files (being coded) fill Aug 1951 – Dec 1952.\n'
+                         'Record: CSUMF\'s continuous Korean War file (CR_wars_wide, 1950–53)',
+                  recess=[('1950-09-23', '1950-11-27', 'Recess\nSep 23 –\nNov 27'), ('1951-10-20', '1952-01-08', 'Adjourned\nOct 20 –\nJan 8'),
+                          ('1952-07-07', '1953-01-03', 'Adjourned Jul 7, 1952 –\nJan 3, 1953:\nno Record')],
+                  events=[('1950-06-25', 'North invades', 0, 'left'), ('1950-09-15', 'Inchon', 1, 'left'),
+                          ('1950-11-25', 'China enters', 2, 'left'), ('1951-04-11', 'MacArthur fired', 0, 'left'),
+                          ('1951-07-10', 'Armistice talks', 1, 'left'), ('1952-11-04', 'Eisenhower elected', 0, 'left'),
+                          ('1953-07-27', 'Armistice', 1, 'right')]),
 }
 COL = {'luna': '#257de0', 'gemini': '#f47230', 'pres': '#00b894'}
 NAME = {'luna': 'Luna', 'gemini': 'Gemini'}
@@ -73,21 +83,25 @@ def main(key, res, full, crm, out):
         for fam, tag in {**F.TAGS, 'pres': 'ap'}.items(): L.update({(fam, k): v for k, v in F.labels(res / f'{tag}_{m}_tri.jsonl').items()})
         W[m] = [L.get((f, u), '') for f, u in zip(W.family, W.unit)]
     C = pd.read_csv(crm, dtype={'icpsr': str, 'crisis_id': str}, keep_default_na=False)
-    C = C[(C.icpsr != '') & C.crisis_id.isin(C0['crises'])]
+    AGG = 'mean_iss' in C.columns   # pre-aggregated Record table: model,month,mean_iss,n_lawmakers (month 'all' = whole period)
+    if not AGG: C = C[(C.icpsr != '') & C.crisis_id.isin(C0.get('cr', C0['crises']))]
     rows = []
     law, pres = W[(W.family != 'pres') & (W.icpsr != '')], W[W.family == 'pres']
     media = sorted({medium(d) for d in law.document_type}, key=lambda s: ['hearings', 'unpublished hearings', 'executive sessions',
                    'White House tapes', 'CQ', 'FRUS', 'FRUS letters', 'bills', 'report views'].index(s) if s in SHORT.values() or s in ('bills', 'report views') else 99)
     for m in NAME:
         x = law.assign(v=law[m].map(F.NUM)).dropna(subset=['v'])
-        cr = C[C.model == m].groupby(['month', 'icpsr'])[['s', 'n']].sum().reset_index()
+        if not AGG: cr = C[C.model == m].groupby(['month', 'icpsr'])[['s', 'n']].sum().reset_index()
         s = x.groupby(['month', 'icpsr']).v.mean().groupby('month').agg(['mean', 'size'])
         for k, r in s.iterrows(): rows.append(dict(series='new', model=m, month=k, css=r['mean'] - .5, n=int(r['size'])))
-        c = cr.assign(iss=lambda d: d.s / d.n).groupby('month').iss.agg(['mean', 'size'])
-        for k, r in c.iterrows(): rows.append(dict(series='CR', model=m, month=k, css=r['mean'] - .5, n=int(r['size'])))
+        if AGG:
+            for r in C[C.model == m].itertuples(): rows.append(dict(series='CR', model=m, month=r.month, css=float(r.mean_iss) - .5, n=int(r.n_lawmakers)))
+        else:
+            c = cr.assign(iss=lambda d: d.s / d.n).groupby('month').iss.agg(['mean', 'size'])
+            for k, r in c.iterrows(): rows.append(dict(series='CR', model=m, month=k, css=r['mean'] - .5, n=int(r['size'])))
         p = pres.assign(v=pres[m].map(F.NUM)).dropna(subset=['v']).groupby('month').v.agg(['mean', 'size'])
         for k, r in p.iterrows(): rows.append(dict(series='president', model=m, month=k, css=r['mean'] - .5, n=int(r['size'])))
-        for ser, d in (('new', x.groupby('icpsr').v.mean()), ('CR', cr.groupby('icpsr')[['s', 'n']].sum().pipe(lambda g: g.s / g.n))):
+        for ser, d in (('new', x.groupby('icpsr').v.mean()),) + ((('CR', cr.groupby('icpsr')[['s', 'n']].sum().pipe(lambda g: g.s / g.n)),) if not AGG else ()):
             rows.append(dict(series=ser, model=m, month='all', css=d.mean() - .5, n=len(d)))
         for md, g in x.assign(md=x.document_type.map(medium)).groupby('md'):
             d = g.groupby('icpsr').v.mean(); rows.append(dict(series=f'new:{md}', model=m, month='all', css=d.mean() - .5, n=len(d)))
