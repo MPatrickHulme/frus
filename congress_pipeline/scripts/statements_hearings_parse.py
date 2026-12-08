@@ -269,7 +269,9 @@ EXTRA = {   # crisis-specific topic words beyond hearing_relevance.csv's topic (
     '210': r"Tonkin|Hanoi|Saigon|Indochin\w*|Southeast Asia|SEATO",
     '213': r"Tonkin|Hanoi|Saigon|Indochin\w*|Southeast Asia|Pleiku|Da ?Nang|SEATO",
     '10121': r"Tonkin|Hanoi|Saigon|Indochin\w*|Southeast Asia|Da ?Nang|SEATO",
-    '10104': r"Beirut|Lebanese|Gemayel|multinational force|Shouf|Chouf"}
+    '10104': r"Beirut|Lebanese|Gemayel|multinational force|Shouf|Chouf",
+    '145': r"Indo-?[Cc]hina\w*|INDO-?CHINA|Dien ?[Bb]ien ?[Pp]hu|Dienbienphu|DIEN ?BIEN ?PHU|Viet[\s.\-]*(?:[Nn]am|NAM|Minh|MINH)\w*|"
+           r"VIET[\s.\-]*NAM|Tonkin|Hanoi|Saigon|Navarre|Geneva [Cc]onference|united action|Laos|Cambodia"}
 
 
 def topic_regex(topic, crisno=None):

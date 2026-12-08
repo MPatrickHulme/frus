@@ -74,6 +74,20 @@ PILOTS = {
                frus_core={'frus1964-68v01', 'frus1964-68v02', 'frus1964-68v03'},
                frus_terms=r'Viet|Indochin|Tonkin|Southeast Asia|Pleiku|Hanoi|Saigon',
                pres_terms=r'Viet|VIET|Indochin|Tonkin|Southeast Asia|Pleiku|Hanoi|Saigon|SEATO'),
+    # Gulf War 1990-91 (crisis 393). No FRUS (1989-92 not published); bills from bills_all/.
+    'gulf': dict(cids=['393'], president='Bush', tapes=False, local=[], cq_prefix=('cqal90', 'cqal91'),
+                 cq_terms=r'Persian Gulf|Kuwait|Iraq|Saddam|Desert Shield|Desert Storm',
+                 frus_vols=[], frus_core=set(), frus_terms=r'Iraq|Kuwait', bills_all=True,
+                 pres_terms=r'Iraq|IRAQ|Kuwait|KUWAIT|Persian Gulf|PERSIAN GULF|Saddam|Desert Shield|Desert Storm'),
+    # Dien Bien Phu 1954 (crisis 145): "united action" and the April 3 leadership meeting. FRUS 1952-54 Indochina
+    # volume (two parts) is the core; East Asia and Geneva volumes as secondary. Bills from bills_all/.
+    'dbp': dict(cids=['145'], president='Eisenhower', tapes=False, local=[], cq_prefix=('cqal54',),
+                cq_terms=r'Indochin|Indo-China|Dien ?Bien ?Phu|Dienbienphu|Viet|Geneva|Southeast Asia|united action',
+                frus_vols=['frus1952-54v13p1', 'frus1952-54v13p2', 'frus1952-54v12p1', 'frus1952-54v16'],
+                frus_core={'frus1952-54v13p1', 'frus1952-54v13p2'},
+                frus_terms=r'Indochin|Indo-China|Dien ?Bien ?Phu|Dienbienphu|Viet|Tonkin|Southeast Asia|united action',
+                bills_all=True, nonmember_union=True,
+                pres_terms=r'Indochin|INDOCHIN|Indo-China|INDO-CHINA|Dien ?Bien ?Phu|DIEN ?BIEN ?PHU|Dienbienphu|Viet|VIET|Southeast Asia|SOUTHEAST ASIA'),
     # Lebanon 1983-84 (Marines in the multinational force; War Powers resolution fight). No FRUS volume released yet.
     'leb': dict(cids=['10104'], president='Reagan', tapes=False, local=[], cq_prefix=('cqal83', 'cqal84'),
                 cq_terms=r'Leban|Beirut|multinational force|Marines|War Powers|Gemayel',
@@ -476,6 +490,11 @@ def frus():
             pel += [(('[Footnote] ' + t), r) for t, r in fns if t]
             alld.append((d.get(XID), dmin, dmax, head, refs, pel, nmain, ' '.join(t for t, _ in pel), d.get('subtype', '')))
         vols[vid] = (gl, nonmember, gmem, gmem_ics, alld)
+    # dbp: a surname shared with a non-member anywhere in the pilot's volumes needs a title or given name in every
+    # volume (1952-54 v12 has no glossary, so its bare "Smith" was Under Secretary Bedell Smith, not Sen. H. A. Smith)
+    if CFG.get('nonmember_union'):
+        allnm = set().union(*[v[1] for v in vols.values()]) if vols else set()
+        vols = {vid: (gl, nm | allnm, gm, gi, ad) for vid, (gl, nm, gm, gi, ad) in vols.items()}
     titled, tcount, all_gmem = {}, {}, set()   # members named with a title anywhere in the pilot's volumes (any date)
     for vid, (gl, nonmember, gmem, gmem_ics, alld) in vols.items():
         all_gmem |= gmem_ics
@@ -598,9 +617,12 @@ def bills():
     (uid = <cid>:bill-<id>-<icpsr>) carrying the same text. Text = earliest ProQuest bill-text version (pdf.js OCR
     layer); the ProQuest summary when no text was collected (only war-relevant bills were fetched). Date = introduced."""
     from csp import ids
-    S = json.load(open(PQP / 'pq_pilots_bills_reports_search.json'))
-    H = json.load(open(PQP / 'pq_pilots_cosponsors.json'))['b']
-    TT = json.load(open(PQP / 'pq_pilots_billtext.json'))['t']
+    if CFG.get('bills_all'):    # non-pilot crises: the Dec 6 all-crises exports (bills_all/)
+        S, H, TT = bills_all_inputs()
+    else:
+        S = json.load(open(PQP / 'pq_pilots_bills_reports_search.json'))
+        H = json.load(open(PQP / 'pq_pilots_cosponsors.json'))['b']
+        TT = json.load(open(PQP / 'pq_pilots_billtext.json'))['t']
     m = ids.members(); m['bio'] = m.bioguide_id.astype(str).str.upper()
     mk = m.drop_duplicates(['bio', 'congress']).set_index(['bio', 'congress'])
     out = []
@@ -635,6 +657,22 @@ def bills():
                                           target=role, match='bioguide+congress', page=ver, prev_context='', prev_label='',
                                           unit=f'{cid}:bill-{bid}')))
     return out
+
+
+def bills_all_inputs():
+    """bills_all/ exports in the shapes bills() reads: search records keyed 'bill|cid|query', cosponsors
+    {uri: {'c': [[bioguide, name], ...]}} (sponsor from the search record), bill text {uri: {'versions': [...]}}."""
+    B = PROJ / 'congress_pipeline/bills_all'
+    A = json.load(gzip.open(B / 'pq_bills_all.json.gz'))['recs']
+    S = {'recs': {f'bill|{k}': v for k, v in A.items() if k.split('|', 1)[0] in CFG['cids']}}
+    cos = pd.read_csv(B / 'pq_bill_cosponsors.csv', dtype=str, keep_default_na=False)
+    cos = cos[cos.crisno.isin(CFG['cids'])].drop_duplicates(['pq_uri', 'cosponsor_bioguide'])
+    H = {u: {'c': [[b, n] for b, n in zip(g.cosponsor_bioguide, g.cosponsor)]} for u, g in cos.groupby('pq_uri')}
+    TT = {}
+    t = pd.read_csv(B / 'bill_text/bill_text_pre1993.csv.gz', dtype=str, keep_default_na=False)
+    for r in t[t.err == ''].itertuples():
+        TT.setdefault(r.pq_uri, {'versions': []})['versions'].append(dict(text=r.text, pubDate=r.pub_date, title=r.version))
+    return S, H, TT
 
 
 # ------------------------------------------------------------------ committee report views

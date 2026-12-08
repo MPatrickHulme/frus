@@ -1,6 +1,11 @@
 """Run the CSUMF three-model batch machinery (06_code/war_batch.py) on the CMC all-sources pilot corpora, one corpus
 (and output tag) per prompt family, without editing war_batch.py.
 
+Tripartite only from the Dec 8 runs on (the 8-item instrument is kept only for the first CMC/Vietnam runs).
+Keep the Mac awake for the whole run: prefix every command with `caffeinate -i` (macOS), e.g.
+  cd ~/css-relabel && caffeinate -i env CSUMF_CODE=~/css-relabel PILOT_DIR=~/css-relabel/dbp_pilot \
+      .venv/bin/python dbp_pilot/statements_pilot_batch.py submit
+
 Run from the directory used for the summer runs (it holds .env with the three API keys, data/ and out/), with this
 file, statements_pilot_prompts.py and the cmc_corpus_*.csv files in one folder (PILOT_DIR, default = this file's
 folder), and 06_code (war_batch.py, quorum_tri_pilot.py, quorum_8item.py, src/) on CSUMF_CODE:
@@ -37,24 +42,40 @@ RUNS = {  # run name: (prompt family, output tag, corpus file, schemes)
     'vn_bill':      ('bill',     'vnb',  'vn_corpus_bill.csv',   ('tri', '8item')),
     'vn_report':    ('report',   'vnr',  'vn_corpus_report.csv', ('tri', '8item')),
     'vn_letter':    ('letter',   'vnl',  'vn_corpus_letter.csv', ('tri', '8item')),
+    # From here on: tripartite only (Michael, Dec 8: drop the 8-item instrument).
     # Re-code after the Dec 7 fixes (corpus v2.3 + prompt v2; run from cmc_pilot_v2 / vn_pilot_v2 folders with
     # PROMPT_V=2, the default). Bills are unchanged and keep their first-run labels.
-    'cmc2_first':    ('first',    'c2f',  'cmc_corpus_first.csv', ('tri', '8item')),
+    'cmc2_first':    ('first',    'c2f',  'cmc_corpus_first.csv', ('tri',)),
     'cmc2_first_v2': ('first_v2', 'c2f2', 'cmc_corpus_first.csv', ('tri',)),
-    'cmc2_third':    ('third',    'c2t',  'cmc_corpus_third.csv', ('tri', '8item')),
-    'cmc2_pres':     ('pres',     'c2p',  'cmc_corpus_pres.csv',  ('tri', '8item')),
-    'vn2_first':     ('first',    'v2f',  'vn_corpus_first.csv',  ('tri', '8item')),
+    'cmc2_third':    ('third',    'c2t',  'cmc_corpus_third.csv', ('tri',)),
+    'cmc2_pres':     ('pres',     'c2p',  'cmc_corpus_pres.csv',  ('tri',)),
+    'vn2_first':     ('first',    'v2f',  'vn_corpus_first.csv',  ('tri',)),
     'vn2_first_v2':  ('first_v2', 'v2f2', 'vn_corpus_first.csv',  ('tri',)),
-    'vn2_third':     ('third',    'v2t',  'vn_corpus_third.csv',  ('tri', '8item')),
-    'vn2_pres':      ('pres',     'v2p',  'vn_corpus_pres.csv',   ('tri', '8item')),
-    'vn2_letter':    ('letter',   'v2l',  'vn_corpus_letter.csv', ('tri', '8item')),
+    'vn2_third':     ('third',    'v2t',  'vn_corpus_third.csv',  ('tri',)),
+    'vn2_pres':      ('pres',     'v2p',  'vn_corpus_pres.csv',   ('tri',)),
+    'vn2_letter':    ('letter',   'v2l',  'vn_corpus_letter.csv', ('tri',)),
     # Lebanon 1983-84 pilot (crisis 10104), built on the v2.3 corpus with prompt v2; run from ~/css-relabel/leb_pilot
-    'leb_first':     ('first',    'lbf',  'leb_corpus_first.csv',  ('tri', '8item')),
+    'leb_first':     ('first',    'lbf',  'leb_corpus_first.csv',  ('tri',)),
     'leb_first_v2':  ('first_v2', 'lbf2', 'leb_corpus_first.csv',  ('tri',)),
-    'leb_third':     ('third',    'lbt',  'leb_corpus_third.csv',  ('tri', '8item')),
-    'leb_pres':      ('pres',     'lbp',  'leb_corpus_pres.csv',   ('tri', '8item')),
-    'leb_bill':      ('bill',     'lbb',  'leb_corpus_bill.csv',   ('tri', '8item')),
-    'leb_report':    ('report',   'lbr',  'leb_corpus_report.csv', ('tri', '8item')),
+    'leb_third':     ('third',    'lbt',  'leb_corpus_third.csv',  ('tri',)),
+    'leb_pres':      ('pres',     'lbp',  'leb_corpus_pres.csv',   ('tri',)),
+    'leb_bill':      ('bill',     'lbb',  'leb_corpus_bill.csv',   ('tri',)),
+    'leb_report':    ('report',   'lbr',  'leb_corpus_report.csv', ('tri',)),
+    # Gulf War 1990-91 pilot (crisis 393); run from ~/css-relabel/gulf_pilot. No FRUS, so no third-person FRUS rows.
+    'gulf_first':    ('first',    'gff',  'gulf_corpus_first.csv',  ('tri',)),
+    'gulf_first_v2': ('first_v2', 'gff2', 'gulf_corpus_first.csv',  ('tri',)),
+    'gulf_third':    ('third',    'gft',  'gulf_corpus_third.csv',  ('tri',)),
+    'gulf_pres':     ('pres',     'gfp',  'gulf_corpus_pres.csv',   ('tri',)),
+    'gulf_bill':     ('bill',     'gfb',  'gulf_corpus_bill.csv',   ('tri',)),
+    'gulf_report':   ('report',   'gfr',  'gulf_corpus_report.csv', ('tri',)),
+    # Dien Bien Phu 1954 pilot (crisis 145); run from ~/css-relabel/dbp_pilot
+    'dbp_first':     ('first',    'dbf',  'dbp_corpus_first.csv',  ('tri',)),
+    'dbp_first_v2':  ('first_v2', 'dbf2', 'dbp_corpus_first.csv',  ('tri',)),
+    'dbp_third':     ('third',    'dbt',  'dbp_corpus_third.csv',  ('tri',)),
+    'dbp_letter':    ('letter',   'dbl',  'dbp_corpus_letter.csv', ('tri',)),
+    'dbp_pres':      ('pres',     'dbpp', 'dbp_corpus_pres.csv',   ('tri',)),
+    'dbp_bill':      ('bill',     'dbb',  'dbp_corpus_bill.csv',   ('tri',)),
+    'dbp_report':    ('report',   'dbr',  'dbp_corpus_report.csv', ('tri',)),
 }
 _orig = wb.war_config
 
