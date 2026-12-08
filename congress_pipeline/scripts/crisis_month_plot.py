@@ -27,14 +27,14 @@ CFG = {
     'cmc': dict(min=3, crises=['196'], months=months('1962-07', '1962-11'), title='the Cuban Missile Crisis',
                 window='CSUMF crisis 196 (Oct 16 – Nov 20, 1962, plus 90 days before)',
                 recess=[('1962-10-13', '1962-11-30', 'Congress adjourned\nOct 13:\nno Record')],
-                events=[('1962-08-31', 'Keating: Soviet missiles in Cuba', 0, 'left'), ('1962-09-04', 'Kennedy warning', 1, 'left'),
-                        ('1962-09-26', 'Congress passes Cuba Resolution', 2, 'left'), ('1962-10-16', 'Missiles found', 0, 'left'),
-                        ('1962-10-22', 'Quarantine speech', 1, 'left'), ('1962-10-28', 'Khrushchev backs down', 2, 'left'),
-                        ('1962-11-20', 'Quarantine lifted', 0, 'right')]),
+                events=[('1962-08-31', 'Keating: Soviet missiles in Cuba', 0, 'right'), ('1962-09-04', 'Kennedy warning', 1, 'right'),
+                        ('1962-09-26', 'Congress passes Cuba Resolution', 2, 'right'), ('1962-10-16', 'Missiles found', 0, 'left'),
+                        ('1962-10-22', 'Quarantine speech', 2, 'left'), ('1962-10-28', 'Khrushchev backs down', 3, 'left'),
+                        ('1962-11-20', 'Quarantine lifted', 1, 'right')]),
     'dbp': dict(min=3, crises=['145'], months=months('1953-12', '1954-07'), title='Dien Bien Phu',
                 window='CSUMF crisis 145 (Mar 13 – Jul 21, 1954, plus 90 days before)',
                 recess=[('1953-12-01', '1954-01-06', 'Congress\nnot sitting\nuntil Jan 6')],
-                events=[('1954-03-13', 'Siege begins', 0, 'left'), ('1954-04-03', 'Leaders meet Dulles', 1, 'left'),
+                events=[('1954-03-13', 'Siege begins', 0, 'left'), ('1954-04-03', 'Leaders meet Dulles', 1, 'right'),
                         ('1954-04-07', 'Domino press conference', 2, 'left'), ('1954-04-26', 'Geneva conference opens', 0, 'left'),
                         ('1954-05-07', 'Dien Bien Phu falls', 1, 'left'), ('1954-07-21', 'Geneva Accords', 0, 'right')]),
     'laos': dict(min=3, crises=['180', '193'], months=months('1960-12', '1961-05') + [GAP] + months('1962-02', '1962-06'),
@@ -43,7 +43,7 @@ CFG = {
                  recess=[('1960-12-01', '1961-01-03', 'Congress\nnot sitting\nuntil Jan 3')],
                  events=[('1961-03-23', 'Kennedy Laos press conference', 0, 'left'), ('1961-04-17', 'Bay of Pigs', 1, 'left'),
                          ('1961-05-03', 'Ceasefire', 2, 'left'), ('1962-05-06', 'Nam Tha falls', 0, 'left'),
-                         ('1962-05-15', 'U.S. troops to Thailand', 1, 'left'), ('1962-06-11', 'Coalition agreement', 2, 'right')]),
+                         ('1962-05-15', 'U.S. troops to Thailand', 1, 'right'), ('1962-06-11', 'Coalition agreement', 2, 'right')]),
     'korea': dict(crises=['132', '133', '140'], cr=['korea'], months=months('1950-04', '1953-08'), title='the Korean War',
                   window='new media: CSUMF crises 132, 133 and 140 (Korean War I–III, each plus 90 days before); the war files (being coded) fill Aug 1951 – Dec 1952.\n'
                          'Record: CSUMF\'s continuous Korean War file (CR_wars_wide, 1950–53)',
@@ -73,47 +73,59 @@ def medium(dt):
 
 
 def main(key, res, full, crm, out):
+    """Four coders (Ensemble, Luna, Gemini, Grok) as small multiples. New media for every coder = the families Grok has
+    finished (so all four panels rest on the same units); president = coders that have presidential labels."""
+    import plot4
     C0 = CFG[key]; MONTHS = C0['months']
     res, full, out = Path(res), Path(full), Path(out); out.mkdir(parents=True, exist_ok=True)
     W = pd.read_csv(full / 'all_csumf.csv', dtype=str, keep_default_na=False, usecols=['uid', 'crisis_id', 'icpsr', 'date', 'document_type'])
     W = W[W.crisis_id.isin(C0['crises'])].merge(pd.read_csv(full / 'all_sidecar.csv', dtype=str, keep_default_na=False, usecols=['uid', 'family', 'unit']), on='uid')
     W['unit'] = np.where(W.unit != '', W.unit, W.uid); W['month'] = W.date.str[:7]
-    for m in NAME:
+    TG = {**F.TAGS, 'pres': 'ap'}; have = {}
+    for m in plot4.MODELS:
         L = {}
-        for fam, tag in {**F.TAGS, 'pres': 'ap'}.items(): L.update({(fam, k): v for k, v in F.labels(res / f'{tag}_{m}_tri.jsonl').items()})
+        for fam, tag in TG.items():
+            d = F.labels(res / f'{tag}_{m}_tri.jsonl'); L.update({(fam, k): v for k, v in d.items()})
+            if d: have.setdefault(m, set()).add(fam)
         W[m] = [L.get((f, u), '') for f, u in zip(W.family, W.unit)]
+    FAMS = set.intersection(*[have.get(m, set()) for m in plot4.MODELS]) - {'pres'}
     C = pd.read_csv(crm, dtype={'icpsr': str, 'crisis_id': str}, keep_default_na=False)
     AGG = 'mean_iss' in C.columns   # pre-aggregated Record table: model,month,mean_iss,n_lawmakers (month 'all' = whole period)
     if not AGG: C = C[(C.icpsr != '') & C.crisis_id.isin(C0.get('cr', C0['crises']))]
     rows = []
-    law, pres = W[(W.family != 'pres') & (W.icpsr != '')], W[W.family == 'pres']
+    law, pres = W[(W.family.isin(FAMS)) & (W.icpsr != '')], W[W.family == 'pres']
     media = sorted({medium(d) for d in law.document_type}, key=lambda s: ['hearings', 'unpublished hearings', 'executive sessions',
                    'White House tapes', 'CQ', 'FRUS', 'FRUS letters', 'bills', 'report views'].index(s) if s in SHORT.values() or s in ('bills', 'report views') else 99)
-    for m in NAME:
+    for m in plot4.MODELS + ['human']:
+        if AGG:
+            for r in C[C.model == m].itertuples(): rows.append(dict(series='CR' if m != 'human' else 'human', model=m if m != 'human' else 'ensemble',
+                                                                     month=r.month, css=float(r.mean_iss) - .5, n=int(r.n_lawmakers)))
+        else:
+            cr = C[C.model == m].groupby(['month', 'icpsr'])[['s', 'n']].sum().reset_index()
+            c = cr.assign(iss=lambda d: d.s / d.n).groupby('month').iss.agg(['mean', 'size'])
+            for k, r in c.iterrows(): rows.append(dict(series='CR' if m != 'human' else 'human', model=m if m != 'human' else 'ensemble', month=k, css=r['mean'] - .5, n=int(r['size'])))
+            if len(cr):
+                d = cr.groupby('icpsr')[['s', 'n']].sum().pipe(lambda g: g.s / g.n)
+                rows.append(dict(series='CR' if m != 'human' else 'human', model=m if m != 'human' else 'ensemble', month='all', css=d.mean() - .5, n=len(d)))
+        if m == 'human': continue
         x = law.assign(v=law[m].map(F.NUM)).dropna(subset=['v'])
-        if not AGG: cr = C[C.model == m].groupby(['month', 'icpsr'])[['s', 'n']].sum().reset_index()
         s = x.groupby(['month', 'icpsr']).v.mean().groupby('month').agg(['mean', 'size'])
         for k, r in s.iterrows(): rows.append(dict(series='new', model=m, month=k, css=r['mean'] - .5, n=int(r['size'])))
-        if AGG:
-            for r in C[C.model == m].itertuples(): rows.append(dict(series='CR', model=m, month=r.month, css=float(r.mean_iss) - .5, n=int(r.n_lawmakers)))
-        else:
-            c = cr.assign(iss=lambda d: d.s / d.n).groupby('month').iss.agg(['mean', 'size'])
-            for k, r in c.iterrows(): rows.append(dict(series='CR', model=m, month=k, css=r['mean'] - .5, n=int(r['size'])))
-        p = pres.assign(v=pres[m].map(F.NUM)).dropna(subset=['v']).groupby('month').v.agg(['mean', 'size'])
-        for k, r in p.iterrows(): rows.append(dict(series='president', model=m, month=k, css=r['mean'] - .5, n=int(r['size'])))
-        for ser, d in (('new', x.groupby('icpsr').v.mean()),) + ((('CR', cr.groupby('icpsr')[['s', 'n']].sum().pipe(lambda g: g.s / g.n)),) if not AGG else ()):
-            rows.append(dict(series=ser, model=m, month='all', css=d.mean() - .5, n=len(d)))
+        if 'pres' in have.get(m, ()):
+            p = pres.assign(v=pres[m].map(F.NUM)).dropna(subset=['v']).groupby('month').v.agg(['mean', 'size'])
+            for k, r in p.iterrows(): rows.append(dict(series='president', model=m, month=k, css=r['mean'] - .5, n=int(r['size'])))
+        d = x.groupby('icpsr').v.mean(); rows.append(dict(series='new', model=m, month='all', css=d.mean() - .5, n=len(d)))
         for md, g in x.assign(md=x.document_type.map(medium)).groupby('md'):
             d = g.groupby('icpsr').v.mean(); rows.append(dict(series=f'new:{md}', model=m, month='all', css=d.mean() - .5, n=len(d)))
     D = pd.DataFrame(rows); D = D[D.month.isin(MONTHS + ['all'])]
-    D.to_csv(out / f'{key}_css_by_month.csv', index=False)
-    plot(key, C0, media, D[D.month != 'all'], out / f'{key}_css_by_month.pdf')
-    print(D[D.month != 'all'].pivot_table(index='month', columns=['series', 'model'], values=['css', 'n']).round(2).to_string())
+    D.to_csv(out / f'{key}_css_by_month_4coders.csv', index=False)
+    plot(key, C0, media, D[D.month != 'all'], out / f'{key}_css_by_month_4coders.pdf', have)
+    print(D[(D.month != 'all') & D.series.isin(['new', 'CR'])].pivot_table(index='month', columns=['series', 'model'], values='css').round(2).to_string())
     print(D[D.month == 'all'].round(2).to_string())
 
 
-def plot(key, C0, media, D, path):
-    from matplotlib.lines import Line2D
+def plot(key, C0, media, D, path, have):
+    import plot4
     MONTHS = C0['months']; MIN = C0.get('min', 5)
     def xpos(date):   # month k is centred on k; a date falls inside [k-.5, k+.5)
         t = pd.Timestamp(date); k = MONTHS.index(str(t.to_period('M')))
@@ -121,58 +133,27 @@ def plot(key, C0, media, D, path):
     def xend(date):    # recess end can fall after the last month: clamp
         t = pd.Timestamp(date); p = str(t.to_period('M'))
         return xpos(date) if p in MONTHS else len(MONTHS) - 0.5
-    fig = plt.figure(figsize=(11, 7.6))
-    ax = fig.add_axes([0.08, 0.31, 0.88, 0.48]); bx = fig.add_axes([0.08, 0.07, 0.88, 0.15], sharex=ax)
-    for a in (ax, bx):
-        for sp in ('top', 'right'): a.spines[sp].set_visible(False)
-        a.spines['left'].set_color('#bbbbbb'); a.spines['bottom'].set_color('#bbbbbb')
-        a.tick_params(colors='#666666', labelsize=9); a.grid(axis='y', color='#eeeeee', lw=0.8); a.set_axisbelow(True)
-    ax.axhline(0, color='#999999', lw=0.9)
-    X = range(len(MONTHS))
-    def full(d):   # NaN for missing months (and the gap), so lines break where there is no data
-        return d.set_index('month').reindex(MONTHS).reset_index(drop=True)
-    for m in NAME:
-        for ser, ls, fill in (('new', '-', True), ('CR', '--', False)):
-            d = D[(D.series == ser) & (D.model == m)].copy(); d.loc[d.n < MIN, 'css'] = np.nan
-            d = full(d)
-            ax.plot(X, d.css, ls=ls, lw=2, color=COL[m], marker='o', ms=7 if fill else 6,
-                    mfc=COL[m] if fill else 'white', mec=COL[m], mew=1.6, zorder=3)
-    p = D[(D.series == 'president') & (D.model == 'luna')].copy(); p.loc[p.n < MIN, 'css'] = np.nan; p = full(p)
-    ax.plot(X, p.css, ls=':', lw=1.6, color=COL['pres'], marker='s', ms=5, zorder=2)
+    shades = []
     for a0, a1, t in C0.get('recess', []):
-        x0, x1 = max(xpos(a0) if str(pd.Timestamp(a0).to_period('M')) in MONTHS else -0.5, -0.5), xend(a1)
-        ax.axvspan(x0, x1, color='#f3f3f3', lw=0, zorder=0)
-        ax.text((x0 + x1) / 2, -0.33, t, fontsize=7.5, color='#888888', ha='center', va='center')
-    if GAP in MONTHS:
-        g = MONTHS.index(GAP); ax.axvspan(g - 0.5, g + 0.5, color='#fafafa', lw=0, zorder=0)
-        ax.text(g, -0.33, 'no crisis\nwindow', fontsize=7.5, color='#888888', ha='center', va='center')
-    for dte, t, lvl, ha in C0['events']:
-        x = xpos(dte); ax.axvline(x, color='#dddddd', lw=0.8, zorder=0)
-        ax.text(x + (0.04 if ha == 'left' else -0.04), 0.66 - 0.065 * lvl, t, fontsize=7.5, color='#666666', ha=ha, va='center')
-    ax.set_ylim(-0.42, 0.7); ax.set_yticks([-0.4, -0.2, 0, 0.2, 0.4, 0.6])
-    ax.set_ylabel('CSS (support − oppose; 0 = balanced)', fontsize=9, color='#666666')
-    ax.set_xlim(-0.6, len(MONTHS) - 0.4); plt.setp(ax.get_xticklabels(), visible=False)
-    hs = [Line2D([], [], color=COL['luna'], lw=2, marker='o', ms=7, label='Luna, new media'),
-          Line2D([], [], color=COL['luna'], lw=2, ls='--', marker='o', ms=6, mfc='white', mec=COL['luna'], mew=1.6, label='Luna, Congressional Record'),
-          Line2D([], [], color=COL['gemini'], lw=2, marker='o', ms=7, label='Gemini, new media'),
-          Line2D([], [], color=COL['gemini'], lw=2, ls='--', marker='o', ms=6, mfc='white', mec=COL['gemini'], mew=1.6, label='Gemini, Congressional Record'),
-          Line2D([], [], color=COL['pres'], lw=1.6, ls=':', marker='s', ms=5, label='President’s statements (Luna)')]
-    fig.legend(handles=hs, loc='upper left', bbox_to_anchor=(0.075, 0.86), ncol=3, frameon=False, fontsize=8.5, handlelength=3)
-    w = 0.2
-    for k, (m, ser) in enumerate((('luna', 'new'), ('luna', 'CR'), ('gemini', 'new'), ('gemini', 'CR'))):
-        d = full(D[(D.series == ser) & (D.model == m)]).fillna({'n': 0})
-        bx.bar(np.array(X) + (k - 1.5) * w, d.n, width=w * 0.9, color=COL[m] if ser == 'new' else 'white', edgecolor=COL[m], lw=1.2)
-    bx.set_ylabel('lawmakers\nwith a position', fontsize=8.5, color='#666666'); bx.set_xticks(list(X))
+        x0 = max(xpos(a0) if str(pd.Timestamp(a0).to_period('M')) in MONTHS else -0.5, -0.5); shades.append((x0, xend(a1), t))
+    if GAP in MONTHS: g = MONTHS.index(GAP); shades.append((g - 0.5, g + 0.5, 'no crisis\nwindow'))
+    events = [(xpos(d), t, lvl, ha) for d, t, lvl, ha in C0['events']]
+    dense = len(MONTHS) > 14
     lab, prev_y = [], None
     for s in MONTHS:
         if s == GAP: lab.append('…'); continue
-        p_ = pd.Period(s); lab.append(p_.strftime('%b\n%Y') if p_.year != prev_y else p_.strftime('%b')); prev_y = p_.year
-    bx.set_xticklabels(lab)
-    fig.text(0.08, 0.975, f'Congressional sentiment on {C0["title"]} by month: new media vs the Congressional Record', fontsize=13, color='#191919', va='top')
-    fig.text(0.08, 0.94, f'CSS = mean lawmaker ISS − 0.5, {C0["window"]}.\nNew media = {", ".join(media)}.\n'
-             f'Same model on both sides; Grok and the tiebreak still pending. Months with fewer than {MIN} lawmakers not plotted.\n'
-             'Bars: lawmakers with a position each month (filled = new media, hollow = CR; blue Luna, orange Gemini).', fontsize=8, color='#666666', va='top')
-    fig.savefig(path); fig.savefig(str(path).replace('.pdf', '.png'), dpi=150)
+        p_ = pd.Period(s)
+        if dense and p_.month not in (1, 4, 7, 10): lab.append(''); continue
+        lab.append(p_.strftime('%b\n%Y') if p_.year != prev_y else p_.strftime('%b')); prev_y = p_.year
+    D = D.rename(columns={'month': 'key'})
+    pres_m = [plot4.NAME[m] for m in plot4.MODELS if 'pres' in have.get(m, ())]
+    sub = (f'CSS = mean lawmaker ISS − 0.5, {C0["window"]}.\n'
+           f'New media = {", ".join(media)} (the parts all three models have finished; CQ, FRUS third-person, bills and report views wait for Grok\'s last batches).\n'
+           f'Ensemble = CSUMF rule (2 of 3 models agree, else irrelevant), Opus split tiebreak not yet applied; on the Record side it is CSUMF\'s own ensemble column. '
+           f'President\'s statements: {", ".join(pres_m) or "pending"} only so far.\n'
+           f'Months with fewer than {MIN} lawmakers not plotted. Strips: lawmakers with a position each month (filled = new media, hollow = Record).')
+    plot4.draw(D, MONTHS, list(range(len(MONTHS))), lab, f'Congressional sentiment on {C0["title"]} by month, four coders: new media vs the Congressional Record',
+               sub, path, MIN=MIN, events=events, shades=shades)
 
 
 if __name__ == '__main__':
