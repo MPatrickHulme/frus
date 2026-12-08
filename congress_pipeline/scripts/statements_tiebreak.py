@@ -27,8 +27,15 @@ TB_ONE=0 limits the tiebreak to three-way splits. TB_EFFORT (default low) sets O
 import collections, csv, json, os, re, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path: sys.path.insert(0, HERE)
-import statements_pilot_batch as spb          # RUNS, PILOT, war_batch path setup
-from statements_pilot_prompts import config
+spb = config = None   # statements_pilot_batch (needs war_batch on CSUMF_CODE) is loaded only to select/submit
+
+
+def _load():
+    global spb, config
+    if spb is None:
+        import statements_pilot_batch as _spb          # RUNS, PILOT, war_batch path setup
+        from statements_pilot_prompts import config as _cfg
+        spb, config = _spb, _cfg
 
 MODEL = 'claude-opus-5-5'
 PROVS = ('luna', 'gemini', 'grok')
@@ -169,6 +176,7 @@ def retrieve(w, client):
 
 
 if __name__ == '__main__':
+    _load()
     cmd = sys.argv[1]
     runs = sys.argv[2:] or [w for w in spb.RUNS if os.path.exists(os.path.join(spb.PILOT, spb.RUNS[w][2]))]
     client = None

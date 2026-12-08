@@ -31,9 +31,16 @@ LABS = ['grok', 'luna', 'gemini']
 CN = {'support': 1.0, 'mixed': 0.5, 'oppose': 0.0, 'irrelevant': np.nan}
 NAME = os.environ.get('PILOT', 'cmc')
 PCFG = {'cmc': dict(pre='cm', cids=['196'], admin_date='1962-10-22'),
-        'vn': dict(pre='vn', cids=['210', '213', '10121'], admin_date=None)}[NAME]
-_p = PCFG['pre']
+        'vn': dict(pre='vn', cids=['210', '213', '10121'], admin_date=None),
+        'leb': dict(pre='lb', cids=['10104'], admin_date=None),
+        'gulf': dict(pre='gf', cids=['393'], admin_date=None),
+        # Dien Bien Phu: the administration explored intervention only on conditions and then held back, so
+        # "supports_admin" is not a direction (admin_date in the future -> every such row is admin_pre)
+        'dbp': dict(pre='db', cids=['145'], admin_date='9999-12-31')}[NAME]
+_p = os.environ.get('TAGPRE', PCFG['pre'])   # Dec 8 re-code: TAGPRE=c2 (CMC) / v2 (Vietnam)
 TAG = {'first': _p + 'f', 'third': _p + 't', 'pres': _p + 'p', 'bill': _p + 'b', 'letter': _p + 'l', 'report': _p + 'r'}
+if NAME == 'dbp': TAG['pres'] = 'dbpp'
+if os.environ.get('TAG_BILL'): TAG['bill'] = os.environ['TAG_BILL']   # re-code reuses the first-run bill labels
 V2 = _p + 'f2'
 res, pdir, out = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]); out.mkdir(parents=True, exist_ok=True)
 
@@ -47,7 +54,7 @@ rep = {'rows_102col': len(P), 'rows_by_corpus': P.corpus.value_counts().to_dict(
 
 R, runinfo = {}, {}
 for tag in list(TAG.values()) + [V2]:
-    for m in LABS:
+    for m in LABS + ['opus']:
         for sch in ('tri', '8item'):
             f = res / f'{tag}_{m}_{sch}.jsonl'
             if not f.exists(): continue
@@ -98,12 +105,17 @@ U['source'] = U.uid.map(S.source); U['doc_id'] = U.uid.map(S.doc_id)
 for m in LABS:
     U[f'{m}_v2'] = [get(V2, m, 'tri', u).get('classification') or '' if f == 'first' else '' for f, u in zip(U.family, U.unit)]
 U['ensemble_v2'] = np.where(U.family == 'first', ensemble(U, [f'{m}_v2' for m in LABS]), '')
+# Opus tiebreaker (statements_tiebreak.py): three-way splits and one-of-three relevance calls take Opus's label
+from statements_tiebreak import ens_tb as _tb
+U['opus_tri_class'] = [get(TAG[f], 'opus', 'tri', u).get('classification') or '' for f, u in zip(U.family, U.unit)]
+U['ens_tb'] = [(_tb([a, b, c], o or None) if a and b and c else e) for a, b, c, o, e in
+               zip(U.luna_tri_class, U.gemini_tri_class, U.grok_tri_class, U.opus_tri_class, U.ensemble_tri_class)]
 U['medium'] = np.select([U.document_type.str.contains('executive'), U.document_type.str.contains('unpublished'),
                          U.document_type.str.contains('hearing'), U.source == 'kennedy_tapes', U.source == 'cq_almanac',
                          U.source == 'frus', U.source == 'presidency_project', U.source == 'proquest_bills'],
                         ['EXEC', 'HEARING_UNPUB', 'HEARING', 'TAPE', 'CQ', 'FRUS', 'PRES', 'BILL'], 'OTHER')
 keep = ['unit', 'family', 'medium', 'source', 'doc_id', 'date', 'icpsr', 'lawmaker', 'party', 'document_type'] + \
-       [f'{m}_tri_class' for m in LABS] + ['ensemble_tri_class'] + [f'{m}_v2' for m in LABS] + ['ensemble_v2'] + \
+       [f'{m}_tri_class' for m in LABS] + ['ensemble_tri_class', 'opus_tri_class', 'ens_tb'] + [f'{m}_v2' for m in LABS] + ['ensemble_v2'] + \
        [f'{m}_tri_kq' for m in LABS] + ['text']
 U[keep].to_csv(out / f'{NAME}_pilot_units.csv', index=False, quoting=csv.QUOTE_ALL, lineterminator='\n')
 
@@ -115,6 +127,7 @@ PRESENT = [m for m in LABS if (U[f'{m}_tri_class'] != '').any()]
 rep['models_present'] = PRESENT
 rep['units_by_medium'] = dist(U.medium)
 rep['ensemble_by_medium'] = {md: dist(g.ensemble_tri_class) for md, g in U.groupby('medium')}
+rep['ens_tb_by_medium'] = {md: dist(g.ens_tb) for md, g in U.groupby('medium')}
 rep['ensemble_v2_by_medium'] = {md: dist(g.ensemble_v2) for md, g in U[U.family == 'first'].groupby('medium')}
 rep['model_by_medium'] = {md: {m: dist(g[f'{m}_tri_class']) for m in PRESENT} for md, g in U.groupby('medium')}
 X = U[(U[[f'{m}_tri_class' for m in PRESENT]] != '').all(axis=1)]
@@ -155,8 +168,12 @@ def ocollapse(ds):
 op = os.environ.get('OPUS_POS')
 if op and Path(op).exists():
     O = pd.read_csv(op, dtype=str, keep_default_na=False)
-    if NAME == 'vn':   # Opus Vietnam pilot: FRUS + CQ rows in the crisis windows
-        O = O[O.source_family.isin(['frus', 'cq']) & (O.in_crisis_window == 'True')].copy()
+    if 'force_stance' in O.columns:   # frus_all_lawmaker_positions.csv (all-crises FRUS run): to the pilot format
+        O = O[O.crisno.isin(PCFG['cids'])].copy()
+        O['stance'] = O.force_stance; O['source_family'] = 'frus'; O['source_id'] = O.vol + '/' + O.doc
+    if 'source_family' in O.columns:   # Opus pilot codes (Vietnam, Lebanon): FRUS / CQ / hearing rows in the window
+        O = O[O.source_family.isin(['frus', 'cq', 'hearing'])].copy()
+        if 'in_crisis_window' in O.columns: O = O[O.in_crisis_window == 'True']
         O['medium'] = O.source_family.str.upper()
         O['doc_id'] = np.where(O.medium == 'FRUS', O.url.str.extract(r'historicaldocuments/([^/]+/d\d+)')[0], O.source_id)
     O = O[O.medium.isin(['HEARING', 'EXEC', 'TAPE', 'FRUS', 'CQ']) & (O.icpsr != '')].copy()
@@ -169,7 +186,7 @@ if op and Path(op).exists():
     M = U[U.medium.isin(['EXEC', 'HEARING', 'HEARING_UNPUB', 'TAPE', 'FRUS', 'CQ'])].copy()
     M['key'] = np.where(M.medium == 'EXEC', 'EXEC|' + M.icpsr,
                         M.medium.replace({'HEARING': 'HRG', 'HEARING_UNPUB': 'HRG'}) + '|' + M.doc_id + '|' + M.icpsr)
-    agg = {f'{c}': (c, lambda s: collapse(list(s))) for c in [f'{m}_tri_class' for m in PRESENT] + ['ensemble_tri_class', 'ensemble_v2'] + [f'{m}_v2' for m in PRESENT]}
+    agg = {f'{c}': (c, lambda s: collapse(list(s))) for c in [f'{m}_tri_class' for m in PRESENT] + ['ensemble_tri_class', 'ens_tb', 'ensemble_v2'] + [f'{m}_v2' for m in PRESENT]}
     MK = M.groupby('key').agg(n_units=('unit', 'size'), m_medium=('medium', 'first'), **agg)
     J = OK.join(MK, how='outer')
     J['medium'] = J.medium.fillna(J.m_medium.replace({'HRG': 'HEARING', 'HEARING_UNPUB': 'HEARING'}))
@@ -182,7 +199,7 @@ if op and Path(op).exists():
         gi = g[g.in_pilot]
         e['opus_pairs'] = int((g.opus != 'not_coded').sum()); e['opus_pairs_found_in_pilot'] = int(((g.opus != 'not_coded') & g.in_pilot).sum())
         e['opus_by_class'] = dist(gi.opus)
-        for lab in ['ensemble_tri_class', 'ensemble_v2'] + [f'{m}_tri_class' for m in PRESENT]:
+        for lab in ['ensemble_tri_class', 'ens_tb', 'ensemble_v2'] + [f'{m}_tri_class' for m in PRESENT]:
             if lab == 'ensemble_v2' and md not in ('HEARING', 'EXEC', 'TAPE'): continue
             pos = gi[gi.opus.isin(['support', 'oppose', 'mixed', 'admin_pre'])]
             dirn = gi[gi.opus.isin(['support', 'oppose'])]
