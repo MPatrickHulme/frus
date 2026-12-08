@@ -5,7 +5,7 @@ Usage:
   medium_dedupe.py OUTDIR SET=PATH [SET=PATH ...]
 
   SET is a label such as crises or wars. Rows only pair inside the same SET and
-  the same crisis_id (statement x crisis rows may repeat across crises; that is
+  the same crisis (crisis_id, else crisis_name, else war, else the uid prefix) (statement x crisis rows may repeat across crises; that is
   allowed). PATH is any CSV in the CSUMF 102-column layout (masters or new
   statements) or a coding-kit corpus (speech_id/speakerid aliases are accepted).
 
@@ -43,7 +43,7 @@ SHINGLE = int(os.environ.get('SHINGLE', '5'))
 DAYS = int(os.environ.get('DAYS', '3'))
 POOL_DAYS = {'committee_report': 30, 'bill': 0, 'tweet': 1}
 ALIASES = {'uid': ['uid', 'speech_id'], 'spk': ['icpsr', 'speakerid', 'speaker_id', 'bioname', 'lawmaker'],
-           'scope': ['crisis_id'], 'date': ['date'], 'text': ['text'],
+           'scope': ['crisis_id', 'crisis_name', 'war'], 'date': ['date'], 'text': ['text'],
            'document_type': ['document_type'], 'corpus': ['corpus']}
 
 
@@ -77,13 +77,19 @@ def load(setname, path):
                 pick[k] = a
                 break
     spk_cols = [a for a in ALIASES['spk'] if a in head]
-    use = sorted(set(pick.values()) | set(spk_cols))
+    scope_cols = [a for a in ALIASES['scope'] if a in head]
+    use = sorted(set(pick.values()) | set(spk_cols) | set(scope_cols))
     d = pd.read_csv(path, dtype=str, keep_default_na=False, usecols=use, low_memory=False)
     out = pd.DataFrame({'set': setname, 'file': os.path.basename(path)}, index=d.index)
-    for k in ('uid', 'scope', 'date', 'text', 'document_type'):
+    for k in ('uid', 'date', 'text', 'document_type'):
         if k not in pick:
             sys.exit(f'{path}: no column for {k}')
         out[k] = d[pick[k]]
+    # scope = crisis (or war): first non-empty of crisis_id, crisis_name, war, uid prefix
+    sc = pd.Series('', index=d.index)
+    for a in scope_cols:
+        sc = sc.where(sc != '', d[a].str.strip())
+    out['scope'] = sc.where(sc != '', d[pick['uid']].str.split(':').str[0])
     out['corpus'] = d[pick['corpus']].map(corpus_norm) if 'corpus' in pick else '*'
     spk = pd.Series('', index=d.index)
     for a in spk_cols:                      # first non-empty speaker id in alias order
