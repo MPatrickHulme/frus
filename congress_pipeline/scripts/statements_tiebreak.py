@@ -22,7 +22,8 @@ Run on the Mac from the summer run folder after the three models' results are re
   ...                                                  status   [runs]
   ...                                                  retrieve [runs]   # writes out/<tag>_opus_tri.jsonl
 
-TB_ONE=0 limits the tiebreak to three-way splits. TB_EFFORT (default low) sets Opus's effort.
+TB_ONE=0 limits the tiebreak to three-way splits. TB_EFFORT (default low) sets the effort. TB_MODEL picks another
+tiebreaker (claude-sonnet-5-5 / claude-haiku-5-5) for the model test: same units, outputs out/<tag>_<sonnet|haiku>_tri.jsonl.
 """
 import collections, csv, json, os, re, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -37,7 +38,8 @@ def _load():
         from statements_pilot_prompts import config as _cfg
         spb, config = _spb, _cfg
 
-MODEL = 'claude-opus-5-5'
+MODEL = os.environ.get('TB_MODEL', 'claude-opus-5-5')   # tiebreaker model test: claude-sonnet-5-5, claude-haiku-5-5
+SHORT = {'claude-opus-5-5': 'opus', 'claude-sonnet-5-5': 'sonnet', 'claude-haiku-5-5': 'haiku'}.get(MODEL, MODEL.replace('claude-', '').split('-')[0])
 PROVS = ('luna', 'gemini', 'grok')
 LABELS = ('support', 'oppose', 'mixed', 'irrelevant')
 TB_ONE = os.environ.get('TB_ONE', '1') != '0'
@@ -119,7 +121,7 @@ def parse(txt):
                 confidence=j.get('confidence')) if c else None
 
 
-def man_path(tag): return f'{DATA}/tb_{tag}_manifest.json'
+def man_path(tag): return f'{DATA}/tb_{tag}_manifest.json' if SHORT == 'opus' else f'{DATA}/tb_{tag}_{SHORT}_manifest.json'
 
 
 def submit(w, client):
@@ -160,10 +162,10 @@ def retrieve(w, client):
     if b.processing_status != 'ended':
         print(f'{w}: {b.processing_status}, not ready', flush=True); return
     n = err = 0
-    with open(f'{OUT}/{tag}_opus_tri.jsonl', 'w') as fh:
+    with open(f'{OUT}/{tag}_{SHORT}_tri.jsonl', 'w') as fh:
         for res in client.messages.batches.results(m['batch_id']):
             sid = m['ids'].get(res.custom_id)
-            row = {'speech_id': sid, 'model': f'opus-{tag}-tri', 'error': None}
+            row = {'speech_id': sid, 'model': f'{SHORT}-{tag}-tri', 'error': None}
             if res.result.type == 'succeeded':
                 p = parse(_text(res.result.message))
                 if p: row.update(p); row['relevant'] = p['classification'] != 'irrelevant'
@@ -172,7 +174,7 @@ def retrieve(w, client):
                 row['error'] = res.result.type
             err += row['error'] is not None; n += 1
             fh.write(json.dumps(row) + '\n')
-    print(f'{w}: {n} results, {err} errors -> {OUT}/{tag}_opus_tri.jsonl', flush=True)
+    print(f'{w}: {n} results, {err} errors -> {OUT}/{tag}_{SHORT}_tri.jsonl', flush=True)
 
 
 if __name__ == '__main__':
