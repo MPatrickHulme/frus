@@ -21,7 +21,7 @@ def style(a):
 
 def draw(D, keys, X, ticklabels, title, sub, path, MIN=5, events=(), shades=(), ylim=(-0.45, 0.7), yticks=(-0.4, -0.2, 0, 0.2, 0.4, 0.6),
          yticklabels=None, ylabel='CSS (support − oppose; 0 = balanced)', countlabel='lawmakers\nwith a position', ev_y=None, sh_y=None,
-         new_label='new media', minlabel='lawmakers'):
+         new_label='new media', minlabel='lawmakers', ref_record=False):
     """keys: list of x keys (months/years); X: their numeric positions; events: (x, text, level, ha); shades: (x0, x1, text)."""
     fig = plt.figure(figsize=(14, 10))
     L, R, T, B, HG, VG = 0.07, 0.985, 0.80, 0.05, 0.06, 0.075
@@ -42,12 +42,13 @@ def draw(D, keys, X, ticklabels, title, sub, path, MIN=5, events=(), shades=(), 
         for xe, t, lvl, ha in events:
             ax.axvline(xe, color='#dddddd', lw=0.8, zorder=0)
             if r == 0: ax.text(xe + (0.05 if ha == 'left' else -0.05), ev_y - 0.06 * lvl, t, fontsize=6.5, color='#666666', ha=ha, va='center')
-        for ser, ls, fill in (('new', '-', True), ('CR', '--', False)):
+        for ser, ls, fill in ((('CR', '--', False), ('new', '-', True)) if ref_record else (('new', '-', True), ('CR', '--', False))):
             d = D[(D.series == ser) & (D.model == m)].copy()
             if not len(d): continue
             d.loc[d.n < MIN, 'css'] = np.nan; d = full(d)
-            ax.plot(X, d.css.values, ls=ls, lw=1.8, color=COL[m], marker='o', ms=5.5 if fill else 5, mfc=COL[m] if fill else 'white',
-                    mec=COL[m], mew=1.4, zorder=3)
+            faint = ref_record and ser == 'CR'   # combined plot: Record-only line is a faint reference under the combined line
+            ax.plot(X, d.css.values, ls=ls, lw=1.2 if faint else 1.8, color=COL[m], marker='o', ms=4 if faint else 5.5, mfc=COL[m] if fill else 'white',
+                    mec=COL[m], mew=1.0 if faint else 1.4, alpha=0.45 if faint else 1, zorder=2 if faint else 3)
         p = D[(D.series == 'president') & (D.model == m)].copy()
         if len(p):
             p.loc[p.n < MIN, 'css'] = np.nan; p = full(p)
@@ -73,7 +74,7 @@ def draw(D, keys, X, ticklabels, title, sub, path, MIN=5, events=(), shades=(), 
         if c == 0: bx.set_ylabel(countlabel, fontsize=7, color='#666666')
         bx.set_xticks(list(X)); bx.set_xticklabels(ticklabels, fontsize=7.5)
     hs = [Line2D([], [], color='#555555', lw=1.8, marker='o', ms=5.5, label=f'{new_label} (solid, filled)'),
-          Line2D([], [], color='#555555', lw=1.8, ls='--', marker='o', ms=5, mfc='white', mec='#555555', mew=1.4, label='Congressional Record (dashed, hollow)')]
+          Line2D([], [], color='#555555', lw=1.8, ls='--', marker='o', ms=5, mfc='white', mec='#555555', mew=1.4, label='Record only, for reference (faint dashed)' if ref_record else 'Congressional Record (dashed, hollow)', alpha=0.45 if ref_record else 1)]
     if (D.series == 'president').any():
         hs.append(Line2D([], [], color=COL['pres'], lw=1.4, ls=':', marker='s', ms=4, label='President’s statements (same coder)'))
     if (D.series == 'human').any():
