@@ -13,7 +13,8 @@ Usage: python3 service_check.py OUT.csv CORPUS.csv [CORPUS.csv ...]
 Corpus columns used: speech_id, date, speakerid (ICPSR), lastname, firstname, document_type; CSUMF masters
 (CR_/Quorum_*_wide.csv) work too: uid, date, icpsr, bioname, document_type.
 
-Service intervals: every term in congress-legislators, by ICPSR (bioguide fallback through Voteview's HSall_members.csv,
+Service intervals: every term in congress-legislators (plus any Voteview membership in a Congress that no listed
+term overlaps, since the YAML misses some whole terms), by ICPSR (bioguide fallback through Voteview's HSall_members.csv,
 env MEMBERS). That file records the actual end date for most departures (Dulles 1949-11-08, Humphrey 1964-12-29,
 Muskie 1980-05-07) but the scheduled end for some mid-term resignations, so EARLY_EXIT below overrides those with
 the date the member left (Bioguide). Add to EARLY_EXIT when a review turns up another case.
@@ -43,6 +44,12 @@ def legal_start(d):
     return dt.date(d.year, 3, 4) if d.year < 1935 and d.year % 2 == 1 and d > dt.date(d.year, 3, 4) else d
 
 
+def congress_span(c):
+    y = 1787 + 2 * c
+    if c >= 74: return dt.date(y, 1, 3), dt.date(y + 2, 1, 3)
+    return dt.date(y, 3, 4), (dt.date(1935, 1, 3) if c == 73 else dt.date(y + 2, 3, 4))
+
+
 def intervals():
     L = []
     for f in ('legislators-historical.yaml', 'legislators-current.yaml'):
@@ -57,6 +64,17 @@ def intervals():
     M = pd.read_csv(MEMBERS, usecols=['icpsr', 'bioguide_id', 'chamber'], dtype=str).dropna()
     for ic, bg in M[M.chamber != 'President'].drop_duplicates('icpsr')[['icpsr', 'bioguide_id']].itertuples(index=False):
         if int(ic) not in T and bg in B: T[int(ic)] = list(B[bg])
+    # congress-legislators also misses some whole terms (Dirksen 1969, Bender 1953-54, Goodell 1967-68, Paul Jones
+    # 1967-69): add each Voteview House/Senate membership (one Congress) that no listed term overlaps.
+    # Voteview also lists members re-elected who died before the new Congress met (Rivers 1970, Ryan 1978): skip a
+    # Congress that starts after the death year, and any Congress a listed term already touches (Truman 1945,
+    # Biden 2009 left days into it).
+    H = pd.read_csv(MEMBERS, usecols=['congress', 'chamber', 'icpsr', 'died'], dtype=str)
+    H = H[(H.chamber != 'President') & H.icpsr.notna()]
+    for c, ic, died in H[['congress', 'icpsr', 'died']].drop_duplicates(['congress', 'icpsr']).itertuples(index=False):
+        s, e = congress_span(int(c)); tt = T.setdefault(int(ic), [])
+        if isinstance(died, str) and died.strip() and int(float(died)) < s.year: continue
+        if not any((min(b, e) - max(a, s)).days > 0 for a, b in tt): tt.append((s, e))
     for ic, tt in EXTRA_TERMS.items():
         T.setdefault(ic, []).extend((dt.date.fromisoformat(a), dt.date.fromisoformat(b)) for a, b in tt)
     for ic, (left, back) in EARLY_EXIT.items():
