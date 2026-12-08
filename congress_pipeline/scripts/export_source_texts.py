@@ -24,7 +24,7 @@ PQ = 'ProQuest Congressional (UF licence)'
 LIC = 'licensed: keep private'
 PD = 'public domain'
 
-FIELDS = ['source', 'doc_id', 'file', 'title', 'date', 'body', 'pages', 'n_chars', 'sha256', 'origin', 'locator', 'licence']
+FIELDS = ['source', 'doc_id', 'zip', 'file', 'title', 'date', 'body', 'pages', 'n_chars', 'sha256', 'origin', 'locator', 'licence']
 manifest = []
 
 
@@ -33,10 +33,19 @@ def safe(s):
 
 
 class Zip:
+    """Writes <source>.zip, rolling over to <source>_partNN.zip files of at most MAXB compressed bytes (project
+    files refuse single files near 700 MB)."""
+    MAXB = 300 * 1024 ** 2
+
     def __init__(self, source):
-        self.source = source
-        self.z = zipfile.ZipFile(OUT / f'{source}.zip', 'w', zipfile.ZIP_DEFLATED, compresslevel=6)
-        self.seen = set()
+        self.source, self.k, self.seen, self.z = source, 0, set(), None
+        self._open()
+
+    def _open(self):
+        if self.z is not None:
+            self.z.close()
+        self.name = f'{self.source}.zip' if self.k == 0 else f'{self.source}_part{self.k:02d}.zip'
+        self.z = zipfile.ZipFile(OUT / self.name, 'w', zipfile.ZIP_DEFLATED, compresslevel=6)
 
     def add(self, doc_id, text, **meta):
         text = text or ''
@@ -46,13 +55,21 @@ class Zip:
         self.seen.add(name)
         b = text.encode('utf-8')
         if b:
+            if self.z.fp.tell() > self.MAXB:
+                if self.k == 0:   # first part keeps a part number too once a source splits
+                    self.z.close(); os.replace(OUT / self.name, OUT / f'{self.source}_part00.zip')
+                    self.z = zipfile.ZipFile(OUT / f'{self.source}_part00.zip', 'a', zipfile.ZIP_DEFLATED, compresslevel=6)
+                    for r in manifest:
+                        if r.get('zip') == self.name: r['zip'] = f'{self.source}_part00.zip'
+                    self.name = f'{self.source}_part00.zip'
+                self.k += 1; self._open()
             self.z.writestr(name, b)
-        manifest.append(dict(source=self.source, doc_id=doc_id, file=name if b else '', n_chars=len(text),
-                             sha256=hashlib.sha256(b).hexdigest() if b else '', **meta))
+        manifest.append(dict(source=self.source, doc_id=doc_id, zip=self.name if b else '', file=name if b else '',
+                             n_chars=len(text), sha256=hashlib.sha256(b).hexdigest() if b else '', **meta))
 
     def close(self):
         self.z.close()
-        print(self.source, len(self.seen), flush=True)
+        print(self.source, len(self.seen), 'parts', self.k + 1, flush=True)
 
 
 def jl(path):
@@ -130,10 +147,11 @@ seen = set()
 for d in ['presidency_project/replication/raw_harvest', 'presidency_project/replication/full_run/raw_harvest']:
     for p in sorted(glob.glob(str(PROJ / d / '*.json'))):
         for x in json.load(open(p)).get('docs', []):
-            if x['node'] in seen:
+            nid = x.get('node') or safe((x.get('href') or x.get('url') or '').rsplit('/', 1)[-1])
+            if nid in seen:
                 continue
-            seen.add(x['node'])
-            z.add(f"app-{x['node']}", x.get('excerpt', ''), title=x.get('title', ''), date=x.get('iso_date', '')[:10],
+            seen.add(nid)
+            z.add(f"app-{nid}", x.get('excerpt', ''), title=x.get('title', ''), date=x.get('iso_date', '')[:10],
                   body=x.get('person', ''), pages='', origin='American Presidency Project (UCSB)' +
                   ('' if str(x.get('excerpt_is_full')) == 'True' else '; excerpt of matching paragraphs'),
                   locator=x.get('url', ''), licence='public domain text (APP site terms apply to the compilation)')

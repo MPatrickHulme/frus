@@ -13,7 +13,17 @@ labels: support / oppose RELATIVE TO WHAT THE UNITED STATES WAS DOING AT THE STA
      (e.g. WWII treats Lend-Lease as force-adjacent), and those govern.
   5. User message: the CONFLICT line and the TIMELINE come FIRST and the statement's date after them, so the long fixed
      part of every request is one cacheable prefix (CSUMF put the date between them). Same content otherwise.
-Usage: config(war, fam, tag, corpus) -> war_batch config (tripartite only)."""
+8-ITEM SCHEME (added Dec 8, 16:5x UTC; Michael typed "do all on 8 pt"): CSUMF's own war 8-item instruments are
+SYSTEM_8Q (quorum_8item, the crisis 8-item codebook) left untouched + an additive war suffix (WAR-LONG REFERENT,
+RELEVANCE PRIOR, TEXT CONVENTIONS) in wwi/wwii/gulf/afghan_war_prompt.py and korea/vietnam/iraq_war_prompt8.py. The
+new-media 8-item war prompt is the same construction: the crisis families' 8-item core for this medium
+(statements_pilot_prompts: SYSTEM_8Q v3 with the family's opening and blinding sentences), + CSUMF's war suffix for
+this war with "speech" -> "statement", "Congressional Record" dropped from the relevance prior and the CR-specific TEXT
+CONVENTIONS paragraph replaced by the general OCR note (as in the tripartite version), + the same medium block as the
+tripartite war prompt (no crisis AID block), + "If relevant is false, set all eight items to 0." User message: same
+CONFLICT + TIMELINE prefix and header as the tripartite war prompt; only the closing instruction asks for the eight
+items. Schema RF8 (quorum_8item.RF), max 400 output tokens, as in the crisis-file 8-item runs.
+Usage: config(war, fam, tag, corpus) -> war_batch config with 'tri' and '8item' schemes."""
 import os, re, sys
 CODE = os.environ.get('CSUMF_CODE', os.path.expanduser('~/Documents/CSUMF_WARS_RELEASE/06_code'))
 if CODE not in sys.path: sys.path.insert(0, CODE)
@@ -88,11 +98,46 @@ def system(war, fam):
     return out + BLOCKS[fam]
 
 
+MOD8 = {'wwi': ('wwi_war_prompt', 'SYSTEM_WW18'), 'wwii': ('wwii_war_prompt', 'SYSTEM_WW28'),
+        'korea': ('korea_war_prompt8', 'SYSTEM_KW8'), 'vietnam': ('vietnam_war_prompt8', 'SYSTEM_VW8'),
+        'gulf': ('gulf_war_prompt', 'SYSTEM_GW8'), 'afghanistan': ('afghan_war_prompt', 'SYSTEM_AW8'),
+        'iraq': ('iraq_war_prompt8', 'SYSTEM_IW8')}
+TEXTCONV8 = TEXTCONV.replace("else irrelevant.", "else relevant=false.")
+_sw = SP._swap
+CORE8 = {'first': SP.SYSTEM_8Q, 'letter': SP.SYSTEM_8Q,
+         'third': _sw(_sw(SP.SYSTEM_8Q, SP.Q8_OPEN, SP._T_8Q), SP.Q8_BLIND, SP._T_BLIND),
+         'pres': _sw(_sw(SP.SYSTEM_8Q, SP.Q8_OPEN, SP._P_8Q), SP.Q8_BLIND, SP._P_BLIND),
+         'bill': _sw(_sw(SP.SYSTEM_8Q, SP.Q8_OPEN, SP._B_8Q), SP.Q8_BLIND, SP._B_BLIND),
+         'report': _sw(_sw(SP.SYSTEM_8Q, SP.Q8_OPEN, SP._R_8Q), SP.Q8_BLIND, SP._R_BLIND)}
+
+
+def war_suffix8(war):
+    """CSUMF's additive war block for the 8-item instrument, adapted to the new media."""
+    import quorum_8item as Q
+    m, s = MOD8[war]
+    S = getattr(importlib.import_module(m), s)
+    assert S.startswith(Q.SYSTEM_8Q), war
+    paras = S[len(Q.SYSTEM_8Q):].split('\n\n')
+    k = [i for i, p in enumerate(paras) if p.startswith('TEXT CONVENTIONS')]
+    assert len(k) == 1 and paras[1].startswith('WAR-LONG REFERENT') and paras[2].startswith('RELEVANCE PRIOR'), war
+    paras[k[0]] = TEXTCONV8
+    paras[2] = paras[2].replace('These Congressional Record speeches', 'These statements')
+    out = '\n\n'.join(paras)
+    out = re.sub(r"\bspeeches\b", "statements", out); out = re.sub(r"\bspeech\b", "statement", out)
+    out = re.sub(r"\bSpeech\b", "Statement", out); out = re.sub(r"\bSPEECH\b", "STATEMENT", out)
+    assert 'Congressional Record' not in out, (war, out[:200])
+    return out
+
+
+def system8(war, fam):
+    return CORE8[fam] + war_suffix8(war) + BLOCKS[fam] + "\nIf relevant is false, set all eight items to 0."
+
+
 NOUN = {'first': "this speaker's", 'third': "the TARGET LAWMAKER's", 'pres': "the President's", 'bill': "this measure's",
         'report': "the signers'", 'letter': "the writer's"}
 
 
-def make_up(war, fam):
+def make_up(war, fam, scheme='tri'):
     _, T, conflict = base(war)
     pre = (f"CONFLICT: {conflict}\n\nWHAT THE UNITED STATES WAS ACTUALLY DOING (use the statement's date with the timeline "
            f"below to fix what was under debate AT THIS DATE, and judge the position relative to that):\n{T}\n\n")
@@ -101,13 +146,17 @@ def make_up(war, fam):
              f"Document type: {SP._s(row.get('document_type')) or 'Congressional statement'}.\n")
         if fam == 'third' and SP._s(row.get('target')): h += f"TARGET LAWMAKER: {SP._s(row.get('target'))}\n"
         if fam == 'first' and SP._s(row.get('doc_title')): h += f"Hearing or meeting: {SP._s(row.get('doc_title'))[:300]}\n"
+        if scheme == '8item':
+            return (pre + h + f"\nCode {NOUN[fam]} position on the eight binary items for American military force "
+                    f"{REFERENT[war]} as of this {'measure' if fam == 'bill' else 'document'}'s date.\n\n" + SP._body(fam, row))
         return (pre + h + f"\nClassify {NOUN[fam]} overall position on American military force {REFERENT[war]} as exactly "
                 "ONE of: support, oppose, mixed, irrelevant.\n\n" + SP._body(fam, row))
     return up
 
 
 def config(war, fam, tag, corpus):
-    return dict(tag=tag, corpus=corpus, tri=dict(system=system(war, fam), rf=SP.RF, up=make_up(war, fam), maxtok=220))
+    return dict(tag=tag, corpus=corpus, tri=dict(system=system(war, fam), rf=SP.RF, up=make_up(war, fam), maxtok=220),
+                **{'8item': dict(system=system8(war, fam), rf=SP.RF8, up=make_up(war, fam, '8item'), maxtok=400)})
 
 
 if __name__ == '__main__':

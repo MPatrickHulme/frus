@@ -8,7 +8,7 @@ Same machinery and outputs as statements_pilot_batch.py; one run per war x famil
 Run from the summer-run folder (~/css-relabel: .env with the three keys, war_batch.py, data/, out/), with this file,
 statements_war_prompts.py, statements_pilot_prompts.py and the corpora in PILOT_DIR, 06_code on CSUMF_CODE (for the
 <war>_war_prompt.py instruments). Keep the Mac awake (caffeinate -i).
-  python3 statements_war_batch.py submit|status|retrieve [run names]
+  python3 statements_war_batch.py submit|status|retrieve [run names]     (SCHEMES=tri default; SCHEMES=8item for the 8-item pass)
 Tiebreak: statements_tiebreak.py with TB_BATCH=statements_war_batch uses RUNS and config_for() from here.
 """
 import os, sys
@@ -22,7 +22,8 @@ import statements_war_prompts as WP
 PILOT = os.environ.get('PILOT_DIR', HERE)
 WL = {'wwi': '1', 'wwii': '2', 'korea': 'k', 'vietnam': 'v', 'gulf': 'g', 'afghanistan': 'a', 'iraq': 'i'}
 FL = {'first': 'f', 'third': 't', 'pres': 'p', 'bill': 'b', 'report': 'r', 'letter': 'l'}
-RUNS = {f'war_{w}_{f}': (f'{w}:{f}', f'x{wl}{fl}', f'war_corpus_{w}_{f}.csv', ('tri',))
+SCHEMES = tuple(os.environ.get('SCHEMES', 'tri').split(','))   # SCHEMES=8item for the 8-item pass (Dec 8)
+RUNS = {f'war_{w}_{f}': (f'{w}:{f}', f'x{wl}{fl}', f'war_corpus_{w}_{f}.csv', SCHEMES)
         for w, wl in WL.items() for f, fl in FL.items()}
 
 
