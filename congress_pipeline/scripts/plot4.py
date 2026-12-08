@@ -21,7 +21,7 @@ def style(a):
 
 def draw(D, keys, X, ticklabels, title, sub, path, MIN=5, events=(), shades=(), ylim=(-0.45, 0.7), yticks=(-0.4, -0.2, 0, 0.2, 0.4, 0.6),
          yticklabels=None, ylabel='CSS (support − oppose; 0 = balanced)', countlabel='lawmakers\nwith a position', ev_y=None, sh_y=None,
-         new_label='new media', minlabel='lawmakers', ref_record=False):
+         new_label='new media', minlabel='lawmakers', ref_record=False, cr_label=None):
     """keys: list of x keys (months/years); X: their numeric positions; events: (x, text, level, ha); shades: (x0, x1, text)."""
     fig = plt.figure(figsize=(14, 10))
     L, R, T, B, HG, VG = 0.07, 0.985, 0.80, 0.05, 0.06, 0.075
@@ -74,7 +74,7 @@ def draw(D, keys, X, ticklabels, title, sub, path, MIN=5, events=(), shades=(), 
         if c == 0: bx.set_ylabel(countlabel, fontsize=7, color='#666666')
         bx.set_xticks(list(X)); bx.set_xticklabels(ticklabels, fontsize=7.5)
     hs = [Line2D([], [], color='#555555', lw=1.8, marker='o', ms=5.5, label=f'{new_label} (solid, filled)'),
-          Line2D([], [], color='#555555', lw=1.8, ls='--', marker='o', ms=5, mfc='white', mec='#555555', mew=1.4, label='Record only, for reference (faint dashed)' if ref_record else 'Congressional Record (dashed, hollow)', alpha=0.45 if ref_record else 1)]
+          Line2D([], [], color='#555555', lw=1.8, ls='--', marker='o', ms=5, mfc='white', mec='#555555', mew=1.4, label=cr_label or ('Record only, for reference (faint dashed)' if ref_record else 'Congressional Record (dashed, hollow)'), alpha=0.45 if ref_record else 1)]
     if (D.series == 'president').any():
         hs.append(Line2D([], [], color=COL['pres'], lw=1.4, ls=':', marker='s', ms=4, label='President’s statements (same coder)'))
     if (D.series == 'human').any():
