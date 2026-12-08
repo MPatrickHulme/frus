@@ -12,6 +12,8 @@ Writes OUTDIR/all_csumf_labeled.csv: the 102 CSUMF columns, label blocks filled 
 stay empty: tripartite-only run). A bill or report-view unit's labels go to every sponsor / cosponsor / signer row.
 OUTDIR/all_labels_sidecar.csv: uid, unit, family, tag, kind (split3 / one_rel / ''), ens, tiebreak label, ens_tb
 (ens with three-way splits and one-of-three relevance calls decided by the tiebreaker), served models.
+env EXCLUDE=flags.csv (service_check.py): rows whose speech_id is listed are left out of the labelled file and
+written to OUTDIR/<prefix>_csumf_excluded_service.csv (statements dated when the lawmaker was not in Congress).
 OUTDIR/full_labels_log.json: counts, errors, missing labels, label distributions.
 Model columns: the model each provider reports in its responses when the results keep it, else the requested name;
 xAI serves the retired grok-4-fast-non-reasoning as grok-4.3 (reasoning none), so xAI_Model says both.
@@ -31,6 +33,7 @@ MODEL_DEFAULT = {'luna': 'gpt-5.6-luna', 'gemini': 'gemini-3.5-flash-lite',
                  'grok': 'grok-4.3 (requested grok-4-fast-non-reasoning, retired 2026-05-15; served as grok-4.3, reasoning none)'}
 TB = os.environ.get('TB', 'opus')   # Michael Dec 8 14:27 UTC: Opus tiebreak on three-way splits only
 PREFIX = os.environ.get('PREFIX', 'all')
+EXCLUDE = os.environ.get('EXCLUDE', '')   # service_check.py output: rows dated when the lawmaker was not in Congress
 TB_ONE = os.environ.get('TB_ONE', '0') == '1'   # one-of-three relevance calls stay irrelevant (CSUMF rule) unless TB_ONE=1
 WL = {'wwi': '1', 'wwii': '2', 'korea': 'k', 'vietnam': 'v', 'gulf': 'g', 'afghanistan': 'a', 'iraq': 'i'}
 FL = {'first': 'f', 'third': 't', 'pres': 'p', 'bill': 'b', 'report': 'r', 'letter': 'l'}
@@ -58,12 +61,18 @@ def main(res, full, out):
                     usecols=['uid', 'family', 'unit'] + (['war'] if PREFIX == 'war' else [])).set_index('uid')
     W['family'] = W.uid.map(S.family).fillna('')
     W['unit'] = [u2 if u2 else u for u, u2 in zip(W.uid, W.uid.map(S.unit).fillna(''))]
+    if EXCLUDE:   # former lawmakers in executive posts, witnesses matched to an ex-member's id: not lawmaker statements
+        X = set(pd.read_csv(EXCLUDE, dtype=str, usecols=['speech_id']).speech_id)
+        drop = W.uid.isin(X) | W.unit.isin(X)
+        W[drop][COLS].to_csv(out / f'{PREFIX}_csumf_excluded_service.csv', index=False, quoting=csv.QUOTE_ALL,
+                             lineterminator='\n')
+        W = W[~drop].reset_index(drop=True)
     if PREFIX == 'war':
         wr = W.uid.map(S.war).fillna('')
         W['tag'] = ['x' + WL[w] + FL[f] if w in WL and f in FL else '' for w, f in zip(wr, W.family)]
     else:
         W['tag'] = W.family.map(TAGS).fillna('')
-    log = dict(rows=len(W), rows_by_family=W.family.value_counts().to_dict(), results={})
+    log = dict(rows=len(W), excluded_service=int(drop.sum()) if EXCLUDE else 0, rows_by_family=W.family.value_counts().to_dict(), results={})
     R, dates, served = {}, {}, {}
     for tag in ALLTAGS:
         for m in LABS + [TB]:
