@@ -13,7 +13,7 @@ hearings_core_related_csumf_offtopic.csv instead of the main file.
 
 Usage: python3 build_statements_csumf.py hearings OUTDIR HFULL_1.csv.gz [HFULL_2 ...]
 """
-import csv, gzip, json, re, sys
+import os, csv, gzip, json, re, sys
 from pathlib import Path
 import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -109,6 +109,8 @@ def build_hearings(outdir, parts, rel=None, prefix='hearings_core_related', sour
         rel = pd.read_csv(PROJ / 'hearings_all/hearing_relevance.csv', dtype=str, keep_default_na=False)
         rel = rel[rel.relevance.isin(['core', 'related'])]
     exec_ids = set(pd.read_csv(PROJ / 'hearings_all/exec_sessions/exec_session_volumes.csv', dtype=str).hearing_id)
+    if os.environ.get('EXEC_IDS_EXTRA'):   # step-2 war-year hearings (war_step2_text.py exec_ids_step2.csv)
+        exec_ids |= set(pd.read_csv(os.environ['EXEC_IDS_EXTRA'], dtype=str).hearing_id)
     links = rel.groupby('hearing_id')
     log = dict(links=len(rel), hearings=rel.hearing_id.nunique(), crises=rel.crisno.nunique())
     outdir = Path(outdir); outdir.mkdir(parents=True, exist_ok=True)

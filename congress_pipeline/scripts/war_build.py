@@ -92,6 +92,8 @@ def hearing_meta():
     for f in ('hearing_meta.json', 'hearing_meta_pilots.json', 'hearing_meta_pre1945.json'):
         p = PROJ / 'hearings_all' / f
         if p.exists(): meta.update(json.load(open(p)))
+    if os.environ.get('HEARING_META_EXTRA'):   # step-2 war-year hearings (war_step2_text.py hearing_meta_step2.json)
+        meta.update(json.load(open(os.environ['HEARING_META_EXTRA'])))
     um = pd.read_csv(PROJ / 'hearings_all/unpublished/unpub_hearings.csv', dtype=str, keep_default_na=False)
     unpub = {r.hearing_id: dict(title=r.title, subtype='Hearings Unpublished') for r in um.itertuples()}
     return meta, unpub

@@ -21,7 +21,8 @@ def style(a):
 
 def draw(D, keys, X, ticklabels, title, sub, path, MIN=5, events=(), shades=(), ylim=(-0.45, 0.7), yticks=(-0.4, -0.2, 0, 0.2, 0.4, 0.6),
          yticklabels=None, ylabel='CSS (support − oppose; 0 = balanced)', countlabel='lawmakers\nwith a position', ev_y=None, sh_y=None,
-         new_label='new media', minlabel='lawmakers', ref_record=False, cr_label=None, models=None):
+         new_label='new media', minlabel='lawmakers', ref_record=False, cr_label=None, models=None,
+         pending_text='new media: Grok results for this part still pending', pending_y=0.15):
     """keys: list of x keys (months/years); X: their numeric positions; events: (x, text, level, ha); shades: (x0, x1, text)."""
     models = models or MODELS; nrow = (len(models) + 1) // 2
     fig = plt.figure(figsize=(14, 10 if nrow == 2 else 6.4))
@@ -60,7 +61,7 @@ def draw(D, keys, X, ticklabels, title, sub, path, MIN=5, events=(), shades=(), 
             ax.plot(X, h.css.values, ls='none', marker='D', ms=6, mfc=COL['human'], mec='#191919', mew=0.8, zorder=4)
         nn = D[(D.series == 'new') & (D.model == m)]
         if not len(nn):
-            ax.text((xmin + xmax) / 2, 0.15, 'new media: Grok results for this part still pending', fontsize=8, color='#888888', ha='center')
+            ax.text((xmin + xmax) / 2, pending_y, pending_text, fontsize=8, color='#888888', ha='center')
         ax.set_ylim(*ylim); ax.set_yticks(list(yticks))
         if yticklabels: ax.set_yticklabels(yticklabels)
         if c == 0: ax.set_ylabel(ylabel, fontsize=8, color='#666666')

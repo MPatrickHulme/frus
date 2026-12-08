@@ -3,6 +3,7 @@ war_build.py (2026-12-08), with CSUMF's war instruments adapted per source famil
 Same machinery and outputs as statements_pilot_batch.py; one run per war x family:
 
   run name  war_<war>_<family>    corpus war_corpus_<war>_<family>.csv    tag x<W><F>
+  step 2    warh_<war>_first      corpus warh_corpus_<war>_first.csv      tag y<W>f   (new war-year hearings)
   W: 1 WWI, 2 WWII, k Korea, v Vietnam, g Gulf, a Afghanistan, i Iraq;  F: f first, t third, p pres, b bill, r report, l letter
 
 Run from the summer-run folder (~/css-relabel: .env with the three keys, war_batch.py, data/, out/), with this file,
@@ -25,6 +26,8 @@ FL = {'first': 'f', 'third': 't', 'pres': 'p', 'bill': 'b', 'report': 'r', 'lett
 SCHEMES = tuple(os.environ.get('SCHEMES', 'tri').split(','))   # SCHEMES=8item for the 8-item pass (Dec 8)
 RUNS = {f'war_{w}_{f}': (f'{w}:{f}', f'x{wl}{fl}', f'war_corpus_{w}_{f}.csv', SCHEMES)
         for w, wl in WL.items() for f, fl in FL.items()}
+# Step 2 (new war-year hearing searches, Dec 8): first-person hearing statements only, own corpora and tags y<W>f
+RUNS.update({f'warh_{w}_first': (f'{w}:first', f'y{wl}f', f'warh_corpus_{w}_first.csv', SCHEMES) for w, wl in WL.items()})
 
 
 def config_for(fam, tag, corpus):
