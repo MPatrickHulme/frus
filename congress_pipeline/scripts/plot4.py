@@ -21,19 +21,20 @@ def style(a):
 
 def draw(D, keys, X, ticklabels, title, sub, path, MIN=5, events=(), shades=(), ylim=(-0.45, 0.7), yticks=(-0.4, -0.2, 0, 0.2, 0.4, 0.6),
          yticklabels=None, ylabel='CSS (support − oppose; 0 = balanced)', countlabel='lawmakers\nwith a position', ev_y=None, sh_y=None,
-         new_label='new media', minlabel='lawmakers', ref_record=False, cr_label=None):
+         new_label='new media', minlabel='lawmakers', ref_record=False, cr_label=None, models=None):
     """keys: list of x keys (months/years); X: their numeric positions; events: (x, text, level, ha); shades: (x0, x1, text)."""
-    fig = plt.figure(figsize=(14, 10))
-    L, R, T, B, HG, VG = 0.07, 0.985, 0.80, 0.05, 0.06, 0.075
-    pw, ph = (R - L - HG) / 2, (T - B - VG) / 2
+    models = models or MODELS; nrow = (len(models) + 1) // 2
+    fig = plt.figure(figsize=(14, 10 if nrow == 2 else 6.4))
+    L, R, T, B, HG, VG = 0.07, 0.985, (0.80 if nrow == 2 else 0.70), (0.05 if nrow == 2 else 0.08), 0.06, 0.075
+    pw, ph = (R - L - HG) / 2, (T - B - VG * (nrow - 1)) / nrow
     ev_y = ylim[1] - 0.04 if ev_y is None else ev_y
     sh_y = ylim[0] + 0.08 if sh_y is None else sh_y
     xmin, xmax = min(X) - 0.6, max(X) + 0.6
     def full(d):
         return d.set_index('key').reindex(keys)
-    for i, m in enumerate(MODELS):
+    for i, m in enumerate(models):
         r, c = divmod(i, 2)
-        x0, y0 = L + c * (pw + HG), B + (1 - r) * (ph + VG)
+        x0, y0 = L + c * (pw + HG), B + (nrow - 1 - r) * (ph + VG)
         ax = fig.add_axes([x0, y0 + ph * 0.27, pw, ph * 0.73]); bx = fig.add_axes([x0, y0, pw, ph * 0.2], sharex=ax)
         style(ax); style(bx); ax.axhline(0, color='#999999', lw=0.9)
         for a0, a1, t in shades:
@@ -79,8 +80,8 @@ def draw(D, keys, X, ticklabels, title, sub, path, MIN=5, events=(), shades=(), 
         hs.append(Line2D([], [], color=COL['pres'], lw=1.4, ls=':', marker='s', ms=4, label='President’s statements (same coder)'))
     if (D.series == 'human').any():
         hs.append(Line2D([], [], ls='none', marker='D', ms=6, mfc=COL['human'], mec='#191919', mew=0.8, label='Human coders, Record'))
-    fig.legend(handles=hs, loc='upper left', bbox_to_anchor=(L - 0.005, 0.875), ncol=4, frameon=False, fontsize=8.5, handlelength=3)
+    fig.legend(handles=hs, loc='upper left', bbox_to_anchor=(L - 0.005, 0.875 if nrow == 2 else 0.80), ncol=4, frameon=False, fontsize=8.5, handlelength=3)
     fig.text(L, 0.985, title, fontsize=13.5, color='#191919', va='top')
-    fig.text(L, 0.955, sub, fontsize=8, color='#666666', va='top')
+    fig.text(L, 0.955 if nrow == 2 else 0.935, sub, fontsize=8, color='#666666', va='top')
     fig.savefig(path); fig.savefig(str(path).replace('.pdf', '.png'), dpi=150)
     plt.close(fig)

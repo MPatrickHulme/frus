@@ -35,12 +35,23 @@ def main(res, full, out):
         W[m] = [L.get((f, u), '') for f, u in zip(W.family, W.unit)]
     C = pd.read_csv('/mnt/project-files/csumf/CSUMF_CSS_v2.csv', dtype={'crisno': str}).sort_values('corpus').drop_duplicates('crisno').set_index('crisno')
     pub_new = os.environ.get('PUBLIC') == 'new'
+    pool = None
+    if os.environ.get('POOL'):   # crisis_speaker.csv from the Mac: src,slice,crisis_id,icpsr,party,model,document_type,s,n
+        pool = pd.read_csv(os.environ['POOL'], dtype={'crisis_id': str, 'icpsr': str}, keep_default_na=False)
+        pool = pool[(pool.slice == 'all') & (pool.icpsr != '')]
     fig = plt.figure(figsize=(13, 12.8)); rows = []
     for i, m in enumerate(plot4.MODELS):
         X = W[W.family.isin(have[m])].assign(v=lambda d: d[m].map(F.NUM)).dropna(subset=['v'])
         pr = X[X.side == 'private'].groupby(['crisis_id', 'icpsr']).v.mean().groupby('crisis_id').agg(['mean', 'size'])
         pr = pr[pr['size'] >= MIN]
-        if pub_new:
+        if pool is not None:   # public = Record + Quorum + public new media, pooled per lawmaker
+            nw = X[X.side == 'public'].groupby(['crisis_id', 'icpsr']).v.agg(s='sum', n='size').reset_index()
+            cr = pool[pool.model == m].groupby(['crisis_id', 'icpsr'])[['s', 'n']].sum().reset_index()
+            A = pd.concat([nw, cr]).groupby(['crisis_id', 'icpsr'])[['s', 'n']].sum()
+            pu = (A.s / A.n).groupby('crisis_id').agg(['mean', 'size'])
+            P = pd.DataFrame({'private': pr['mean'] - .5, 'n_private': pr['size']}).join(pd.DataFrame({'public': pu['mean'] - .5, 'n_public': pu['size']}), how='inner')
+            P = P[P.n_public >= 5]
+        elif pub_new:
             pu = X[X.side == 'public'].groupby(['crisis_id', 'icpsr']).v.mean().groupby('crisis_id').agg(['mean', 'size'])
             P = pd.DataFrame({'private': pr['mean'] - .5, 'n_private': pr['size']}).join(pd.DataFrame({'public': pu['mean'] - .5, 'n_public': pu['size']}), how='inner')
         else:
@@ -70,7 +81,7 @@ def main(res, full, out):
         t = [-.5, -.25, 0, .25, .5]; ax.set_xticks(t); ax.set_yticks(t)
         ax.set_xticklabels(['−.5\noppose', '−.25', '0', '+.25', '+.5\nsupport']); ax.set_yticklabels(['−.5 oppose', '−.25', '0', '+.25', '+.5 support'])
         ax.set_xlabel('private CSS (executive sessions, unpublished hearings, WH tapes, FRUS)', fontsize=8, color='#666666')
-        ax.set_ylabel('public CSS (' + ('published hearings, CQ, bills, report views' if pub_new else 'Congressional Record, CSUMF') + ')', fontsize=8, color='#666666')
+        ax.set_ylabel('public CSS (' + ('Record + Quorum + published hearings, CQ, bills, views' if pool is not None else 'published hearings, CQ, bills, report views' if pub_new else 'Congressional Record, CSUMF') + ')', fontsize=8, color='#666666')
         d = P.public - P.private; rr = np.corrcoef(P.private, P.public)[0, 1] if len(P) > 2 else np.nan
         ax.set_title(plot4.NAME[m], loc='left', fontsize=10.5, color=plot4.COL[m], fontweight='bold', pad=4)
         ax.text(.55, -.12, f'{len(P)} crises; r = {rr:.2f}\nmean public − private = {d.mean():+.2f} (median {d.median():+.2f})\n'
@@ -82,10 +93,10 @@ def main(res, full, out):
     A = pd.concat(rows); A.to_csv(str(out).replace('.pdf', '.csv'), index=False)
     fig.text(0.07, 0.985, 'Private vs public congressional sentiment on the use of force: one point per crisis', fontsize=14, color='#191919', va='top')
     fig.text(0.07, 0.957, f'CSS = mean lawmaker ISS − 0.5 (support 1, mixed .5, oppose 0). Private = lawmakers\' executive-session and unpublished hearing remarks, White House tapes, '
-             f'FRUS accounts and letters (Dec 8 run).\nPublic = ' + ('published hearings, CQ, bills and report views (Dec 8 run). ' if pub_new else
+             f'FRUS accounts and letters (Dec 8 run).\nPublic = ' + ('each lawmaker\'s Congressional Record and Quorum statements (CSUMF, same coder) pooled with their published hearings, CQ, bills and report views.\n' if pool is not None else 'published hearings, CQ, bills and report views (Dec 8 run). ' if pub_new else
              'the crisis\'s CSUMF Congressional Record CSS, same coder (Quorum where the Record has none). ') +
-             f'Crises with at least {MIN} lawmakers on the private side' + ('' if pub_new else ' and 5 in the Record') + '.\nDot size = private lawmakers; labels = the 5 crises with the most private lawmakers.\n'
-             'Grok and the ensemble have only transcripts and letters so far (FRUS accounts wait for Grok\'s last batches); ensemble = CSUMF rule, no Opus tiebreak yet.',
+             f'Crises with at least {MIN} lawmakers on the private side' + ('' if pub_new else ' and 5 on the public side') + '.\nDot size = private lawmakers; labels = the 5 crises with the most private lawmakers.\n'
+             'Grok and the ensemble lack the ~2% of new-media answers still stuck at xAI; ensemble = CSUMF rule, no Opus tiebreak yet.',
              fontsize=8, color='#666666', va='top')
     fig.savefig(out); fig.savefig(str(out).replace('.pdf', '.png'), dpi=150); plt.close(fig)
     for m, P in A.groupby('model', sort=False):

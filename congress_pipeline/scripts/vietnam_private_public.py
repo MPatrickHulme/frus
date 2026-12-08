@@ -47,12 +47,13 @@ def main(res, full, cry, out):
     war_dir = os.environ.get('WAR_DIR')
     W, have = load(res, full, war_dir)
     C = pd.read_csv(cry, dtype={'icpsr': str}, keep_default_na=False)
-    if 'war' in C: C = C[C.war == 'vietnam']
+    if 'war' in C: C = C[C.war.str.lower().str.startswith('vietnam')]
     if 'src' in C: C = C[C.src.isin(['CR', 'CR_war'])]
+    MODELS = [m for m in plot4.MODELS if have.get(m)] if war_dir else plot4.MODELS
     C = C[C.icpsr != '']; C['year'] = pd.to_numeric(C.year, errors='coerce'); C['s'] = C.s.astype(float); C['n'] = C.n.astype(float)
     YRS = list(range(1954, 1976)) if war_dir else list(range(1964, 1976))
     rows, tot = [], []
-    for m in plot4.MODELS:
+    for m in MODELS:
         X = W[W.family.isin(have.get(m, set()))].assign(v=lambda d: d[m].map(F.NUM)).dropna(subset=['v'])
         nw = X.groupby(['year', 'icpsr', 'side']).v.agg(s='sum', n='size').reset_index()
         cr = C[C.model == m].groupby(['year', 'icpsr'])[['s', 'n']].sum().reset_index().assign(side='public')
@@ -78,12 +79,13 @@ def main(res, full, cry, out):
            'Public = Congressional Record speeches + published hearings, CQ, bills, report views.\n'
            + ('Whole war: new media from the war files (statements in a Vietnam context, 1954–75); Record = CSUMF\'s continuous Vietnam War file.\n' if war_dir else
               'The 13 CSUMF Vietnam crisis windows (1964–75); Record = the same crises in CSUMF CR_crises_wide. No window covers 1966.\n') +
-           f'FRUS accounts, CQ, bills and report views are coded by Luna and Gemini; Grok and the ensemble have transcripts and letters only so far. '
-           'Ensemble = CSUMF rule, no Opus tiebreak yet. Years with fewer than 5 lawmakers on a side not plotted.')
+           ('Luna and Gemini only: Grok has not started on the war files yet, so the ensemble waits too. ' if war_dir else
+              'Grok and the ensemble lack the ~2% of answers still stuck at xAI; ensemble = CSUMF rule, no Opus tiebreak yet. ') +
+           'Years with fewer than 5 lawmakers on a side not plotted.')
     lab = [str(y) if (len(YRS) <= 12 or y % 2 == 0) else '' for y in YRS]
     plot4.draw(D, YRS, YRS, lab, 'The Vietnam War by year: private vs public congressional sentiment' + (' (whole war, 1954–75)' if war_dir else ' (crisis windows)'),
                sub, out, MIN=5, events=ev, ylim=(-0.5, 0.62), yticks=(-0.4, -0.2, 0, 0.2, 0.4), new_label='Private (closed sessions, FRUS, tapes)',
-               cr_label='Public (Record, published hearings, CQ, bills) (dashed, hollow)', countlabel='lawmakers\nwith a position')
+               cr_label='Public (Record, published hearings, CQ, bills) (dashed, hollow)', countlabel='lawmakers\nwith a position', models=MODELS)
 
 
 if __name__ == '__main__':
