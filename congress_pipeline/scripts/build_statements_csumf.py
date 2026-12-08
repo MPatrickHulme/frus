@@ -101,18 +101,21 @@ EXEC_DOCTYPE = 'Committee executive session remarks (transcript)'
 UNMATCHED_DROP = {'Mr', 'Mrs', 'Ms', 'Miss'}   # unmatched "Mr. X" labels are mostly witnesses/staff
 
 
-def build_hearings(outdir, parts):
+def build_hearings(outdir, parts, rel=None, prefix='hearings_core_related', source='hearings_all'):
+    """rel: hearing x crisis links (hearing_id, crisno, relevance, subtype, title); default hearing_relevance.csv core and
+    related links. unpub_build.py passes the unpublished-transcript links with prefix 'unpub_hearings'."""
     L = Lookups()
-    rel = pd.read_csv(PROJ / 'hearings_all/hearing_relevance.csv', dtype=str, keep_default_na=False)
-    rel = rel[rel.relevance.isin(['core', 'related'])]
+    if rel is None:
+        rel = pd.read_csv(PROJ / 'hearings_all/hearing_relevance.csv', dtype=str, keep_default_na=False)
+        rel = rel[rel.relevance.isin(['core', 'related'])]
     exec_ids = set(pd.read_csv(PROJ / 'hearings_all/exec_sessions/exec_session_volumes.csv', dtype=str).hearing_id)
     links = rel.groupby('hearing_id')
     log = dict(links=len(rel), hearings=rel.hearing_id.nunique(), crises=rel.crisno.nunique())
     outdir = Path(outdir); outdir.mkdir(parents=True, exist_ok=True)
-    fmain = open(outdir / 'hearings_core_related_csumf.csv', 'w', newline='', encoding='utf-8')
-    fout = open(outdir / 'hearings_core_related_csumf_outside_window.csv', 'w', newline='', encoding='utf-8')
-    foff = open(outdir / 'hearings_core_related_csumf_offtopic.csv', 'w', newline='', encoding='utf-8')
-    fside = gzip.open(outdir / 'hearings_core_related_sidecar.csv.gz', 'wt', newline='', encoding='utf-8')
+    fmain = open(outdir / f'{prefix}_csumf.csv', 'w', newline='', encoding='utf-8')
+    fout = open(outdir / f'{prefix}_csumf_outside_window.csv', 'w', newline='', encoding='utf-8')
+    foff = open(outdir / f'{prefix}_csumf_offtopic.csv', 'w', newline='', encoding='utf-8')
+    fside = gzip.open(outdir / f'{prefix}_sidecar.csv.gz', 'wt', newline='', encoding='utf-8')
     kw = dict(quoting=csv.QUOTE_ALL, doublequote=True, lineterminator='\n')
     wm, wo, wf = csv.writer(fmain, **kw), csv.writer(fout, **kw), csv.writer(foff, **kw)
     wm.writerow(COLS); wo.writerow(COLS); wf.writerow(COLS)
@@ -169,7 +172,7 @@ def build_hearings(outdir, parts):
                     (wm if inw and on else wo if not inw else wf).writerow([row[k] for k in COLS])
                     c['rows_main' if inw and on else 'rows_outside' if not inw else 'rows_offtopic'] += 1
                     c['matched_rows' if r.icpsr else 'unmatched_rows'] += 1
-                    ws.writerow(dict(uid=row['uid'], speech_id=speech_id, source='hearings_all', hearing_id=r.hearing_id,
+                    ws.writerow(dict(uid=row['uid'], speech_id=speech_id, source=source, hearing_id=r.hearing_id,
                                      hearing_title=lk.title, committee=r.committee, subtype=lk.subtype, relevance=lk.relevance,
                                      published=r.published, date_source=r.session_date_source, n_sittings=r.n_sessions,
                                      page=r.page, turn_index=r.turn_index, char_offset=r.char_offset, label=r.label,
@@ -180,7 +183,7 @@ def build_hearings(outdir, parts):
             print(p, c, flush=True)
     for f in (fmain, fout, foff, fside): f.close()
     log.update(c); log['reprint_hearings_dropped'] = sorted(reprints)
-    json.dump(log, open(outdir / 'hearings_build_log.json', 'w'), indent=1)
+    json.dump(log, open(outdir / f"{'hearings' if prefix == 'hearings_core_related' else prefix}_build_log.json", 'w'), indent=1)
     print(json.dumps(log, indent=1))
 
 

@@ -230,6 +230,10 @@ CQNAME2 = re.compile(r"((?:[A-Z][\w.'\-]*\.?\s+){0,3}?(?:Mc|Mac|O')?[A-Z][a-zA-Z
 CQTITLE = re.compile(r"\b(Sens?\.|Senators?|Reps?\.|Representatives?|Speaker|Rep)\s*$")
 
 
+_CQDOCS = None
+_CQCG = {}
+
+
 def cq():
     """CQ Almanac paragraphs naming a lawmaker, in the crisis articles of the pilot's almanac years. A lawmaker is
     identified by CQ's "Name (D State.)" form (surname + state + party resolve to one member of the Congress then
@@ -241,10 +245,12 @@ def cq():
     links = pd.read_csv(CQ / 'cq_crisis_docs.csv', dtype=str, keep_default_na=False)
     links = links[links.crisno.isin(CFG['cids']) & links.doc_id.str[:6].isin(CFG['cq_prefix'])].drop_duplicates(['crisno', 'doc_id'])
     want = set(links.doc_id)
-    docs = {}
-    for l in gzip.open(CQ / 'cq_docs.jsonl.gz', 'rt'):
-        d = json.loads(l)
-        if d['id'] in want: docs[d['id']] = d
+    global _CQDOCS
+    if _CQDOCS is None:   # all-crises builds call cq() once per crisis: read the almanac once
+        _CQDOCS = {}
+        for l in gzip.open(CQ / 'cq_docs.jsonl.gz', 'rt'):
+            d = json.loads(l); _CQDOCS[d['id']] = d
+    docs = {k: _CQDOCS[k] for k in want if k in _CQDOCS}
     tre = re.compile(CFG['cq_terms'], re.I)
     hs = L.hs
     global GIVEN_ALL
@@ -253,9 +259,11 @@ def cq():
     for cid, doc in zip(links.crisno, links.doc_id):
         if doc not in docs: continue
         year = 1900 + int(doc[4:6]); cg = congress_of(f'{year}-06-30')
-        H = hs[hs.congress == cg]
-        given = {r.icpsr: set(re.findall(r"[A-Z][a-z]+", r.given)) for r in H.itertuples()}
-        chx = dict(zip(H.icpsr, H.chx))
+        if cg not in _CQCG:   # per-Congress member tables, built once
+            H0 = hs[hs.congress == cg]
+            _CQCG[cg] = (H0, {r.icpsr: set(re.findall(r"[A-Z][a-z]+", r.given)) for r in H0.itertuples()}, dict(zip(H0.icpsr, H0.chx)),
+                         {k: g for k, g in H0.groupby(['lastn', 'state_abbrev'])})
+        H, given, chx, HIX = _CQCG[cg]
         title_rel = bool(tre.search(docs[doc]['title']))
         paras = [norm(p) for p in re.split(r'\n\s*\n', docs[doc]['text']) if p.strip()]
         found = {}   # icpsr -> surname, in article order
@@ -270,7 +278,7 @@ def cq():
                 ch = title_chamber(pre.group(1)) if pre else None
                 tin = [w for w in nm[:-1] if re.fullmatch(r"Sens?\.|Senators?|Reps?\.|Representatives?|Speaker", w)]
                 if ch is None and tin: ch = title_chamber(tin[-1])
-                pl = H[(H.lastn == L_key(sur)) & (H.state_abbrev == st)]
+                pl = HIX.get((L_key(sur), st), H.iloc[0:0])
                 if ch: pl = pl[pl.chx == ch] if (pl.chx == ch).any() else pl
                 if pl.icpsr.nunique() > 1: pl = pl[[bool(set(nm[:-1]) & given.get(i, set())) for i in pl.icpsr]]
                 if pl.icpsr.nunique() == 1:
@@ -796,6 +804,7 @@ def presidency():
         f = next((d / f'{cid}.json' for d in APP_DIRS if (d / f'{cid}.json').exists()), None)
         if f is None: print('no presidency harvest for', cid); continue
         for x in json.load(open(f))['docs']:
+            if x.get('error') or not x.get('iso_date'): continue   # failed fetches in the harvest
             date = x['iso_date'][:10]
             if not prx.search(x['excerpt']): continue     # "missile" alone: aerospace, space, strikes (CMC review)
             text = focus(x['excerpt'], prx)

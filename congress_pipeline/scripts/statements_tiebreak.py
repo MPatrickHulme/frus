@@ -167,6 +167,7 @@ def retrieve(w, client):
             sid = m['ids'].get(res.custom_id)
             row = {'speech_id': sid, 'model': f'{SHORT}-{tag}-tri', 'error': None}
             if res.result.type == 'succeeded':
+                row['served_model'] = getattr(res.result.message, 'model', '')   # the model Anthropic reports it ran
                 p = parse(_text(res.result.message))
                 if p: row.update(p); row['relevant'] = p['classification'] != 'irrelevant'
                 else: row['error'] = 'unparsed'

@@ -116,7 +116,6 @@ def main(outdir, sources):
             if os.environ.get('CIDS') and not set(cfg['cids']) & set(os.environ['CIDS'].split(',')): continue
             for nm, fn in [('hearings', PB.hearings), ('local_hearings', PB.local_hearings), ('tapes', PB.tapes), ('cq', PB.cq),
                            ('frus', PB.frus), ('presidency', PB.presidency), ('bills', PB.bills), ('reports', PB.reports)]:
-                if nm not in sources and not (nm in ('local_hearings', 'tapes') and 'hearings' in sources): continue
                 r = run(fn, cfg); rows += r; log[f'pilot_{name}_{nm}'] = len(r)
             print('pilot', name, f'{time.time() - t0:.0f}s', flush=True)
     write(out, rows, log)
