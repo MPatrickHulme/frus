@@ -87,6 +87,9 @@ RUNS = {  # run name: (prompt family, output tag, corpus file, schemes)
     'all_report':    ('report',   'ar',   'all_corpus_report.csv', ('tri',)),
     # Dec 8 add-on: CQ Almanac 2000-2010 articles the full run missed (cq_year bug; 18 crises, 18 units)
     'all_third_cq2000': ('third', 'ax',   'all_corpus_third_cq2000.csv', ('tri',)),
+    # Dec 8 (Michael: "lets also get PRIVATe. SO use FRUS"): the President's private record from FRUS, every crisis
+    # (frus_president.py); three-way + 8-point; the war counterpart is statements_war_batch war_<war>_pres_private
+    'frus_pres_crises': ('pres_private', 'fq', 'frus_pres_corpus_crises.csv', ('tri', '8item')),
 }
 _orig = wb.war_config
 

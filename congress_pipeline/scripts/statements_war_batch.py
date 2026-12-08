@@ -4,7 +4,8 @@ Same machinery and outputs as statements_pilot_batch.py; one run per war x famil
 
   run name  war_<war>_<family>    corpus war_corpus_<war>_<family>.csv    tag x<W><F>
   step 2    warh_<war>_first      corpus warh_corpus_<war>_first.csv      tag y<W>f   (new war-year hearings)
-  W: 1 WWI, 2 WWII, k Korea, v Vietnam, g Gulf, a Afghanistan, i Iraq;  F: f first, t third, p pres, b bill, r report, l letter
+  W: 1 WWI, 2 WWII, k Korea, v Vietnam, g Gulf, a Afghanistan, i Iraq;  F: f first, t third, p pres, b bill, r report, l letter,
+  q pres_private (the President's private FRUS record; corpus war_corpus_<war>_pres_private.csv)
 
 Run from the summer-run folder (~/css-relabel: .env with the three keys, war_batch.py, data/, out/), with this file,
 statements_war_prompts.py, statements_pilot_prompts.py and the corpora in PILOT_DIR, 06_code on CSUMF_CODE (for the
@@ -22,7 +23,8 @@ import statements_war_prompts as WP
 
 PILOT = os.environ.get('PILOT_DIR', HERE)
 WL = {'wwi': '1', 'wwii': '2', 'korea': 'k', 'vietnam': 'v', 'gulf': 'g', 'afghanistan': 'a', 'iraq': 'i'}
-FL = {'first': 'f', 'third': 't', 'pres': 'p', 'bill': 'b', 'report': 'r', 'letter': 'l'}
+FL = {'first': 'f', 'third': 't', 'pres': 'p', 'bill': 'b', 'report': 'r', 'letter': 'l',
+      'pres_private': 'q'}   # q: the President's private FRUS record (frus_president.py, Dec 8; WWI, WWII, Korea, Vietnam only)
 SCHEMES = tuple(os.environ.get('SCHEMES', 'tri').split(','))   # SCHEMES=8item for the 8-item pass (Dec 8)
 RUNS = {f'war_{w}_{f}': (f'{w}:{f}', f'x{wl}{fl}', f'war_corpus_{w}_{f}.csv', SCHEMES)
         for w, wl in WL.items() for f, fl in FL.items()}

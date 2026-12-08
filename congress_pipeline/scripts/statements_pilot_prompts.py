@@ -160,6 +160,39 @@ SYS['pres'] = (_swap(SYSTEM_QTRI, TRI_OPEN, _P_TRI) + PRES,
                _swap(_swap(SYSTEM_8Q, Q8_OPEN, _P_8Q), Q8_BLIND, _P_BLIND) + PRES
                + "\nIf relevant is false, set all eight items to 0.")
 
+# President's PRIVATE record from FRUS (frus_president.py; Michael Dec 8 22:xx UTC: "use FRUS. And just note whenever
+# the president notes what theyd like to do"). Same core rubric as 'pres'; the block below replaces the public-statement
+# rules with rules for letters, his meeting/call turns, and government records of his decisions.
+PRES_PRIVATE = r"""
+
+THE PRESIDENT'S PRIVATE RECORD. The text comes from the State Department's Foreign Relations of the United States (FRUS) series and is one of: (a) a letter, message, or memorandum the President wrote; (b) the President's own remarks in a meeting or telephone call, taken from a transcript, minutes, or memorandum of conversation (his turns only, joined by [...]); or (c) passages from a U.S. government record -- meeting minutes, memoranda, cables, diary entries -- that report what the President said, decided, approved, ordered, or wanted. Code the PRESIDENT's own position on American military force in THIS crisis.
+- Count what the President says he wants or intends, what he decides, orders, approves, or rejects, and the instructions he gives -- including approvals or notes recorded as his.
+- Ordering, approving, or pressing for military measures (deployments, reinforcements, alerts, a blockade or quarantine, strikes, intervention, escalation), threats or ultimatums backed by force, and insisting on firmness that keeps force available are support.
+- Seeking a negotiated or peaceful settlement in a way that rules out or plays down force, refusing or vetoing proposed military action, and ordering restraint, a pause, a stand-down, or a withdrawal are oppose.
+- Approving or using force while setting real limits on it (ruling out ground troops, limiting targets or areas, time limits, conditions) is mixed.
+- A question the President asks is not by itself a position; code it only when the question itself argues for or against force.
+- Views of advisers, Cabinet members, lawmakers, or foreign leaders in the same text are context, not the President's position, unless the text says the President agreed with, adopted, or rejected them -- then code his position on that proposal.
+- "The President" means the President of the United States. Words or acts of the president of another country are irrelevant.
+- Routine diplomatic business, courtesies, appointments, and passages about other subjects or other conflicts are irrelevant.
+- Older volumes were scanned or transcribed: expect OCR errors and read through them.
+- key_quote must be copied verbatim from the text."""
+if PROMPT_V >= 2: PRES_PRIVATE += AID
+_PP_TRI = ("You are shown ONE text from the private record of the President of the United States, as printed in the "
+           "State Department's Foreign Relations of the United States series (a letter or message he wrote, his remarks "
+           "in a meeting or call, or a government record of what he said or decided), the international crisis it "
+           "concerns, and the dates that crisis spans. Assign EXACTLY ONE overall label for the PRESIDENT's position on "
+           "the use of American military force IN THAT CRISIS: support, oppose, mixed, or irrelevant.")
+_PP_8Q = ("You will be shown one text from the private record of the President of the United States, as printed in the "
+          "State Department's Foreign Relations of the United States series (a letter or message he wrote, his remarks "
+          "in a meeting or call, or a government record of what he said or decided), the international crisis it "
+          "concerns, and the dates that crisis spans. Record the PRESIDENT's expressed policy preferences about the use "
+          "of American military force IN THAT CRISIS, as eight INDEPENDENT binary items.")
+_PP_BLIND = ("The President's party is not given. Code the text. Do not guess at partisanship and do not let an "
+             "inferred party lean the classification.")
+SYS['pres_private'] = (_swap(SYSTEM_QTRI, TRI_OPEN, _PP_TRI) + PRES_PRIVATE,
+                       _swap(_swap(SYSTEM_8Q, Q8_OPEN, _PP_8Q), Q8_BLIND, _PP_BLIND) + PRES_PRIVATE
+                       + "\nIf relevant is false, set all eight items to 0.")
+
 _B_TRI = ("You are shown the text (or, when no text was collected, the official summary) of ONE bill or resolution "
           "introduced in the U.S. Congress, the international crisis it may concern, and the dates that crisis spans. "
           "Assign EXACTLY ONE overall label for the position on the use of American military force IN THAT CRISIS that "
@@ -189,12 +222,14 @@ SYS['report'] = (_swap(SYSTEM_QTRI, TRI_OPEN, _R_TRI) + VIEWS,
                  + "\nIf relevant is false, set all eight items to 0.")
 
 RF = RFT
-MAXCHARS = {'first': 6000, 'first_v2': 6000, 'third': 6000, 'pres': 6000, 'bill': 6000, 'report': 12000, 'letter': 12000}
+MAXCHARS = {'first': 6000, 'first_v2': 6000, 'third': 6000, 'pres': 6000, 'bill': 6000, 'report': 12000, 'letter': 12000,
+            'pres_private': 12000}
 CTXCHARS = 1200
 NOUN = {'first': "this speaker's", 'first_v2': "this speaker's", 'third': "the TARGET LAWMAKER's",
-        'pres': "the President's", 'bill': "this measure's", 'report': "the signers'", 'letter': "the writer's"}
+        'pres': "the President's", 'bill': "this measure's", 'report': "the signers'", 'letter': "the writer's",
+        'pres_private': "the President's"}
 LABEL = {'first': 'STATEMENT', 'first_v2': 'STATEMENT', 'third': 'PASSAGE', 'pres': 'STATEMENT',
-         'bill': 'MEASURE', 'report': 'VIEWS SECTION', 'letter': 'LETTER'}
+         'bill': 'MEASURE', 'report': 'VIEWS SECTION', 'letter': 'LETTER', 'pres_private': 'RECORD'}
 
 
 def _s(v):
@@ -210,6 +245,8 @@ def _hdr(fam, row):
         h += f"TARGET LAWMAKER: {_s(row.get('target'))}\n"
     if PROMPT_V >= 2 and fam in ('first', 'first_v2') and _s(row.get('doc_title')):
         h += f"Hearing or meeting: {_s(row.get('doc_title'))[:300]}\n"
+    if fam == 'pres_private' and _s(row.get('doc_title')):
+        h += f"FRUS document: {_s(row.get('doc_title'))[:300]}\n"
     return h + "\n"
 
 
