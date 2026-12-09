@@ -175,7 +175,7 @@ def quorum_config(war, tag, corpus):
     m, s3, s8, u3, u8 = QMOD[war]
     mod = importlib.import_module(m)
     def wrap(f):
-        return lambda row: f(dict(row, document_type=SP.QUORUM_DOCTYPE, text=SP._s(row['text'])[:SP.MAXCHARS['quorum']]))
+        return lambda row: f(dict(row, document_type=SP.quorum_doctype(row), text=SP._s(row['text'])[:SP.MAXCHARS['quorum']]))
     return dict(tag=tag, corpus=corpus, tri=dict(system=getattr(mod, s3), rf=mod.RF, up=wrap(getattr(mod, u3)), maxtok=220),
                 **{'8item': dict(system=getattr(mod, s8), rf=mod.RF8, up=wrap(getattr(mod, u8)), maxtok=400)})
 

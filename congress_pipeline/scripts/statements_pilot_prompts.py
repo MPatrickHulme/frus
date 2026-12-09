@@ -153,6 +153,17 @@ SYS['interview'] = (SYSTEM_QTRI + INTERVIEWS, SYSTEM_8Q + INTERVIEWS + "\nIf rel
 import quorum_tri_pilot as _QT, quorum_8item as _Q8
 SYS['quorum'] = (_QT.SYSTEM, _Q8.SYSTEM_8Q)
 QUORUM_DOCTYPE = 'Press Release'
+# Items that are not press releases (Tweets of Congress, etc.) must show their own type, as CSUMF's Quorum rows did.
+# QUORUM_DOCTYPE_FROM_ROW=1 takes row['document_type'] when it is set; default off keeps Congress Press prompts identical.
+QUORUM_DOCTYPE_FROM_ROW = os.environ.get('QUORUM_DOCTYPE_FROM_ROW', '0') == '1'
+
+
+def quorum_doctype(row):
+    if QUORUM_DOCTYPE_FROM_ROW:
+        dt = _s(row.get('document_type', '')).strip()
+        if dt and dt.lower() != 'nan':
+            return dt
+    return QUORUM_DOCTYPE
 
 _T_TRI = ("You are shown ONE passage from a third-person account -- a CQ Almanac news summary, or a U.S. government record "
           "such as a State Department or White House memorandum, cable, or meeting minutes -- that mentions a TARGET "
@@ -286,7 +297,7 @@ def _body(fam, row):
 
 def _qrow(row):
     return {'crisis': row['crisis_name'], 'crisis_start': row['start_date'], 'crisis_end': row['end_date'],
-            'Date': row['date'], 'Document Type': QUORUM_DOCTYPE, 'Content': _s(row['text'])[:MAXCHARS['quorum']]}
+            'Date': row['date'], 'Document Type': quorum_doctype(row), 'Content': _s(row['text'])[:MAXCHARS['quorum']]}
 
 
 def make_up(fam, scheme):
