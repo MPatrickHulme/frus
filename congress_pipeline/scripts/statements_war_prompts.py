@@ -23,6 +23,11 @@ CONVENTIONS paragraph replaced by the general OCR note (as in the tripartite ver
 tripartite war prompt (no crisis AID block), + "If relevant is false, set all eight items to 0." User message: same
 CONFLICT + TIMELINE prefix and header as the tripartite war prompt; only the closing instruction asks for the eight
 items. Schema RF8 (quorum_8item.RF), max 400 output tokens, as in the crisis-file 8-item runs.
+DEC 9 additions: 'interview' (MediaSum broadcast remarks; same construction, INTERVIEWS block) and 'quorum'
+(Congress Press releases that Quorum lacks, Afghanistan and Iraq only): CSUMF's own Quorum WAR instruments unmodified
+(afghan_quorum_prompt / iraq_quorum_prompt: system, RF and user prompts as released, document type 'Press Release'),
+text cut at 24,000 characters, so new releases are coded exactly like the Quorum war press releases whose labels the
+re-sourced rows carry.
 Usage: config(war, fam, tag, corpus) -> war_batch config with 'tri' and '8item' schemes."""
 import os, re, sys
 CODE = os.environ.get('CSUMF_CODE', os.path.expanduser('~/Documents/CSUMF_WARS_RELEASE/06_code'))
@@ -45,17 +50,19 @@ BLIND = {'first': "The speaker's name and party are withheld; judge only the tex
          'bill': "The sponsors' names and parties are withheld; judge only the text, and never guess partisanship.",
          'report': "The signers' names and parties are withheld where possible; judge only the text, and never guess partisanship.",
          'letter': "The writer's name and party are withheld; judge only the text, and never guess partisanship.",
-         'pres_private': "The President's party is not given; judge only the text, and never guess partisanship."}
+         'pres_private': "The President's party is not given; judge only the text, and never guess partisanship.",
+         'interview': "The speaker's name and party are withheld; judge only the text, and never guess partisanship."}
 MEDIUM = {'first': "ONE lawmaker's turn in a transcript (a congressional committee hearing or executive session, or a recorded meeting with the President at the White House)",
           'third': "ONE passage from a third-person account (a CQ Almanac news summary, or a U.S. government record such as a State Department or White House memorandum, cable, or meeting minutes) that mentions a TARGET LAWMAKER",
           'pres': "ONE public statement by the President of the United States (a speech, address, press conference, message, proclamation, or interview)",
           'bill': "the text (or, when no text was collected, the official summary) of ONE bill or resolution introduced in the U.S. Congress",
           'report': "ONE section of a congressional committee report (the minority, additional, dissenting, supplemental, separate, or individual views)",
           'letter': "ONE letter or memorandum that a lawmaker wrote to the President or a senior administration official, as printed in the State Department's Foreign Relations of the United States series",
+          'interview': "ONE lawmaker's remarks on air in a television or radio interview or panel discussion (a CNN or NPR transcript)",
           'pres_private': "ONE text from the private record of the President of the United States, as printed in the State Department's Foreign Relations of the United States series (a letter or message he wrote, his remarks in a meeting or call, or a government record of what he said or decided)"}
 SUBJECT = {'first': "the speaker's position", 'third': "the TARGET LAWMAKER's position, as the passage reports it,",
            'pres': "the PRESIDENT's position", 'bill': "the position that the measure expresses", 'report': "the SIGNERS' position",
-           'letter': "the writer's position", 'pres_private': "the PRESIDENT's position"}
+           'letter': "the writer's position", 'pres_private': "the PRESIDENT's position", 'interview': "the speaker's position"}
 TEXTCONV = ("TEXT CONVENTIONS: much of this text was scanned from print or typescript, so expect OCR errors (broken or run-together "
             "words, stray characters, periods where commas belong, running page heads) -- read through them as prose. Some entries "
             "begin or end mid-sentence; code whatever is expressed, else irrelevant.")
@@ -69,7 +76,7 @@ def _war(text):
 
 BLOCKS = {'first': SP.TRANSCRIPTS.split(SP.AID)[0], 'third': SP.REPORTED.split(SP.AID)[0], 'pres': SP.PRES,
           'bill': SP.BILLS, 'report': SP.VIEWS.split(SP.AID)[0], 'letter': SP.LETTERS.split(SP.AID)[0],
-          'pres_private': SP.PRES_PRIVATE.split(SP.AID)[0]}   # pres_private: president's private FRUS record (frus_president.py)
+          'pres_private': SP.PRES_PRIVATE.split(SP.AID)[0], 'interview': SP.INTERVIEWS.split(SP.AID)[0]}   # pres_private: president's private FRUS record (frus_president.py)
 BLOCKS = {k: _war(v) for k, v in BLOCKS.items()}
 
 
@@ -107,7 +114,7 @@ MOD8 = {'wwi': ('wwi_war_prompt', 'SYSTEM_WW18'), 'wwii': ('wwii_war_prompt', 'S
         'iraq': ('iraq_war_prompt8', 'SYSTEM_IW8')}
 TEXTCONV8 = TEXTCONV.replace("else irrelevant.", "else relevant=false.")
 _sw = SP._swap
-CORE8 = {'first': SP.SYSTEM_8Q, 'letter': SP.SYSTEM_8Q,
+CORE8 = {'first': SP.SYSTEM_8Q, 'letter': SP.SYSTEM_8Q, 'interview': SP.SYSTEM_8Q,
          'third': _sw(_sw(SP.SYSTEM_8Q, SP.Q8_OPEN, SP._T_8Q), SP.Q8_BLIND, SP._T_BLIND),
          'pres': _sw(_sw(SP.SYSTEM_8Q, SP.Q8_OPEN, SP._P_8Q), SP.Q8_BLIND, SP._P_BLIND),
          'bill': _sw(_sw(SP.SYSTEM_8Q, SP.Q8_OPEN, SP._B_8Q), SP.Q8_BLIND, SP._B_BLIND),
@@ -138,7 +145,7 @@ def system8(war, fam):
 
 
 NOUN = {'first': "this speaker's", 'third': "the TARGET LAWMAKER's", 'pres': "the President's", 'bill': "this measure's",
-        'report': "the signers'", 'letter': "the writer's", 'pres_private': "the President's"}
+        'report': "the signers'", 'letter': "the writer's", 'pres_private': "the President's", 'interview': "this speaker's"}
 
 
 def make_up(war, fam, scheme='tri'):
@@ -151,6 +158,7 @@ def make_up(war, fam, scheme='tri'):
         if fam == 'third' and SP._s(row.get('target')): h += f"TARGET LAWMAKER: {SP._s(row.get('target'))}\n"
         if fam == 'first' and SP._s(row.get('doc_title')): h += f"Hearing or meeting: {SP._s(row.get('doc_title'))[:300]}\n"
         if fam == 'pres_private' and SP._s(row.get('doc_title')): h += f"FRUS document: {SP._s(row.get('doc_title'))[:300]}\n"
+        if fam == 'interview' and SP._s(row.get('doc_title')): h += f"Broadcast: {SP._s(row.get('doc_title'))[:300]}\n"
         if scheme == '8item':
             return (pre + h + f"\nCode {NOUN[fam]} position on the eight binary items for American military force "
                     f"{REFERENT[war]} as of this {'measure' if fam == 'bill' else 'document'}'s date.\n\n" + SP._body(fam, row))
@@ -159,7 +167,21 @@ def make_up(war, fam, scheme='tri'):
     return up
 
 
+QMOD = {'afghanistan': ('afghan_quorum_prompt', 'SYSTEM_AQ', 'SYSTEM_AQ8', 'user_prompt_aq', 'user_prompt_aq8'),
+        'iraq': ('iraq_quorum_prompt', 'SYSTEM_IQ', 'SYSTEM_IQ8', 'user_prompt_iq', 'user_prompt_iq8')}
+
+
+def quorum_config(war, tag, corpus):
+    m, s3, s8, u3, u8 = QMOD[war]
+    mod = importlib.import_module(m)
+    def wrap(f):
+        return lambda row: f(dict(row, document_type=SP.QUORUM_DOCTYPE, text=SP._s(row['text'])[:SP.MAXCHARS['quorum']]))
+    return dict(tag=tag, corpus=corpus, tri=dict(system=getattr(mod, s3), rf=mod.RF, up=wrap(getattr(mod, u3)), maxtok=220),
+                **{'8item': dict(system=getattr(mod, s8), rf=mod.RF8, up=wrap(getattr(mod, u8)), maxtok=400)})
+
+
 def config(war, fam, tag, corpus):
+    if fam == 'quorum': return quorum_config(war, tag, corpus)
     return dict(tag=tag, corpus=corpus, tri=dict(system=system(war, fam), rf=SP.RF, up=make_up(war, fam), maxtok=220),
                 **{'8item': dict(system=system8(war, fam), rf=SP.RF8, up=make_up(war, fam, '8item'), maxtok=400)})
 

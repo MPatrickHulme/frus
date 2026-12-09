@@ -14,6 +14,14 @@ and quorum_8item.SYSTEM_8Q (eight binary items) -- and changes only what the med
             per bill; the label is later attached to the sponsor and every cosponsor. BILLS block.
   report    one minority / additional / dissenting / supplemental views section of a committee report, coded once
             per section and attached to each signer. VIEWS block; longer cut (12,000 chars).
+  quorum    (Dec 9) a member's press release from Congress Press (D. Willis) that Quorum does not have: CSUMF's own
+            Quorum crisis instrument, UNMODIFIED (quorum_tri_pilot.SYSTEM / quorum_8item.SYSTEM_8Q as released, and
+            their user_prompt, document type 'Press Release'), so new releases are coded exactly like the Quorum press
+            releases whose labels re-sourced rows carry. Only change: text cut at 24,000 chars (Quorum had no cut;
+            0.6% of releases are longer). PROMPT_V does not apply.
+  interview (Dec 9) one lawmaker's remarks in a CNN/NPR broadcast interview (MediaSum), turns on the crisis joined by
+            " [...] ". Base + INTERVIEWS block (+ AID); the other speaker's turn before = context; header names the
+            programme.
 
 Corpus columns used: speech_id, crisis_name, start_date, end_date, date, document_type, text, prev_context, target,
 doc_title (v2).
@@ -130,6 +138,22 @@ LETTERS. Every statement here is a private letter or memorandum that the lawmake
 if PROMPT_V >= 2: LETTERS += AID
 SYS['letter'] = (SYSTEM_QTRI + LETTERS, SYSTEM_8Q + LETTERS + "\nIf relevant is false, set all eight items to 0.")
 
+INTERVIEWS = r"""
+
+BROADCAST INTERVIEWS. Every statement here is what one lawmaker said on air in a television or radio interview or panel discussion (CNN or NPR transcripts). When the lawmaker spoke more than once about this crisis in the same broadcast, the turns are joined by " [...] ". Transcripts were typed quickly, so expect small errors. Code only the lawmaker's own words.
+- Answers often restate or sidestep the host's question first; code what the lawmaker actually argues for or against.
+- Praising or criticising the President's or the administration's handling of the crisis is a position on force only when the text makes clear whether the lawmaker wants more, less, or no American military action.
+- Remarks about elections, investigations, party politics, or other crises are irrelevant, even in the same answer.
+- When a PREVIOUS TURN is shown, it is context only: it was spoken by someone else (usually the host or another guest). Never code the previous turn's position; use it only to understand what the lawmaker is responding to."""
+if PROMPT_V >= 2: INTERVIEWS += AID
+SYS['interview'] = (SYSTEM_QTRI + INTERVIEWS, SYSTEM_8Q + INTERVIEWS + "\nIf relevant is false, set all eight items to 0.")
+
+# Congress Press releases Quorum lacks: CSUMF's Quorum crisis instrument exactly as released (module-level SYSTEM and
+# SYSTEM_8Q of quorum_tri_pilot / quorum_8item, untouched by PROMPT_V) with its own user prompts.
+import quorum_tri_pilot as _QT, quorum_8item as _Q8
+SYS['quorum'] = (_QT.SYSTEM, _Q8.SYSTEM_8Q)
+QUORUM_DOCTYPE = 'Press Release'
+
 _T_TRI = ("You are shown ONE passage from a third-person account -- a CQ Almanac news summary, or a U.S. government record "
           "such as a State Department or White House memorandum, cable, or meeting minutes -- that mentions a TARGET "
           "LAWMAKER, together with the international crisis it concerns and the dates that crisis spans. Assign EXACTLY "
@@ -223,13 +247,13 @@ SYS['report'] = (_swap(SYSTEM_QTRI, TRI_OPEN, _R_TRI) + VIEWS,
 
 RF = RFT
 MAXCHARS = {'first': 6000, 'first_v2': 6000, 'third': 6000, 'pres': 6000, 'bill': 6000, 'report': 12000, 'letter': 12000,
-            'pres_private': 12000}
+            'pres_private': 12000, 'interview': 6000, 'quorum': 24000}
 CTXCHARS = 1200
 NOUN = {'first': "this speaker's", 'first_v2': "this speaker's", 'third': "the TARGET LAWMAKER's",
         'pres': "the President's", 'bill': "this measure's", 'report': "the signers'", 'letter': "the writer's",
-        'pres_private': "the President's"}
+        'pres_private': "the President's", 'interview': "this speaker's"}
 LABEL = {'first': 'STATEMENT', 'first_v2': 'STATEMENT', 'third': 'PASSAGE', 'pres': 'STATEMENT',
-         'bill': 'MEASURE', 'report': 'VIEWS SECTION', 'letter': 'LETTER', 'pres_private': 'RECORD'}
+         'bill': 'MEASURE', 'report': 'VIEWS SECTION', 'letter': 'LETTER', 'pres_private': 'RECORD', 'interview': 'STATEMENT'}
 
 
 def _s(v):
@@ -247,18 +271,28 @@ def _hdr(fam, row):
         h += f"Hearing or meeting: {_s(row.get('doc_title'))[:300]}\n"
     if fam == 'pres_private' and _s(row.get('doc_title')):
         h += f"FRUS document: {_s(row.get('doc_title'))[:300]}\n"
+    if fam == 'interview' and _s(row.get('doc_title')):
+        h += f"Broadcast: {_s(row.get('doc_title'))[:300]}\n"
     return h + "\n"
 
 
 def _body(fam, row):
     ctx = _s(row.get('prev_context'))
     pre = ''
-    if ctx and fam in ('first', 'first_v2'):
+    if ctx and fam in ('first', 'first_v2', 'interview'):
         pre = f"PREVIOUS TURN (context only, NOT the speaker's words):\n...{ctx[-CTXCHARS:]}\n\n"
     return pre + f"{LABEL[fam]}:\n" + _s(row['text'])[:MAXCHARS[fam]]
 
 
+def _qrow(row):
+    return {'crisis': row['crisis_name'], 'crisis_start': row['start_date'], 'crisis_end': row['end_date'],
+            'Date': row['date'], 'Document Type': QUORUM_DOCTYPE, 'Content': _s(row['text'])[:MAXCHARS['quorum']]}
+
+
 def make_up(fam, scheme):
+    if fam == 'quorum':
+        f = _QT.user_prompt if scheme == 'tri' else _Q8.user_prompt
+        return lambda row: f(_qrow(row))
     if scheme == 'tri':
         def up(row):
             return (_hdr(fam, row) + f"Classify {NOUN[fam]} overall position on American military force in THIS crisis "
