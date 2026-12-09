@@ -90,6 +90,9 @@ RUNS = {  # run name: (prompt family, output tag, corpus file, schemes)
     # Dec 8 (Michael: "lets also get PRIVATe. SO use FRUS"): the President's private record from FRUS, every crisis
     # (frus_president.py); three-way + 8-point; the war counterpart is statements_war_batch war_<war>_pres_private
     'frus_pres_crises': ('pres_private', 'fq', 'frus_pres_corpus_crises.csv', ('tri', '8item')),
+    # Dec 9 (Michael typed "OK code unidentified hearing turns $15"): hearing turns whose speaker the parser could not
+    # tie to one lawmaker (unid_build.py); same 'first' prompts as all_first; three-way + 8-point
+    'unid_first':  ('first',    'uf',   'unid_corpus_first.csv', ('tri', '8item')),
 }
 _orig = wb.war_config
 

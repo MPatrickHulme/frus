@@ -201,7 +201,10 @@ class Lookups:
                 r = r or self.hs_any.get((k, ic))
                 if r is not None: cg = k; break
         if r is None: return None, 'icpsr_not_in_voteview'
-        party = {'100': 'D', '200': 'R'}.get(r.party_code, 'I')
+        # HSall stores some codes as '100.0' / '200.0' (Congress 115+); read them as numbers (Dec 9 audit, F1)
+        try: pc = int(float(r.party_code))
+        except ValueError: pc = None
+        party = {100: 'D', 200: 'R'}.get(pc, 'I')
         try: dist = str(int(float(r.district_code)))
         except ValueError: dist = ''
         out = dict(bioname=r.bioname, icpsr=str(ic), state=r.state_abbrev,

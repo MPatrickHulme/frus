@@ -4,6 +4,7 @@ Same machinery and outputs as statements_pilot_batch.py; one run per war x famil
 
   run name  war_<war>_<family>    corpus war_corpus_<war>_<family>.csv    tag x<W><F>
   step 2    warh_<war>_first      corpus warh_corpus_<war>_first.csv      tag y<W>f   (new war-year hearings)
+  unid      warn_<war>_first      corpus warn_corpus_<war>_first.csv      tag z<W>f   (unidentified speakers, Dec 9)
   W: 1 WWI, 2 WWII, k Korea, v Vietnam, g Gulf, a Afghanistan, i Iraq;  F: f first, t third, p pres, b bill, r report, l letter,
   q pres_private (the President's private FRUS record; corpus war_corpus_<war>_pres_private.csv)
 
@@ -30,6 +31,9 @@ RUNS = {f'war_{w}_{f}': (f'{w}:{f}', f'x{wl}{fl}', f'war_corpus_{w}_{f}.csv', SC
         for w, wl in WL.items() for f, fl in FL.items()}
 # Step 2 (new war-year hearing searches, Dec 8): first-person hearing statements only, own corpora and tags y<W>f
 RUNS.update({f'warh_{w}_first': (f'{w}:first', f'y{wl}f', f'warh_corpus_{w}_first.csv', SCHEMES) for w, wl in WL.items()})
+# Dec 9 (Michael typed "OK code unidentified hearing turns $15"): war-file hearing turns whose speaker the parser could
+# not tie to one lawmaker (unid_build.py); same '<war>:first' prompts; own corpora and tags z<W>f
+RUNS.update({f'warn_{w}_first': (f'{w}:first', f'z{wl}f', f'warn_corpus_{w}_first.csv', SCHEMES) for w, wl in WL.items()})
 
 
 def config_for(fam, tag, corpus):
