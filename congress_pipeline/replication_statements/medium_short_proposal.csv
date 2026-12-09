@@ -1,0 +1,37 @@
+corpus,document_type,medium,medium_short,medium_group,setting,voice,pool,priority,source_label
+CR,Floor Statement,Floor speech,Floor speech,Congressional Record,public,own words,congressional_record,1,Congressional Record floor speeches
+CR,Extensions of Remarks,Extension of remarks,Floor speech,Congressional Record,public,own words,congressional_record,1,Congressional Record extensions of remarks
+Quorum,Floor Statement,Floor speech,Floor speech,Congressional Record,public,own words,congressional_record,2,Floor statements (Quorum)
+Hearings,Committee hearing remarks (transcript),Hearing,Committee hearing statement,Committee,public,own words,committee,1,"Committee hearings, published (ProQuest/GPO)"
+Hearings,Committee executive session remarks (transcript),Executive session,Committee hearing statement,Committee,private,own words,committee,2,SFRC executive sessions (Historical Series)
+Hearings,Committee hearing remarks (unpublished transcript),Hearing,Committee hearing statement,Committee,private,own words,committee,3,"Committee hearings, unpublished transcripts (ProQuest)"
+Quorum,Verified Transcript for Statements in Committee Hearings,Hearing,Committee hearing statement,Committee,public,own words,committee,4,"Hearing transcripts, verified (Quorum)"
+Quorum,Manual Committee Transcript,Hearing,Committee hearing statement,Committee,public,own words,committee,5,"Committee transcripts, manual (Quorum)"
+Quorum,Statements in Committee Hearings,Hearing,Committee hearing statement,Committee,public,own words,committee,6,Hearing statements (Quorum)
+Quorum,Tweet,Tweet,Social media post,Social media,public,own words,tweet,1,Tweets (Quorum)
+CR,Tweet,Tweet,Social media post,Social media,public,own words,tweet,2,Tweets (CR corpus)
+Quorum,Facebook Post,Facebook post,Social media post,Social media,public,own words,facebook,1,Facebook posts (Quorum)
+Quorum,YouTube Video,YouTube video,Social media post,Social media,public,own words,youtube,1,YouTube videos (Quorum)
+Quorum,Instagram Post,Instagram post,Social media post,Social media,public,own words,instagram,1,Instagram posts (Quorum)
+Quorum,Medium Post,Medium post,Social media post,Social media,public,own words,medium_post,1,Medium posts (Quorum)
+Quorum,Bluesky Post,Bluesky post,Social media post,Social media,public,own words,bluesky,1,Bluesky posts (Quorum)
+Quorum,Press Release,Press release,Press release or newsletter,Press and outreach,public,own words,press_release,1,Press releases (Quorum)
+Quorum,Newsletters to Constituents,Newsletter,Press release or newsletter,Press and outreach,public,own words,newsletter,1,Newsletters (Quorum)
+Quorum,Letter,Letter,Letter,Letters,public,own words,letter,1,Letters (Quorum)
+Quorum,House Dear Colleague Letter,Letter,Letter,Letters,public,own words,letter,2,Dear Colleague letters (Quorum)
+FRUS,Letter or memorandum written by a lawmaker (FRUS),Letter,Letter,Letters,private,own words,letter,3,FRUS letters by lawmakers
+Reports,"Committee report, minority views",Committee report views,Bill or committee report,Legislation,public,own words,committee_report,1,Committee report views (ProQuest)
+Reports,"Committee report, dissenting views",Committee report views,Bill or committee report,Legislation,public,own words,committee_report,1,Committee report views (ProQuest)
+Reports,"Committee report, additional views",Committee report views,Bill or committee report,Legislation,public,own words,committee_report,1,Committee report views (ProQuest)
+Reports,"Committee report, supplemental views",Committee report views,Bill or committee report,Legislation,public,own words,committee_report,1,Committee report views (ProQuest)
+Reports,"Committee report, supplementary views",Committee report views,Bill or committee report,Legislation,public,own words,committee_report,1,Committee report views (ProQuest)
+Reports,"Committee report, separate views",Committee report views,Bill or committee report,Legislation,public,own words,committee_report,1,Committee report views (ProQuest)
+Reports,"Committee report, individual views",Committee report views,Bill or committee report,Legislation,public,own words,committee_report,1,Committee report views (ProQuest)
+Quorum,Committee Report,Committee report views,Bill or committee report,Legislation,public,own words,committee_report,2,Committee reports (Quorum)
+Bills,Bill or resolution introduced in Congress (text),Bill or resolution,Bill or committee report,Legislation,public,own words,bill,1,Bills and resolutions (ProQuest)
+Bills,Bill or resolution introduced in Congress (official summary only),Bill or resolution,Bill or committee report,Legislation,public,third person,bill,2,Bills and resolutions (ProQuest)
+CQ,CQ Almanac account of a lawmaker (third person),CQ account,CQ Almanac account,Press coverage,public,third person,cq,1,CQ Almanac accounts of lawmakers
+FRUS,"Government record of a lawmaker (FRUS, third person)",Government record (FRUS),Executive branch record,Executive records,private,third person,frus,1,FRUS records of lawmakers
+FRUS,Letter or memorandum sent to a lawmaker (FRUS),Government record (FRUS),Executive branch record,Executive records,private,third person,frus,2,FRUS letters to lawmakers
+Tapes,White House meeting remarks (recording transcript),White House meeting (tapes),Executive branch record,Executive records,private,own words,tapes,1,White House tapes (Kennedy)
+Presidency,Presidential public statement,Presidential statement,(excluded: presidential),President,public,own words,presidential,1,Presidential statements (Presidency Project)
