@@ -93,6 +93,11 @@ RUNS = {  # run name: (prompt family, output tag, corpus file, schemes)
     # Dec 9 (Michael typed "OK code unidentified hearing turns $15"): hearing turns whose speaker the parser could not
     # tie to one lawmaker (unid_build.py); same 'first' prompts as all_first; three-way + 8-point
     'unid_first':  ('first',    'uf',   'unid_corpus_first.csv', ('tri', '8item')),
+    # Dec 9 new sources (newsrc_kit.py; submit only after Michael's typed OK with an amount): Congress Press releases
+    # Quorum lacks (family 'quorum' = CSUMF's released Quorum instrument, unmodified) and MediaSum broadcast interview
+    # remarks (family 'interview'); three-way + 8-point
+    'newsrc_quorum':    ('quorum',    'npq', 'newsrc_corpus_quorum.csv',    ('tri', '8item')),
+    'newsrc_interview': ('interview', 'nmi', 'newsrc_corpus_interview.csv', ('tri', '8item')),
 }
 _orig = wb.war_config
 

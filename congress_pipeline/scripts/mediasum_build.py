@@ -207,14 +207,20 @@ def main(outdir):
                 if ic: lm[s] = (ic, how)
         if not lm: continue
         log['conversations_with_lawmaker'] += 1
+        by_ic = defaultdict(list)
+        for s_, (ic_, how_) in lm.items(): by_ic[ic_].append((s_, how_))
         for unit, rx, terms in units:
             hit = [bool(rx.search(t)) for _, t in utts]
             if not any(hit): continue
-            for s, (ic, how) in lm.items():
-                # the lawmaker's turn names the crisis, or answers a turn (the host's question) that does
+            for ic, labs in by_ic.items():
+                # one unit per lawmaker even when the transcript labels them several ways ("SEN. JOHN MCCAIN (R),
+                # ARIZONA" and "SEN. JOHN MCCAIN, (R) ARIZONA"); a turn is kept when it names the crisis or answers a
+                # turn by someone else (usually the host's question) that does
+                mine = {s for s, _ in labs}
+                s = ' | '.join(sorted(mine)); how = labs[0][1]
                 idx, last_other = [], None
                 for i, (sp, _) in enumerate(utts):
-                    if sp != s: last_other = i; continue
+                    if sp not in mine: last_other = i; continue
                     if hit[i] or (last_other is not None and hit[last_other]): idx.append(i)
                 if not idx: continue
                 text = ' [...] '.join(utts[i][1].strip() for i in idx if utts[i][1].strip())
@@ -222,7 +228,7 @@ def main(outdir):
                 p, note = L.person(ic, d)
                 if p is None: log['not_serving'] += 1; continue
                 if p.pop('_delegate', False): log['delegate'] += 1; continue
-                prev = next((utts[j][1] for j in range(idx[0] - 1, -1, -1) if utts[j][0] != s), '')
+                prev = next((utts[j][1] for j in range(idx[0] - 1, -1, -1) if utts[j][0] not in mine), '')
                 hid = hashlib.sha1(f'{cid_conv}|{ic}'.encode()).hexdigest()[:10]
                 is_war = unit in W.WARS
                 row = {k: '' for k in cols}
@@ -245,6 +251,7 @@ def main(outdir):
                 per[f"{'war' if is_war else 'crisis'}:{unit}"] += 1
     for k in ('crises', 'wars'):
         D = pd.DataFrame(rows[k], columns=cols)
+        assert D.uid.is_unique, f'{k}: duplicate uids'
         D.to_csv(out / f'mediasum_{k}_wide.csv.gz', index=False, lineterminator='\n')
         pd.DataFrame(side[k], columns=SIDE_COLS).to_csv(out / f'mediasum_{k}_sidecar.csv.gz', index=False)
         log[f'rows_{k}'] = len(D)
