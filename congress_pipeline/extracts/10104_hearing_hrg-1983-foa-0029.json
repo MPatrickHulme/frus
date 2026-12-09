@@ -1,0 +1,592 @@
+{
+ "source": {
+  "source_family": "hearing",
+  "source_id": "hrg-1983-foa-0029",
+  "source_title": "Statutory Authorization Under the War Powers Resolution-Lebanon: Hearing and Markup before the House Committee on Foreign Affairs on H.J. Res. 364 and H. Res. 315, 98th Cong., 1st sess., Sept. 21 and 22, 1983 (ProQuest Congressional HRG-1983-FOA-0029)",
+  "url": "https://congressional.proquest.com/congressional/docview/t29.d30.hrg-1983-foa-0029"
+ },
+ "positions": [
+  {
+   "lawmaker": "Clement J. Zablocki",
+   "chamber": "House",
+   "state": "WI",
+   "date": "1983-09-22",
+   "position_category": "supports_admin_unspecified",
+   "contact_type": "committee_markup",
+   "quote": "Six months is too short a time, in my opinion. The Syrians will just wait us out.",
+   "summary": "Chairman and sponsor of H.J.Res. 364; defended the negotiated 18-month compromise with the administration, opposed the Weiss funding-cutoff and Kostmayer 9-month amendments (voted no on 9 months, aye on the resolution)."
+  },
+  {
+   "lawmaker": "William S. Broomfield",
+   "chamber": "House",
+   "state": "MI",
+   "date": "1983-09-22",
+   "position_category": "favors_force_as_taken",
+   "contact_type": "committee_markup",
+   "quote": "if you want to pull the plug on the whole situation and write off Lebanon all you have to do is pull those marines out",
+   "summary": "Ranking member; said the marines are doing a good job, opposed any time limit change that would signal weakness; voted no on the 9-month amendment and aye on the resolution."
+  },
+  {
+   "lawmaker": "Lee H. Hamilton",
+   "chamber": "House",
+   "state": "IN",
+   "date": "1983-09-22",
+   "position_category": "favors_force_as_taken",
+   "contact_type": "committee_markup",
+   "quote": "Those marines, I think, have to remain in order that diplomacy will have an opportunity",
+   "summary": "Helped negotiate the compromise; supported the 18-month resolution while warning time was short, and argued in markup that the marines are a crucial element of stability whose withdrawal would signal US abandonment of Lebanon; voted no on 9 months, aye on the resolution."
+  },
+  {
+   "lawmaker": "Gus Yatron",
+   "chamber": "House",
+   "state": "PA",
+   "date": "1983-09-21",
+   "position_category": "supports_admin_unspecified",
+   "contact_type": "hearing_question",
+   "quote": "I do have some serious reservations about supporting the compromise resolution",
+   "summary": "Expressed reservations that any time limit invites Syria to wait it out and about risking more American lives; nonetheless voted no on the 9-month amendment and aye on the resolution.",
+   "uncertain": true,
+   "uncertainty_note": "Reservations cut both ways (against time limits and about casualties); coding rests mainly on his markup votes."
+  },
+  {
+   "lawmaker": "Larry Winn, Jr.",
+   "chamber": "House",
+   "state": "KS",
+   "date": "1983-09-21",
+   "position_category": "supports_admin_unspecified",
+   "contact_type": "hearing_question",
+   "quote": "Would an evacuation of our marines meet that type of emergency?",
+   "summary": "Asked about cease-fire talks and whether offshore marines could support an emergency evacuation; voted no on the 9-month amendment and aye on the resolution.",
+   "uncertain": true,
+   "uncertainty_note": "Only factual questions; position inferred from votes."
+  },
+  {
+   "lawmaker": "Benjamin A. Gilman",
+   "chamber": "House",
+   "state": "NY",
+   "date": "1983-09-21",
+   "position_category": "favors_force_as_taken",
+   "contact_type": "hearing_question",
+   "quote": "we all hate to consider what would take place if the multinational force were to withdraw completely",
+   "summary": "Commended the administration and the bipartisan agreement, warned against withdrawal of the MNF; in markup opposed the Weiss amendment; voted no on 9 months, aye on the resolution."
+  },
+  {
+   "lawmaker": "Stephen J. Solarz",
+   "chamber": "House",
+   "state": "NY",
+   "date": "1983-09-22",
+   "position_category": "favors_force_conditional",
+   "contact_type": "committee_markup",
+   "quote": "what we are authorizing is our participation in a multinational force, not an openended, indefinite, unlimited American military presence",
+   "summary": "Said the marines are a necessary condition for US objectives but pressed for a bottom line; authored the adopted amendment ending authorization if all other MNF countries withdraw; personally preferred 9 months but opposed it to avoid a veto; voted no on 9 months, aye on the resolution."
+  },
+  {
+   "lawmaker": "Robert J. Lagomarsino",
+   "chamber": "House",
+   "state": "CA",
+   "date": "1983-09-22",
+   "position_category": "favors_force_as_taken",
+   "contact_type": "committee_markup",
+   "quote": "If we announce that this approval is only for 9 months it is going to remove and cut down on their effectiveness",
+   "summary": "Backed the marine presence and the compromise, argued a shorter period would hurt the Lebanese Army and opposed the Weiss amendment; voted no on 9 months, aye on the resolution."
+  },
+  {
+   "lawmaker": "Don Bonker",
+   "chamber": "House",
+   "state": "WA",
+   "date": "1983-09-22",
+   "position_category": "supports_admin_unspecified",
+   "contact_type": "committee_markup",
+   "quote": "I do think we ought to move forward with the consensus that has been formed",
+   "summary": "Warned the administration faced a public-support challenge and that Shultz failed to clarify the 18-month commitment, but opposed the Weiss amendment and voted no on 9 months, aye on the resolution."
+  },
+  {
+   "lawmaker": "Gerry E. Studds",
+   "chamber": "House",
+   "state": "MA",
+   "date": "1983-09-21",
+   "position_category": "favors_limits_on_force",
+   "contact_type": "hearing_question",
+   "quote": "I may, however, attempt to offer an amendment to reduce the time period to 6 months",
+   "summary": "Said current policy had his support but the 18-month period was too open-ended; wanted a 6-month authorization to reassert Congress's role and insisted troops must leave absent reauthorization; voted aye on the 9-month amendment and no on the resolution."
+  },
+  {
+   "lawmaker": "Jim Leach",
+   "chamber": "House",
+   "state": "IA",
+   "date": "1983-09-21",
+   "position_category": "favors_limits_on_force",
+   "contact_type": "hearing_question",
+   "quote": "we are going to support this resolution partly out of the belief that we need a legitimatizing vehicle",
+   "summary": "Said many members were concerned about sending marines but would support the resolution as a legitimizing vehicle; worried about timing and appearing to take sides in a civil war; voted aye on the 9-month amendment and aye on the resolution.",
+   "uncertain": true,
+   "uncertainty_note": "Supportive statements but voted for the shorter 9-month authorization."
+  },
+  {
+   "lawmaker": "Harry M. Reid",
+   "chamber": "House",
+   "state": "NV",
+   "date": "1983-09-22",
+   "position_category": "supports_admin_unspecified",
+   "contact_type": "committee_markup",
+   "quote": "I think that this resolution, of which I am a cosponsor, is very important.",
+   "summary": "Cosponsor; supported the resolution as a compromise, noting Congress could revisit it any time within 18 months; voted no on 9 months, aye on the resolution."
+  },
+  {
+   "lawmaker": "Mel Levine",
+   "chamber": "House",
+   "state": "CA",
+   "date": "1983-09-21",
+   "position_category": "supports_admin_unspecified",
+   "contact_type": "hearing_question",
+   "quote": "I simply want to mention that I share that concern.",
+   "summary": "Shared colleagues' concern about the length of the authorization and questioned the emphasis on Israel's northern border, but backed the objective of an independent Lebanon; voted no on 9 months, aye on the resolution.",
+   "uncertain": true,
+   "uncertainty_note": "Voiced concern over the 18 months but voted against shortening it."
+  },
+  {
+   "lawmaker": "Toby Roth",
+   "chamber": "House",
+   "state": "WI",
+   "date": "1983-09-22",
+   "position_category": "opposes_force_favors_withdrawal",
+   "contact_type": "committee_markup",
+   "quote": "The answer is that the American people do not want the marines there.",
+   "summary": "Called Lebanon a civil war and a quagmire that 1,200 marines cannot solve; urged sending the marines home; voted aye on the 9-month amendment and no on the resolution."
+  },
+  {
+   "lawmaker": "Ted Weiss",
+   "chamber": "House",
+   "state": "NY",
+   "date": "1983-09-22",
+   "position_category": "favors_limits_on_force",
+   "contact_type": "committee_markup",
+   "quote": "we are not willing to give them an absolute-blank check",
+   "summary": "Agreed the US cannot withdraw immediately but opposed an open-ended commitment; offered the defeated amendment cutting off funds and requiring withdrawal when authorization expires, supported 9 months; voted aye on 9 months and aye to report the resolution."
+  },
+  {
+   "lawmaker": "Howard Wolpe",
+   "chamber": "House",
+   "state": "MI",
+   "date": "1983-09-22",
+   "position_category": "favors_limits_on_force",
+   "contact_type": "committee_markup",
+   "quote": "I think the gentleman from Pennsylvania's amendment is a reasonable compromise position",
+   "summary": "Supported current policy but preferred triggering the War Powers 60-day clock or a shorter authorization; backed the Weiss and Kostmayer amendments; voted aye on 9 months, aye on the resolution."
+  },
+  {
+   "lawmaker": "Sam Gejdenson",
+   "chamber": "House",
+   "state": "CT",
+   "date": "1983-09-22",
+   "position_category": "procedural_war_powers",
+   "contact_type": "committee_markup",
+   "quote": "it is indeed appropriate to accept the gentleman from New York's amendment",
+   "summary": "Pressed Shultz on whether troops would leave after 18 months absent reauthorization and backed the Weiss funding-cutoff amendment to bind the administration; voted no on 9 months, aye on the resolution.",
+   "uncertain": true,
+   "uncertainty_note": "Focus on enforcing the authorization; voted against the shorter period."
+  },
+  {
+   "lawmaker": "Lawrence J. Smith",
+   "chamber": "House",
+   "state": "FL",
+   "date": "1983-09-22",
+   "position_category": "favors_force_as_taken",
+   "contact_type": "committee_markup",
+   "quote": "while I am supportive of this particular resolution and of our role in Lebanon",
+   "summary": "Supported the resolution and the US role, described the 18 months as a long leash; cosponsored the Solarz multinational amendment, opposed the Weiss amendment and withdrew his own 15-month amendment; voted no on 9 months, aye on the resolution."
+  },
+  {
+   "lawmaker": "Howard L. Berman",
+   "chamber": "House",
+   "state": "CA",
+   "date": "1983-09-21",
+   "position_category": "supports_admin_unspecified",
+   "contact_type": "hearing_question",
+   "quote": "a date in the law where the policy that we like will change",
+   "summary": "Noted near-unanimous support for the policy and questioned setting a date that would change it; voted no on the 9-month amendment and aye on the resolution.",
+   "uncertain": true,
+   "uncertainty_note": "Inferred from framing and votes."
+  },
+  {
+   "lawmaker": "Olympia J. Snowe",
+   "chamber": "House",
+   "state": "ME",
+   "date": "1983-09-21",
+   "position_category": "favors_limits_on_force",
+   "contact_type": "hearing_question",
+   "quote": "an increase incrementally next year which will lead to a full-scale involvement",
+   "summary": "Said she did not support introducing the troops and feared incremental escalation tied to the Lebanese Army; nonetheless voted no on 9 months and aye on the resolution.",
+   "uncertain": true,
+   "uncertainty_note": "Worried about escalation but voted with the 18-month compromise."
+  },
+  {
+   "lawmaker": "Robert Garcia",
+   "chamber": "House",
+   "state": "NY",
+   "date": "1983-09-22",
+   "position_category": "no_clear_position",
+   "contact_type": "committee_markup",
+   "quote": "Nothing I have heard today has convinced me that what we are doing there is correct.",
+   "summary": "Read a marine's letter, said he was troubled and undecided about the floor vote; opposed 9 months as a half measure and voted to report the resolution so the full House could debate it.",
+   "uncertain": true,
+   "uncertainty_note": "Explicitly undecided; skeptical statements but voted aye."
+  },
+  {
+   "lawmaker": "Douglas K. Bereuter",
+   "chamber": "House",
+   "state": "NE",
+   "date": "1983-09-22",
+   "position_category": "opposes_force_favors_withdrawal",
+   "contact_type": "committee_markup",
+   "quote": "I am strongly opposed to this as a matter of conscience.",
+   "summary": "Opposed the original deployment and the compromise; called Lebanon a quagmire and said Congress should not sanction the continued presence; voted no on the 9-month amendment and no on the resolution."
+  },
+  {
+   "lawmaker": "Mervyn M. Dymally",
+   "chamber": "House",
+   "state": "CA",
+   "date": "1983-09-22",
+   "position_category": "favors_limits_on_force",
+   "contact_type": "committee_markup",
+   "quote": "I think we ought to limit the present state to 9 months",
+   "summary": "Agreed with the MNF presence but said the mission had become hostile and Congress should review after 9 months; voted aye on 9 months and no on the resolution."
+  },
+  {
+   "lawmaker": "Tom Lantos",
+   "chamber": "House",
+   "state": "CA",
+   "date": "1983-09-22",
+   "position_category": "favors_force_as_taken",
+   "contact_type": "committee_markup",
+   "quote": "Goodness knows, 18 months is not a long enough time period.",
+   "summary": "Fully supported the policy and the compromise; urged defeat of all amendments shortening the time span, citing Berlin and Korea; voted no on 9 months, aye on the resolution."
+  },
+  {
+   "lawmaker": "Peter H. Kostmayer",
+   "chamber": "House",
+   "state": "PA",
+   "date": "1983-09-22",
+   "position_category": "favors_limits_on_force",
+   "contact_type": "committee_markup",
+   "quote": "I offer this amendment not as an opponent of the presence of the U.S. marines in Lebanon but as a supporter",
+   "summary": "Backed the marine presence but called 18 months a blank check; offered the 9-month amendment (defeated 9-25) and voted no on the resolution."
+  },
+  {
+   "lawmaker": "Robert G. Torricelli",
+   "chamber": "House",
+   "state": "NJ",
+   "date": "1983-09-22",
+   "position_category": "favors_limits_on_force",
+   "contact_type": "committee_markup",
+   "quote": "The 9-month limit will help this Congress gain control",
+   "summary": "Supported a limited, multinational Beirut-area presence and said Congress does not lack will but seeks control; voted aye on the 9-month amendment and aye on the resolution."
+  },
+  {
+   "lawmaker": "Dante B. Fascell",
+   "chamber": "House",
+   "state": "FL",
+   "date": "1983-09-22",
+   "position_category": "supports_admin_unspecified",
+   "contact_type": "committee_markup",
+   "quote": "So we gain absolutely nothing by the adoption of this amendment.",
+   "summary": "Helped negotiate the compromise; opposed the Weiss and Kostmayer amendments, stressing first presidential recognition of a War Powers authorization; voted no on 9 months, aye on the resolution."
+  },
+  {
+   "lawmaker": "Henry J. Hyde",
+   "chamber": "House",
+   "state": "IL",
+   "date": "1983-09-22",
+   "position_category": "supports_admin_unspecified",
+   "contact_type": "committee_markup",
+   "quote": "I do not think we need to start tilting the compromise or trying to recraft it",
+   "summary": "Opposed the Weiss amendment as unnecessary given the President's concession on the War Powers language; proxy aye on the resolution."
+  },
+  {
+   "lawmaker": "Mark D. Siljander",
+   "chamber": "House",
+   "state": "MI",
+   "date": "1983-09-22",
+   "position_category": "supports_admin_unspecified",
+   "contact_type": "committee_markup",
+   "quote": "I would hope the committee would reject this amendment",
+   "summary": "Defended the compromise as a significant presidential concession and opposed the Weiss amendment; voted no on 9 months, aye on the resolution."
+  },
+  {
+   "lawmaker": "Gerald B. H. Solomon",
+   "chamber": "House",
+   "state": "NY",
+   "date": "1983-09-22",
+   "position_category": "favors_force_as_taken",
+   "contact_type": "committee_markup",
+   "quote": "But it is vitally necessary that those marines stay there.",
+   "summary": "Reluctant cosponsor who thinks the War Powers Act unconstitutional but said keeping the marines is vital; warned amendments would sink the resolution; voted no on 9 months, aye on the resolution."
+  },
+  {
+   "lawmaker": "George W. Crockett, Jr.",
+   "chamber": "House",
+   "state": "MI",
+   "date": "1983-09-22",
+   "position_category": "favors_limits_on_force",
+   "contact_type": "committee_markup",
+   "quote": "it is my intention when and if this matter gets to the floor to ask unanimous consent to withdraw my sponsorship",
+   "summary": "Said Shultz's testimony showed no real compromise on the 18-month limit, backed the Weiss amendment and withdrew as cosponsor; voted aye on 9 months and no on the resolution.",
+   "uncertain": true,
+   "uncertainty_note": "Objections framed mainly as War Powers process; coded from votes for the shorter limit and against the resolution."
+  },
+  {
+   "lawmaker": "Ed Zschau",
+   "chamber": "House",
+   "state": "CA",
+   "date": "1983-09-22",
+   "position_category": "favors_force_as_taken",
+   "contact_type": "committee_markup",
+   "quote": "we should be making with this resolution the strongest possible statement that we are committed, that we are going to stay there",
+   "summary": "Asked whether the resolution's limits were too restrictive and opposed shortening it, urging the strongest message of commitment; voted no on 9 months, aye on the resolution."
+  },
+  {
+   "lawmaker": "Dan Mica",
+   "chamber": "House",
+   "state": "FL",
+   "date": "1983-09-22",
+   "position_category": "supports_admin_unspecified",
+   "contact_type": "committee_markup",
+   "quote": "So I do not want to see 18 months, but I do not want to see a blood bath.",
+   "summary": "Said members were troubled but the choice was 18 months or immediate withdrawal; feared a shorter limit would make the marines targets before elections; voted no on 9 months, aye on the resolution."
+  }
+ ],
+ "sentiment": [
+  {
+   "date": "1983-09-21",
+   "anticipated_or_actual": "anticipated",
+   "direction": "pressure_for_restraint",
+   "speakers": "Lee H. Hamilton",
+   "lawmakers_discussed": "Congress and the American people",
+   "lawmakers_named": [],
+   "summary": "Hamilton warned that if marines stay exposed for long, pressures will build in Congress and the public will not allow 18 months.",
+   "quote": "then pressures will build up in the Congress and in the administration"
+  },
+  {
+   "date": "1983-09-21",
+   "anticipated_or_actual": "anticipated",
+   "direction": "mixed",
+   "speakers": "Lee H. Hamilton",
+   "lawmakers_discussed": "House members",
+   "lawmakers_named": [],
+   "summary": "Hamilton predicted floor debate pitting members wanting immediate or 6-month withdrawal against supporters of 18 months.",
+   "quote": "There will be those who will want to withdraw immediately and those who will want to withdraw in 6 months' time."
+  },
+  {
+   "date": "1983-09-21",
+   "anticipated_or_actual": "actual",
+   "direction": "pressure_for_restraint",
+   "speakers": "George P. Shultz",
+   "lawmakers_discussed": "Congress",
+   "lawmakers_named": [],
+   "summary": "Shultz said the domestic war powers controversy raised doubts about US staying power that encourage aggressors to intensify attacks.",
+   "quote": "doubts about our staying power can only cause the aggressors to discount our presence"
+  },
+  {
+   "date": "1983-09-21",
+   "anticipated_or_actual": "anticipated",
+   "direction": "pressure_for_restraint",
+   "speakers": "George P. Shultz",
+   "lawmakers_discussed": "Congress",
+   "lawmakers_named": [],
+   "summary": "Shultz argued short authorizations would invite adversaries to step up violence before congressional votes to sway them.",
+   "quote": "What can we do to influence that congressional vote?"
+  },
+  {
+   "date": "1983-09-21",
+   "anticipated_or_actual": "anticipated",
+   "direction": "pressure_for_restraint",
+   "speakers": "Don Bonker",
+   "lawmakers_discussed": "Congress and public",
+   "lawmakers_named": [],
+   "summary": "Bonker warned that reports of casualties would make the deployment a major domestic controversy.",
+   "quote": "then that issue is going to be elevated to a major controversy in this country"
+  },
+  {
+   "date": "1983-09-21",
+   "anticipated_or_actual": "actual",
+   "direction": "pressure_for_restraint",
+   "speakers": "Robert J. Lagomarsino",
+   "lawmakers_discussed": "Some Members of Congress",
+   "lawmakers_named": [],
+   "summary": "Lagomarsino referred to members who want the marines simply pulled out.",
+   "quote": "If the wishes of some Members of Congress were to be followed; namely, that we just get out"
+  },
+  {
+   "date": "1983-09-21",
+   "anticipated_or_actual": "actual",
+   "direction": "pressure_for_restraint",
+   "speakers": "Tom Lantos",
+   "lawmakers_discussed": "Opponents of the resolution",
+   "lawmakers_named": [],
+   "summary": "Lantos noted opponents argue more marine casualties are likely over 18 months.",
+   "quote": "The argument is often posed by those opposing the resolution"
+  },
+  {
+   "date": "1983-09-21",
+   "anticipated_or_actual": "actual",
+   "direction": "mixed",
+   "speakers": "Jim Leach",
+   "lawmakers_discussed": "Members of Congress",
+   "lawmakers_named": [],
+   "summary": "Leach said many members were concerned about sending marines but would support the resolution as a legitimizing vehicle.",
+   "quote": "many of us in Congress were very concerned with the issue of sending marines to Lebanon in the first place"
+  },
+  {
+   "date": "1983-09-21",
+   "anticipated_or_actual": "actual",
+   "direction": "pressure_for_restraint",
+   "speakers": "Toby Roth",
+   "lawmakers_discussed": "Members of Congress",
+   "lawmakers_named": [],
+   "summary": "Roth said many members he talked to also fear Lebanon is a trap and quagmire.",
+   "quote": "I think many Members of Congress that I have talked to feel the same way"
+  },
+  {
+   "date": "1983-09-21",
+   "anticipated_or_actual": "actual",
+   "direction": "support_for_admin",
+   "speakers": "Harry M. Reid",
+   "lawmakers_discussed": "House Foreign Affairs Committee",
+   "lawmakers_named": [],
+   "summary": "Reid observed an almost unanimous committee effort in support of the policy.",
+   "quote": "I have seen an almost unanimous effort in support of a foreign policy of the United States"
+  },
+  {
+   "date": "1983-09-21",
+   "anticipated_or_actual": "anticipated",
+   "direction": "pressure_for_restraint",
+   "speakers": "Ted Weiss",
+   "lawmakers_discussed": "American people",
+   "lawmakers_named": [],
+   "summary": "Weiss predicted rising casualties would make the public insist on clear purpose or withdrawal.",
+   "quote": "the American people, I think, are going to be very insistent upon"
+  },
+  {
+   "date": "1983-09-21",
+   "anticipated_or_actual": "anticipated",
+   "direction": "support_for_admin",
+   "speakers": "Howard Wolpe",
+   "lawmakers_discussed": "House, both parties",
+   "lawmakers_named": [],
+   "summary": "Wolpe argued current bipartisan feelings supporting the policy would still be there in 60 days, so triggering the War Powers clock was safe.",
+   "quote": "there is no reason to feel those feelings won't be there 60 days from now"
+  },
+  {
+   "date": "1983-09-21",
+   "anticipated_or_actual": "actual",
+   "direction": "mixed",
+   "speakers": "Lawrence J. Smith",
+   "lawmakers_discussed": "Constituents",
+   "lawmakers_named": [],
+   "summary": "Smith reported divided opinions among constituents after two hours on district radio and cited their fears.",
+   "quote": "there are divided opinions in the population at large"
+  },
+  {
+   "date": "1983-09-21",
+   "anticipated_or_actual": "actual",
+   "direction": "support_for_admin",
+   "speakers": "Howard L. Berman",
+   "lawmakers_discussed": "Committee and Members of Congress",
+   "lawmakers_named": [
+    "Toby Roth"
+   ],
+   "summary": "Berman said every committee member and most members he spoke to, except possibly Roth, commend the policy.",
+   "quote": "Every single member of this committee, most all of the Members of"
+  },
+  {
+   "date": "1983-09-21",
+   "anticipated_or_actual": "actual",
+   "direction": "pressure_for_restraint",
+   "speakers": "Robert Garcia",
+   "lawmakers_discussed": "Constituents (marine families)",
+   "lawmakers_named": [],
+   "summary": "Garcia read a marine's letter and said many mothers do not understand why their sons are in Lebanon.",
+   "quote": "there are many other mothers, who do not understand why we are there"
+  },
+  {
+   "date": "1983-09-22",
+   "anticipated_or_actual": "anticipated",
+   "direction": "mixed",
+   "speakers": "Gerald B. H. Solomon",
+   "lawmakers_discussed": "House members opposing the War Powers Act and withdrawal advocates",
+   "lawmakers_named": [],
+   "summary": "Solomon warned that adding amendments would unite War Powers opponents with those wanting the marines out and sink the resolution.",
+   "quote": "putting ourselves together with those that want to pull the marines out"
+  },
+  {
+   "date": "1983-09-22",
+   "anticipated_or_actual": "anticipated",
+   "direction": "support_for_admin",
+   "speakers": "Robert J. Lagomarsino",
+   "lawmakers_discussed": "Congress",
+   "lawmakers_named": [],
+   "summary": "Lagomarsino said a large vote would show adversaries that Congress and the administration are united.",
+   "quote": "the administration and the Congress are united on this issue"
+  },
+  {
+   "date": "1983-09-22",
+   "anticipated_or_actual": "anticipated",
+   "direction": "mixed",
+   "speakers": "Robert G. Torricelli",
+   "lawmakers_discussed": "Congress",
+   "lawmakers_named": [],
+   "summary": "Torricelli warned that if the President rejects enforcement language, many in Congress will doubt the compromise means anything.",
+   "quote": "many questions raisedin the Congress of whether or not we have reached a compromise of any real meaning"
+  },
+  {
+   "date": "1983-09-22",
+   "anticipated_or_actual": "actual",
+   "direction": "mixed",
+   "speakers": "Stephen J. Solarz",
+   "lawmakers_discussed": "Committee and Congress",
+   "lawmakers_named": [],
+   "summary": "Solarz described a consensus that success in Lebanon is highly problematic, and predicted Congress would compel withdrawal if the situation collapsed.",
+   "quote": "I think there is a consensus on this committee and in the Congress that the prospects for the success"
+  },
+  {
+   "date": "1983-09-22",
+   "anticipated_or_actual": "actual",
+   "direction": "pressure_for_restraint",
+   "speakers": "Dan Mica",
+   "lawmakers_discussed": "House colleagues",
+   "lawmakers_named": [],
+   "summary": "Mica said no colleague wants 18 months or even wants the marines in Lebanon, but the choice is 18 months or immediate withdrawal.",
+   "quote": "As I talk to all of my colleagues, no vne wants 18 months."
+  },
+  {
+   "date": "1983-09-22",
+   "anticipated_or_actual": "actual",
+   "direction": "pressure_for_restraint",
+   "speakers": "Lee H. Hamilton",
+   "lawmakers_discussed": "House Democrats",
+   "lawmakers_named": [],
+   "summary": "Hamilton said many members, especially Democrats, are uncomfortable with 18 months and want a floor vote on a shorter period.",
+   "quote": "who are uncomfortable with the 18-month period and would like a shorter period"
+  },
+  {
+   "date": "1983-09-22",
+   "anticipated_or_actual": "actual",
+   "direction": "pressure_for_restraint",
+   "speakers": "Douglas K. Bereuter",
+   "lawmakers_discussed": "Constituents",
+   "lawmakers_named": [],
+   "summary": "Bereuter said his and colleagues' constituents oppose the deployment.",
+   "quote": "I think my constituents and yours are opposed to this as well."
+  },
+  {
+   "date": "1983-09-22",
+   "anticipated_or_actual": "actual",
+   "direction": "support_for_admin",
+   "speakers": "John J. Brady (clerk)",
+   "lawmakers_discussed": "House Foreign Affairs Committee",
+   "lawmakers_named": [],
+   "summary": "The committee reported H.J.Res. 364 by 30-6 after rejecting the 9-month Kostmayer amendment 9-25.",
+   "quote": "On this vote it was 30 ayes and 6 nayes."
+  }
+ ]
+}

@@ -1,0 +1,262 @@
+{
+ "source": {
+  "source_family": "hearing",
+  "source_id": "hrg-1983-for-0018",
+  "source_title": "Markup: War Powers Resolution: Markup to Consider Three Joint Resolutions Relating to Lebanon and the War Powers Resolution (S.J. Res. 159, S.J. Res. 163, S.J. Res. 166), Senate Committee on Foreign Relations, 98th Cong., 1st sess., Sept. 23, 1983, S. Hrg. 98-264 (ProQuest Congressional HRG-1983-FOR-0018)",
+  "url": "https://congressional.proquest.com/congressional/docview/t29.d30.hrg-1983-for-0018"
+ },
+ "positions": [
+  {
+   "lawmaker": "Charles H. Percy",
+   "chamber": "Senate",
+   "state": "IL",
+   "date": "1983-09-23",
+   "position_category": "favors_force_as_taken",
+   "contact_type": "committee_markup",
+   "quote": "framework sends a clear signal that we do not intend to just cut and run",
+   "summary": "Chairman and cosponsor of S.J.Res. 166 (Baker-Percy); called the MNF presence essential to prevent Lebanon's collapse and said a 6-month limit would encourage attacks on the marines. Votes: no on the Cranston War Powers trigger, aye on the Baker 18-month substitute, no on the Pell 6-month amendment, aye to reconsider it, aye to report."
+  },
+  {
+   "lawmaker": "Howard H. Baker, Jr.",
+   "chamber": "Senate",
+   "state": "TN",
+   "date": "1983-09-23",
+   "position_category": "supports_admin_unspecified",
+   "contact_type": "committee_markup",
+   "quote": "I feel that the 18 months is the critical feature",
+   "summary": "Majority leader and author of the compromise; offered the 18-month Baker-Percy text as a substitute (adopted 9-7) and refused Pell's request for 6 months; moved to reconsider the 6-month amendment; voted aye to report."
+  },
+  {
+   "lawmaker": "Claiborne Pell",
+   "chamber": "Senate",
+   "state": "RI",
+   "date": "1983-09-23",
+   "position_category": "favors_limits_on_force",
+   "contact_type": "committee_markup",
+   "quote": "the shorter the better, so that we can then reconsider it",
+   "summary": "Ranking Democrat; objected to the 18-month duration and the open-ended protective-measures clause, likening it to the Tonkin Gulf resolution; offered the 6-month amendment (adopted 9-8, then reversed on reconsideration); said he would back Baker-Percy only with 6 months. Votes: aye on Cranston, no on Baker substitute, no on reconsider, no on reporting."
+  },
+  {
+   "lawmaker": "Joseph R. Biden, Jr.",
+   "chamber": "Senate",
+   "state": "DE",
+   "date": "1983-09-23",
+   "position_category": "opposes_force_favors_withdrawal",
+   "contact_type": "committee_markup",
+   "quote": "We should not have gone in the first place.",
+   "summary": "Said the administration's goals were unattainable and he would dissent from any grant of authority; if MNF partners lacked a unified plan, take the marines home; argued the US should either act boldly or get out rather than bleed incrementally. Votes: aye on Cranston, no on Baker substitute, present then aye on the Pell 6-month amendment (saying he would oppose it on the floor), no on reconsider, no on reporting.",
+   "uncertain": true,
+   "uncertainty_note": "Also said he would not favor an immediate pullout and floated a bold military stroke as the alternative to withdrawal."
+  },
+  {
+   "lawmaker": "Rudy Boschwitz",
+   "chamber": "Senate",
+   "state": "MN",
+   "date": "1983-09-23",
+   "position_category": "favors_force_as_taken",
+   "contact_type": "committee_markup",
+   "quote": "once having undertook them I think that we have to stay the course",
+   "summary": "Rebutted Biden, arguing a superpower must stay the course, that withdrawal now was not an option and the situation was not hopeless. Votes: no on Cranston, aye on Baker substitute, no on Pell, aye to reconsider, aye to report."
+  },
+  {
+   "lawmaker": "Paul S. Sarbanes",
+   "chamber": "Senate",
+   "state": "MD",
+   "date": "1983-09-23",
+   "position_category": "favors_limits_on_force",
+   "contact_type": "committee_markup",
+   "quote": "carries with it the strong likelihood of a long and continuous involvement in a situation in which the mission is not clearly defined",
+   "summary": "Argued the resolution expanded the mission from the Beirut area to all of Lebanon and that the administration reserved authority to exceed any limits. Votes: aye on Cranston, no on Baker substitute, aye on Pell 6 months, no on reconsider, no on reporting."
+  },
+  {
+   "lawmaker": "Alan Cranston",
+   "chamber": "Senate",
+   "state": "CA",
+   "date": "1983-09-23",
+   "position_category": "favors_limits_on_force",
+   "contact_type": "committee_markup",
+   "quote": "I strongly oppose the Baker resolution.",
+   "summary": "Called Baker-Percy a new Gulf of Tonkin blank check; offered a substitute triggering the War Powers 60-90 day clock from Aug. 29 (failed 7-9) so Congress could later set a time; supported 6 months while doubting any limit would bind the President; voted no on reporting.",
+   "uncertain": true,
+   "uncertainty_note": "Also said he would not restrict what the Commander in Chief does to protect troops; position centers on War Powers procedure and a shorter clock."
+  },
+  {
+   "lawmaker": "Nancy L. Kassebaum",
+   "chamber": "Senate",
+   "state": "KS",
+   "date": "1983-09-23",
+   "position_category": "supports_admin_unspecified",
+   "contact_type": "committee_markup",
+   "quote": "18 months is a long time. But we are not giving a blank check.",
+   "summary": "Called Lebanon a quagmire but said the resolution was not a blank check and Congress could still act. Votes: no on Cranston, aye on Baker substitute, no on Pell, aye to reconsider, aye to report."
+  },
+  {
+   "lawmaker": "Charles McC. Mathias, Jr.",
+   "chamber": "Senate",
+   "state": "MD",
+   "date": "1983-09-23",
+   "position_category": "favors_limits_on_force",
+   "contact_type": "committee_markup",
+   "quote": "I think my resolution, with its 6-month authorization, offers the most prudent course.",
+   "summary": "Sponsor of S.J.Res. 159 (6-month authorization); urged the President in August to invoke the War Powers Act; warned of escalation (USS New Jersey). Voted aye on the Baker substitute and aye on the Pell 6-month amendment, then moved to reconsider it to preserve the compromise, reserving support for 6 months on the floor; aye to report."
+  },
+  {
+   "lawmaker": "Richard G. Lugar",
+   "chamber": "Senate",
+   "state": "IN",
+   "date": "1983-09-23",
+   "position_category": "supports_admin_unspecified",
+   "contact_type": "committee_markup",
+   "quote": "I would hate to see it get bogged down today on a tineframe that could in any way unravel the bipartisan coalition",
+   "summary": "Urged clearing the War Powers thicket via the bipartisan 18-month compromise and said the 6-month vote gutted it. Votes: no on Cranston, aye on Baker substitute, no on Pell, aye to reconsider, aye to report."
+  },
+  {
+   "lawmaker": "Christopher J. Dodd",
+   "chamber": "Senate",
+   "state": "CT",
+   "date": "1983-09-23",
+   "position_category": "favors_limits_on_force",
+   "contact_type": "committee_markup",
+   "quote": "I would prefer and hope that the committee might consider the Cranston approach",
+   "summary": "Warned that an 18- or 6-month authorization would be nearly irreversible given a veto, and preferred triggering the War Powers clock. Votes: aye on Cranston, no on Baker substitute, aye on Pell, no on reconsider, no on reporting."
+  },
+  {
+   "lawmaker": "Larry Pressler",
+   "chamber": "Senate",
+   "state": "SD",
+   "date": "1983-09-23",
+   "position_category": "supports_admin_unspecified",
+   "contact_type": "committee_markup",
+   "quote": "However, we have arrived at a bipartisan consensus, and I intend to support it.",
+   "summary": "Said he strongly opposed sending the marines and wanted them out as soon as possible, but would support the bipartisan consensus while seeking a shorter commitment on the floor. Votes: no on Cranston, aye on Baker substitute, no on Pell, aye to reconsider, aye to report.",
+   "uncertain": true,
+   "uncertainty_note": "Prefers early withdrawal but voted with the 18-month compromise."
+  },
+  {
+   "lawmaker": "Paul E. Tsongas",
+   "chamber": "Senate",
+   "state": "MA",
+   "date": "1983-09-23",
+   "position_category": "favors_limits_on_force",
+   "contact_type": "committee_markup",
+   "quote": "I am also reserving the right to support or offer amendments on the Senate floor limiting the duration of deployment",
+   "summary": "Absent; statement read by Pell said he would vote to authorize continued deployment but reserved his floor vote and the right to limit duration. His proxy was cast aye on the Pell 6-month amendment and no on reconsideration; he passed on reporting.",
+   "uncertain": true,
+   "uncertainty_note": "Statement favors authorizing deployment; proxy use was inconsistent and challenged by Kassebaum."
+  }
+ ],
+ "sentiment": [
+  {
+   "date": "1983-09-23",
+   "anticipated_or_actual": "actual",
+   "direction": "pressure_for_restraint",
+   "speakers": "Charles H. Percy",
+   "lawmakers_discussed": "Committee members",
+   "lawmakers_named": [],
+   "summary": "Percy acknowledged that some members feared the 18-month duration meant Congress was ducking its responsibilities.",
+   "quote": "Some members are afraid that such a length of time suggests that Congress is putting off its responsibilities"
+  },
+  {
+   "date": "1983-09-23",
+   "anticipated_or_actual": "anticipated",
+   "direction": "pressure_for_restraint",
+   "speakers": "Jacob K. Javits (former Senator, memo read by Percy)",
+   "lawmakers_discussed": "Congress and public opinion",
+   "lawmakers_named": [],
+   "summary": "Javits wrote that public opinion would back Congress in any joint resolution for earlier withdrawal of the marines.",
+   "quote": "I believe the voice of public opinion would back the Congress"
+  },
+  {
+   "date": "1983-09-23",
+   "anticipated_or_actual": "actual",
+   "direction": "pressure_for_restraint",
+   "speakers": "Claiborne Pell",
+   "lawmakers_discussed": "Senate minority leader",
+   "lawmakers_named": [
+    "Robert C. Byrd"
+   ],
+   "summary": "Pell cited Byrd's view that the protective-measures clause left a hole wide enough for Amtrak.",
+   "quote": "leaving a whole wide enough for Amtrak to go through"
+  },
+  {
+   "date": "1983-09-23",
+   "anticipated_or_actual": "actual",
+   "direction": "pressure_for_restraint",
+   "speakers": "Rudy Boschwitz",
+   "lawmakers_discussed": "Congress",
+   "lawmakers_named": [],
+   "summary": "Boschwitz hoped congressional pressure would push Gemayel toward national reconciliation.",
+   "quote": "that are brought to bear in the American Congress will cause President Gemayel to move"
+  },
+  {
+   "date": "1983-09-23",
+   "anticipated_or_actual": "actual",
+   "direction": "mixed",
+   "speakers": "Alan Cranston",
+   "lawmakers_discussed": "Senators and Representatives",
+   "lawmakers_named": [],
+   "summary": "Cranston said many members think the marines should not be in Lebanon but are reluctant to withdraw them under fire.",
+   "quote": "Many Senators and many Representatives think the Marines should not be in Lebanon, but they are reluctant to withdraw them"
+  },
+  {
+   "date": "1983-09-23",
+   "anticipated_or_actual": "anticipated",
+   "direction": "support_for_admin",
+   "speakers": "Joseph R. Biden, Jr.",
+   "lawmakers_discussed": "Foreign Relations Committee Senators",
+   "lawmakers_named": [],
+   "summary": "Biden predicted senators would later argue the commitment was too deep to abandon even if goals were unmet.",
+   "quote": "I suspect we will have Senators on this committee 6 months from now and 8 months from now"
+  },
+  {
+   "date": "1983-09-23",
+   "anticipated_or_actual": "anticipated",
+   "direction": "pressure_for_restraint",
+   "speakers": "Charles H. Percy",
+   "lawmakers_discussed": "Congress and American people",
+   "lawmakers_named": [],
+   "summary": "Percy argued a 6-month deadline would encourage adversaries to inflict casualties so the public would pressure Congress to withdraw (Kelley and Shultz concurred).",
+   "quote": "to encourage the American people to put pressure on the Congress to withdraw"
+  },
+  {
+   "date": "1983-09-23",
+   "anticipated_or_actual": "actual",
+   "direction": "support_for_admin",
+   "speakers": "Committee clerk (roll call)",
+   "lawmakers_discussed": "Senate Foreign Relations Committee",
+   "lawmakers_named": [],
+   "summary": "The committee adopted the Baker 18-month substitute 9-7 on a near party-line vote, after rejecting Cranston's War Powers trigger 7-9.",
+   "quote": "On the Baker motion, the Baker substitute, the yeas are nine, the nays are seven."
+  },
+  {
+   "date": "1983-09-23",
+   "anticipated_or_actual": "actual",
+   "direction": "mixed",
+   "speakers": "Richard G. Lugar",
+   "lawmakers_discussed": "Committee majority on the Pell vote",
+   "lawmakers_named": [],
+   "summary": "Lugar said the 9-8 vote for 6 months gutted the bipartisan agreement and urged someone in the majority to reconsider.",
+   "quote": "which effectively guts the entirety of the bipartisan situation that has been worked out with the President"
+  },
+  {
+   "date": "1983-09-23",
+   "anticipated_or_actual": "actual",
+   "direction": "pressure_for_restraint",
+   "speakers": "Alan Cranston",
+   "lawmakers_discussed": "Senate Democrats",
+   "lawmakers_named": [],
+   "summary": "Cranston said Senate Democrats were not adequately consulted and had never accepted the Baker proposal, so the agreement was not bipartisan in the Senate.",
+   "quote": "The Senate Democrats have never bought the Baker proposal."
+  },
+  {
+   "date": "1983-09-23",
+   "anticipated_or_actual": "anticipated",
+   "direction": "support_for_admin",
+   "speakers": "Charles McC. Mathias, Jr.",
+   "lawmakers_discussed": "Congress",
+   "lawmakers_named": [],
+   "summary": "Mathias moved to reconsider the 6-month vote, fearing that abandoning the compromise would keep the resolution from reaching the floor.",
+   "quote": "principles of the compromise as it has been dealt with up to this point, we may not get to the floor"
+  }
+ ]
+}

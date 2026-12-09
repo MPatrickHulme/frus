@@ -1,0 +1,148 @@
+{
+ "source": {
+  "source_family": "hearing",
+  "source_id": "hrg-1983-for-0129",
+  "source_title": "Business Meeting: Consideration of Resolutions Relating to Lebanon (unpublished transcript, with Statement of Richard W. Murphy), Senate Committee on Foreign Relations, 98th Cong., 1st sess., Nov. 15, 1983 (ProQuest Congressional HRG-1983-FOR-0129)",
+  "url": "https://congressional.proquest.com/congressional/docview/t29.d30.hrg-1983-for-0129"
+ },
+ "positions": [
+  {
+   "lawmaker": "Claiborne Pell",
+   "chamber": "Senate",
+   "state": "RI",
+   "date": "1983-11-15",
+   "position_category": "favors_limits_on_force",
+   "contact_type": "committee_markup",
+   "quote": "18-month resolution as similar to a Gulf of Tonkin,",
+   "summary": "Pressed for a vote on the Mathias 6-month amendment to the Eagleton-Kennedy-Dixon resolution to shorten the Marines' exposure as 'sitting targets'; compared the 18-month grant to the Gulf of Tonkin resolution; conceded his count showed at best a tie, and no vote was taken."
+  },
+  {
+   "lawmaker": "Charles H. Percy",
+   "chamber": "Senate",
+   "state": "IL",
+   "date": "1983-11-15",
+   "position_category": "supports_admin_unspecified",
+   "contact_type": "committee_markup",
+   "quote": "the wrong signal or a mixed signal or a confusing",
+   "summary": "Chairman; opposed reopening the 18-month authorization, warning of the wrong signal during Rumsfeld's mission, rejecting the Gulf of Tonkin comparison, and noting the House would not act; deferred any vote."
+  },
+  {
+   "lawmaker": "Rudy Boschwitz",
+   "chamber": "Senate",
+   "state": "MN",
+   "date": "1983-11-15",
+   "position_category": "supports_admin_unspecified",
+   "contact_type": "committee_markup",
+   "quote": "and the Lebanon resolution was quite narrow",
+   "summary": "Defended the Lebanon resolution as narrow and constrained by the President's letter, unlike the Gulf of Tonkin resolution; as acting chair declined to hold a vote without a quorum.",
+   "uncertain": true,
+   "uncertainty_note": "In this session he defends the existing resolution against Pell's analogy but states no view on the amendment itself (he opposed the resolutions at the Nov 10 hearing)."
+  },
+  {
+   "lawmaker": "Paul S. Sarbanes",
+   "chamber": "Senate",
+   "state": "MD",
+   "date": "1983-11-15",
+   "position_category": "favors_limits_on_force",
+   "contact_type": "committee_markup",
+   "quote": "that a shorter period would have exposed our",
+   "summary": "Questioned Murphy to argue that the Oct 23 bombing refuted the case for a long authorization and that a 3-month period would push the Lebanese talks; asked about the offshore naval force.",
+   "uncertain": true,
+   "uncertainty_note": "Inferred from the direction of his questioning; no vote was taken."
+  },
+  {
+   "lawmaker": "Larry Pressler",
+   "chamber": "Senate",
+   "state": "SD",
+   "date": "1983-11-15",
+   "position_category": "favors_force_conditional",
+   "contact_type": "committee_markup",
+   "quote": "understanding that we would make every effort to get our",
+   "summary": "Said he reluctantly backed the 18-month authorization on the understanding troops would be withdrawn by its end; would consider the 6-month Mathias amendment if the administration did not treat the deadline as binding."
+  }
+ ],
+ "sentiment": [
+  {
+   "date": "1983-11-15",
+   "anticipated_or_actual": "actual",
+   "direction": "mixed",
+   "speakers": "Claiborne Pell",
+   "lawmakers_discussed": "Senate Foreign Relations Committee members",
+   "lawmakers_named": [],
+   "summary": "Pell said his vote count showed the Mathias amendment would at best tie in committee.",
+   "quote": "this will not be better than a tie vote at this"
+  },
+  {
+   "date": "1983-11-15",
+   "anticipated_or_actual": "anticipated",
+   "direction": "support_for_admin",
+   "speakers": "Charles H. Percy",
+   "lawmakers_discussed": "House of Representatives",
+   "lawmakers_named": [],
+   "summary": "Percy said the House had passed the 18-month resolution by 80 votes and was not likely to take up or adopt any change.",
+   "quote": "likelihood that any resolution will be taken up or adopted by"
+  },
+  {
+   "date": "1983-11-15",
+   "anticipated_or_actual": "anticipated",
+   "direction": "support_for_admin",
+   "speakers": "Charles H. Percy",
+   "lawmakers_discussed": "Congress",
+   "lawmakers_named": [],
+   "summary": "Percy said the committee's discussion would not lead to congressional action or a change in policy.",
+   "quote": "not one that will lead to action by the Congress or likely"
+  },
+  {
+   "date": "1983-11-15",
+   "anticipated_or_actual": "actual",
+   "direction": "unclear",
+   "speakers": "Charles H. Percy",
+   "lawmakers_discussed": "Percy's Illinois constituents",
+   "lawmakers_named": [
+    "Charles H. Percy"
+   ],
+   "summary": "Percy reported that constituents in Illinois had repeatedly asked him about the purpose of the Marines' presence.",
+   "quote": "questions that have been put to me many times this last few"
+  },
+  {
+   "date": "1983-11-15",
+   "anticipated_or_actual": "anticipated",
+   "direction": "pressure_for_restraint",
+   "speakers": "Richard W. Murphy",
+   "lawmakers_discussed": "Congress",
+   "lawmakers_named": [],
+   "summary": "Murphy warned that congressional debate over shortening the authorization could signal uncertainty to Damascus.",
+   "quote": "that our debate here could indicate uncertainty about"
+  },
+  {
+   "date": "1983-11-15",
+   "anticipated_or_actual": "anticipated",
+   "direction": "pressure_for_restraint",
+   "speakers": "Richard W. Murphy",
+   "lawmakers_discussed": "Congress",
+   "lawmakers_named": [],
+   "summary": "Murphy's prepared statement said a congressional decision to shorten the authorization would signal wavering U.S. resolve.",
+   "quote": "A DECISION BY THE CONGRESS TO ABBREVIATE ITS AUTHORIZATION FOR THE MNF WOULD ALMOST CERTAINLY SIGNAL A WAVERING OF U.S. RESOLVE IN LEBANON"
+  },
+  {
+   "date": "1983-11-15",
+   "anticipated_or_actual": "actual",
+   "direction": "support_for_admin",
+   "speakers": "Richard W. Murphy",
+   "lawmakers_discussed": "Congress",
+   "lawmakers_named": [],
+   "summary": "Murphy said the October resolution demonstrated congressional support for keeping U.S. forces in Lebanon.",
+   "quote": "CONTRIBUTED IMPORTANTLY TO U.S. FOREIGN POLICY BY DEMONSTRATING CONGRESSIONAL SUPPORT FOR THE CONTINUED DEPLOYMENT OF U.S."
+  },
+  {
+   "date": "1983-11-15",
+   "anticipated_or_actual": "actual",
+   "direction": "mixed",
+   "speakers": "Richard W. Murphy",
+   "lawmakers_discussed": "Congress",
+   "lawmakers_named": [],
+   "summary": "Murphy described the 18 months as a compromise between a much shorter period debated in Congress and the unlimited period the administration sought.",
+   "quote": "compromise between a much shorter period that was debated in"
+  }
+ ]
+}

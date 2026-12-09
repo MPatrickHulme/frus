@@ -1,0 +1,230 @@
+crisno,crisname,pattern,narrow,source_query
+10101,Syria (2007),\bSyria,(?=.*\bSyria),Syria
+10102,Somalia (1993),\bSomalia,(?=.*\bSomalia),Somalia
+10103,Rwandan Genocide (1994),\bRwanda,(?=.*\bRwanda),Rwanda
+10105,ISIS (2014),\bISIS,(?=.*\bISIS),ISIS
+10106,Darfur (2003),\bDarfur|\bSudan,(?=.*\bDarfur),Darfur
+10107,Syria (2018),\bSyria,(?=.*\bSyria),Syria
+10108,Venezuela (2019),\bVenezuela,(?=.*\bVenezuela),Venezuela
+10109,Iran Tankers (2019),\bIran,(?=.*\bIran)(?=.*\btanker),Iran tanker
+10110,Iran (2020),\bIran,(?=.*\bIran)(?=.*\bSoleimani),Iran Soleimani
+10111,Taiwan (2021),\bTaiwan,(?=.*\bTaiwan),Taiwan
+10112,Cuba (2021),\bCuba,(?=.*\bCuba),Cuba
+10113,Ukraine (2022),\bUkraine,(?=.*\bUkraine),Ukraine
+10114,Yemen (2018),\bYemen,(?=.*\bYemen),Yemen
+10115,Suriname (1983),\bSuriname,(?=.*\bSuriname),Suriname
+10116,El Salvador (1980s),\bEl\s+Salvador,(?=.*\bEl)(?=.*\bSalvador),El Salvador
+10117,Operation Peace Spring (2019),\bSyria|\bTurk|\bKurd,(?=.*\bTurkey)(?=.*\bSyria)(?=.*\bKurds),Turkey Syria Kurds
+10118,Afghan Surge (2009),\bAfghan,(?=.*\bAfghanistan)(?=.*\btroops),Afghanistan troops
+10119,Iraq Surge (2006),\bIraq,(?=.*\bIraq)(?=.*\btroop)(?=.*\bincrease),Iraq troop increase
+10120,Nicaragua (1980s),\bNicaragua,(?=.*\bNicaragua),Nicaragua
+10122,Vietnam (1967),\bVietnam,(?=.*\bVietnam)(?=.*\bbombing),Vietnam bombing
+10123,Post-Paris Enforcement (1973),\bCambodia,(?=.*\bCambodia)(?=.*\bbombing),Cambodia bombing
+10124,Tanker War (1987),\bPersian\s+Gulf|\breflag|\bKuwait,(?=.*\bPersian)(?=.*\bGulf)(?=.*\breflagging),Persian Gulf reflagging
+10125,Cuba Ship Arms El Salvador (1981),\bEl\s+Salvador|\bCuba,(?=.*\bCuba)(?=.*\barms)(?=.*\bEl)(?=.*\bSalvador),Cuba arms El Salvador
+10126,US Croatia Show Of Force (2000),\bCroatia,(?=.*\bCroatia),Croatia
+10127,Russian Alert During Kosovo Bombings (1999),\bKosovo|\bSerbia|\bYugoslav,(?=.*\bKosovo)(?=.*\bRussia),Kosovo Russia
+10128,US-USSR Tensions During Iran Rev (1978),\bIran,(?=.*\bIran)(?=.*\bSoviet),Iran Soviet
+10129,Soviet Brigade In Cuba (1979),\bCuba,(?=.*\bSoviet)(?=.*\bbrigade)(?=.*\bCuba),Soviet brigade Cuba
+10130,GHWB Assasination Attempt (1993),\bIraq,(?=.*\bIraq)(?=.*\bassassination)(?=.*\bBush),Iraq assassination Bush
+10131,Syria-Turkey Tensions (1996),\bSyria|\bTurkey,(?=.*\bSyria)(?=.*\bTurkey),Syria Turkey
+10132,7th Fleet Taiwan Strait (1950),\bSeventh|\bFleet|\bFormosa,(?=.*\bSeventh)(?=.*\bFleet)(?=.*\bFormosa),Seventh Fleet Formosa
+10133,Taiwan Raids (1951),\bFormosa,(?=.*\bFormosa),Formosa
+10134,EP-3 Incident (2001),\bEP-3|\bChina,(?=.*\bEP\-3),EP-3
+10135,1999Taiwan (1999),\bTaiwan,(?=.*\bTaiwan),Taiwan
+10136,Chinese Threats To Taiwan (2001),\bTaiwan|\bChina,(?=.*\bTaiwan)(?=.*\bChina),Taiwan China
+102,Communism in Romania (1945),\bRumania,(?=.*\bRumania),Rumania
+104,Trieste I,\bTrieste,(?=.*\bTrieste),Trieste
+106,Kars-Ardahan (1945),\bTurkey,(?=.*\bTurkey)(?=.*\bSoviet),Turkey Soviet
+108,Azerbaijan (1945),\bIran,(?=.*\bIran)(?=.*\bSoviet),Iran Soviet
+110,Communism in Poland (1946),\bPoland,(?=.*\bPoland),Poland
+111,Turkish Straits (1946),\bDardanelles,(?=.*\bDardanelles),Dardanelles
+113,Communism in Hungary (1947),\bHungary,(?=.*\bHungary),Hungary
+114,Truman Doctrine (1947),\bGreece|\bTurkey,(?=.*\bGreece)(?=.*\bTurkey)(?=.*\baid),Greece Turkey aid
+120,Palestine Partition/Israel Independence (1947),\bPalestine,(?=.*\bPalestine),Palestine
+121,Communism in Czech. (1948),\bCzechoslovakia,(?=.*\bCzechoslovakia),Czechoslovakia
+123,Berlin Blockade (1948),\bBerlin,(?=.*\bBerlin)(?=.*\bairlift),Berlin airlift
+125,China Civil War (1948),\bChina|\bCommunists,(?=.*\bChina)(?=.*\bCommunists),China Communists
+127,Indonesia Indep. III (1948),\bIndonesia|\bDutch,(?=.*\bIndonesia)(?=.*\bDutch),Indonesia Dutch
+131,Sov. Bloc-Yugoslavia — 1949 (1949),\bYugoslavia,(?=.*\bYugoslavia),Yugoslavia
+132,Korea (1950),\bKorea,(?=.*\bKorea),Korea
+133,Korean War II (1950),\bKorea,(?=.*\bKorea),Korea
+139,Invasion Of Laos I (1953),\bLaos,(?=.*\bLaos),Laos
+140,Korean War III (1953),\bKorea,(?=.*\bKorea)(?=.*\barmistice),Korea armistice
+141,E. German Uprising (1953),\bEast|\bGerman,(?=.*\bEast)(?=.*\bGerman),East German
+142,Trieste II — 1953 (1953),\bTrieste,(?=.*\bTrieste),Trieste
+144,Guatemala (1953),\bGuatemala,(?=.*\bGuatemala),Guatemala
+145,Dien Bien Phu (1954),\bIndochina,(?=.*\bIndochina),Indochina
+146,First Taiwan Strait (1954),\bFormosa,(?=.*\bFormosa),Formosa
+147,Costa Rica/Nic. II (1955),\bCosta|\bRica,(?=.*\bCosta)(?=.*\bRica),Costa Rica
+148,Baghdad Pact (1955),\bBaghdad|\bPact,(?=.*\bBaghdad)(?=.*\bPact),Baghdad Pact
+152,Suez Natn.-War (1956),\bSuez,(?=.*\bSuez),Suez
+154,Poland Liberalization (1956),\bPoland,(?=.*\bPoland),Poland
+155,Hungarian Uprising (1956),\bHungary,(?=.*\bHungary),Hungary
+157,Jordan Regime (1957),\bJordan,(?=.*\bJordan),Jordan
+159,Syria/Turkey Confrnt. (1957),\bSyria,(?=.*\bSyria),Syria
+164,Abort. Coup Indonesia (1958),\bIndonesia,(?=.*\bIndonesia),Indonesia
+165,Iraq/Leb. Upheaval (1958),\bLebanon,(?=.*\bLebanon),Lebanon
+166,Second Taiwan Strait (1958),\bQuemoy,(?=.*\bQuemoy),Quemoy
+168,Berlin Deadline (1958),\bBerlin,(?=.*\bBerlin),Berlin
+170,Cen. America/Cuba I (1959),\bCuba,(?=.*\bCuba),Cuba
+178,Cen. America/Cuba II (1960),\bCuba,(?=.*\bCuba),Cuba
+180,Pathet Lao Offensive (1961),\bLaos,(?=.*\bLaos),Laos
+181,Bay Of Pigs (1961),\bCuba,(?=.*\bCuba)(?=.*\binvasion),Cuba invasion
+185,Berlin Wall (1961),\bBerlin,(?=.*\bBerlin),Berlin
+186,Viet Cong Attack (1961),\bViet|\bNam,(?=.*\bViet)(?=.*\bNam),Viet Nam
+192,Taiwan Strait III (1962) (1962),\bFormosa,(?=.*\bFormosa),Formosa
+193,Nam Tha (1962),\bLaos,(?=.*\bLaos),Laos
+194,China/India Bdr. II (1962),\bIndia|\bChina,(?=.*\bIndia)(?=.*\bChina),India China
+195,Yemen War I (1962),\bYemen,(?=.*\bYemen),Yemen
+197,Malaysia Federation (1963),\bMalaysia,(?=.*\bMalaysia),Malaysia
+198,Dom. Rep./Haiti II (1963),\bHaiti,(?=.*\bHaiti),Haiti
+20001,Fourth Taiwan Strait Crisis,\bTaiwan|\bChina,(?=.*\bTaiwan)(?=.*\bChina),Taiwan China
+20002,2022 Russian nuclear threats,\bRussia|\bUkrain,(?=.*\bRussia)(?=.*\bnuclear),Russia nuclear
+20003,2022 North Korean missile launch over Japan,\bNorth\s+Korea,(?=.*\bNorth)(?=.*\bKorea)(?=.*\bmissile),North Korea missile
+20004,Gaetz Syria War Powers Resolution (2023),\bSyria,(?=.*\bSyria)(?=.*\bwar)(?=.*\bpowers),Syria war powers
+20005,Mexico AUMF Mar2023,\bMexic|\bcartel,(?=.*\bMexico)(?=.*\bcartels),Mexico cartels
+20006,March 2023 northeastern Syria clashes,\bSyria,(?=.*\bSyria),Syria
+20007,2023 Persian Gulf buildup (Iran tanker seizures),\bPersian\s+Gulf|\bIran,(?=.*\bIran)(?=.*\bPersian)(?=.*\bGulf),Iran Persian Gulf
+20008,Mexico AUMF Sep2023,\bMexic|\bcartel,(?=.*\bMexico)(?=.*\bcartels),Mexico cartels
+20009,Gaza War (2023-2025),\bGaza,(?=.*\bGaza),Gaza
+20010,"Attacks on U.S. bases in Iraq, Jordan, and Syria",\bIraq|\bSyria,(?=.*\bIraq)(?=.*\bSyria)(?=.*\battacks),Iraq Syria attacks
+20011,Operation Poseidon Archer,\bHouthi,(?=.*\bHouthi),Houthi
+20012,Tower 22 drone attack,\bJordan|\bTower\s+22|\bIran,(?=.*\bJordan)(?=.*\bdrone)(?=.*\battack),Jordan drone attack
+20013,February 2024 U.S. airstrikes in Iraq and Syria,\bIraq|\bSyria,(?=.*\bIraq)(?=.*\bSyria)(?=.*\bstrikes),Iraq Syria strikes
+20014,February 2024 U.S.-UK strikes on Yemen,\bYemen|\bHouthi,(?=.*\bYemen)(?=.*\bHouthi),Yemen Houthi
+20015,April 2024 Iranian strikes on Israel,\bIran|\bIsrael,(?=.*\bIran)(?=.*\bIsrael),Iran Israel
+20016,Assassination of Ismail Haniyeh,\bHamas|\bIran,(?=.*\bHamas)(?=.*\bIran),Hamas Iran
+20017,2024 Lebanon War,\bLebanon|\bHezbollah,(?=.*\bLebanon)(?=.*\bHezbollah),Lebanon Hezbollah
+20018,October 2024 Iranian strikes on Israel,\bIran|\bIsrael,(?=.*\bIran)(?=.*\bIsrael),Iran Israel
+20019,Fall of the Assad regime,\bSyria|\bAssad,(?=.*\bSyria)(?=.*\bAssad),Syria Assad
+20020,Mexico Trump designates cartels as FTOs,\bcartel|\bMexic,(?=.*\bcartels)(?=.*\bterrorist),cartels terrorist
+20021,Trump threats to retake Panama Canal,\bPanama\s+Canal,(?=.*\bPanama)(?=.*\bCanal),Panama Canal
+20022,February 2025 U.S. airstrikes on ISIS-Somalia,\bSomalia|\bISIS,(?=.*\bSomalia)(?=.*\bISIS),Somalia ISIS
+20023,Trump Gaza takeover proposal,\bGaza,(?=.*\bGaza),Gaza
+20024,Operation Rough Rider,\bHouthi,(?=.*\bHouthi),Houthi
+20025,2025 U.S.-Houthi ceasefire,\bHouthi,(?=.*\bHouthi),Houthi
+20026,Houthis launch against Israel despite ceasefire,\bHouthi,(?=.*\bHouthi),Houthi
+20027,Twelve-Day War,\bIran|\bIsrael,(?=.*\bIran)(?=.*\bIsrael),Iran Israel
+20028,Trump no boots on ground Ukraine security guarantee,\bUkraine,(?=.*\bUkraine)(?=.*\bsecurity)(?=.*\bguarantee),Ukraine security guarantee
+20029,U.S. military buildup in the Caribbean (2025),\bVenezuela|\bCaribbean,(?=.*\bVenezuela)(?=.*\bCaribbean),Venezuela Caribbean
+20030,Operation Southern Spear (drug-boat strikes),\bVenezuela|\bnarco|\bboat\s+strike,(?=.*\bdrug)(?=.*\bboat)(?=.*\bstrikes),drug boat strikes
+20031,2025 Estonia airspace violation,\bEstonia|\bNATO,(?=.*\bEstonia)(?=.*\bNATO),Estonia NATO
+20032,Trump demand to retake Bagram Air Base,\bBagram,(?=.*\bBagram),Bagram
+20033,2025 U.S. strikes in Nigeria,\bNigeria,(?=.*\bNigeria),Nigeria
+20034,Operation Absolute Resolve (Maduro capture),\bMaduro,(?=.*\bMaduro),Maduro
+20035,Trump Colombia threats,\bColombia,(?=.*\bColombia),Colombia
+20036,Trump Cuba threats,\bCuba,(?=.*\bCuba),Cuba
+20037,Trump Greenland threats,\bGreenland,(?=.*\bGreenland),Greenland
+20038,Trump Mexico threats,\bMexic|\bcartel,(?=.*\bMexico)(?=.*\bcartels),Mexico cartels
+20039,2026 Iran War,\bIran,(?=.*\bIran),Iran
+20040,Houthi blockade of Saudi Arabia,\bHouthi|\bSaudi,(?=.*\bHouthi)(?=.*\bSaudi),Houthi Saudi
+20041,Palmyra attack and Operation Hawkeye Strike,\bSyria|\bISIS,(?=.*\bSyria)(?=.*\bISIS),Syria ISIS
+20042,Riyadh airport attack,\bSaudi\s+Arabia|\bHouthi,(?=.*\bSaudi)(?=.*\bArabia)(?=.*\bHouthi),Saudi Arabia Houthi
+206,Panama Flag (1964),\bPanama,(?=.*\bPanama),Panama
+208,Ogaden I (1964),\bSomalia,(?=.*\bSomalia),Somalia
+211,Congo II (1964),\bCongo,(?=.*\bCongo),Congo
+215,Dominican Interventn. (1965),\bDominican|\bRepublic,(?=.*\bDominican)(?=.*\bRepublic),Dominican Republic
+218,Rhodesia's Udi (1965),\bRhodesia,(?=.*\bRhodesia),Rhodesia
+221,Che Guevara-Bolivia (1967),\bBolivia,(?=.*\bBolivia),Bolivia
+222,Six Day War (1967),\bMiddle\s+East,(?=.*\bMiddle)(?=.*\bEast)(?=.*\bwar),Middle East war
+224,Pueblo (1968),\bPueblo,(?=.*\bPueblo),Pueblo
+225,Tet Offensive (1968),\bVietnam,(?=.*\bVietnam),Vietnam
+227,Prague Spring (1968),\bCzechoslovakia,(?=.*\bCzechoslovakia),Czechoslovakia
+230,Vietnam Spring Off. (1969),\bVietnam,(?=.*\bVietnam)(?=.*\boffensive),Vietnam offensive
+233,EC-121 Spy Plane (1969),\bEC-,(?=.*\bEC\-121),EC-121
+237,Invasion Of Cambodia (1970),\bCambodia,(?=.*\bCambodia),Cambodia
+238,Black September (1970),\bJordan,(?=.*\bJordan),Jordan
+239,Cienfuegos Sub. Base (1970),\bCienfuegos,(?=.*\bCienfuegos),Cienfuegos
+240,Conakry Raid (1970),\bGuinea,(?=.*\bGuinea),Guinea
+241,Invasion Of Laos II (1971),\bLaos,(?=.*\bLaos),Laos
+242,Bangladesh (1971),\bPakistan|\bIndia,(?=.*\bPakistan)(?=.*\bIndia),Pakistan India
+246,Vietnam Ports Mining (1972),\bHaiphong,(?=.*\bHaiphong)(?=.*\bmining),Haiphong mining
+249,Christmas Bombing (1972),\bVietnam,(?=.*\bbombing)(?=.*\bNorth)(?=.*\bVietnam),bombing North Vietnam
+255,October-Yom Kippur War (1973),\bIsrael|\bMiddle\s+East|\bEgypt|\bSyria,(?=.*\bMiddle)(?=.*\bEast)(?=.*\bwar),Middle East war
+256,Oman/South Yemen (1973),\bOman,(?=.*\bOman),Oman
+257,Cyprus III (1974),\bCyprus,(?=.*\bCyprus),Cyprus
+258,Final N. Vietnam Off. (1974),\bVietnam,(?=.*\bVietnam)(?=.*\baid),Vietnam aid
+259,Mayaguez (1975),\bMayaguez,(?=.*\bMayaguez),Mayaguez
+260,War In Angola (1975),\bAngola,(?=.*\bAngola),Angola
+261,Moroccan March (1975),\bWestern\s+Sahara|\bMorocc|\bSahara,(?=.*\bSahara),Sahara
+273,Nagomia Raid (1976),\bRhodesia,(?=.*\bRhodesia),Rhodesia
+274,Poplar Tree (1976),\bKorea,(?=.*\bKorea)(?=.*\bDMZ),Korea DMZ
+277,Shaba I (1977),\bZaire,(?=.*\bZaire),Zaire
+281,Egypt/Libya Clashes (1977),\bLibya|\bEgypt,(?=.*\bLibya)(?=.*\bEgypt),Libya Egypt
+282,Ogaden II (1977),\bEthiopia|\bSomalia,(?=.*\bEthiopia)(?=.*\bSomalia),Ethiopia Somalia
+292,Shaba II (1978),\bZaire,(?=.*\bZaire),Zaire
+294,Nicaragua Civ War II (1978),\bNicaragua,(?=.*\bNicaragua),Nicaragua
+301,North/South Yemen II (1979),\bYemen,(?=.*\bYemen),Yemen
+303,Afghanistan Invasion (1979),\bAfghan,(?=.*\bAfghanistan)(?=.*\bSoviet),Afghanistan Soviet
+306,Soviet Threat/Pak. (1979),\bPakistan|\bAfghan,(?=.*\bPakistan)(?=.*\bSoviet),Pakistan Soviet
+309,US Hostages In Iran (1979),\bIran,(?=.*\bhostages)(?=.*\bIran),hostages Iran
+311,Raid On Gafsa (1980),\bTunisia,(?=.*\bTunisia),Tunisia
+317,Onset Iran/Iraq War (1980),\bIran|\bIraq,(?=.*\bIran)(?=.*\bIraq)(?=.*\bwar),Iran Iraq war
+319,Jordan/Syria Confrnt. (1980),\bJordan|\bSyria,(?=.*\bJordan)(?=.*\bSyria),Jordan Syria
+326,Contras I (1981),\bNicaragua,(?=.*\bNicaragua),Nicaragua
+330,Gulf of Syrte I (1981),\bLibya|\bSidra,(?=.*\bLibya)(?=.*\bSidra),Libya Sidra
+335,Khorramshahr (1982),\bIran|\bIraq,(?=.*\bIran)(?=.*\bIraq)(?=.*\bwar),Iran Iraq war
+338,Ogaden III (1982),\bSomalia|\bEthiopia,(?=.*\bSomalia)(?=.*\bEthiopia),Somalia Ethiopia
+340,Libya Threat/Sudan (1983),\bSudan|\bLibya,(?=.*\bSudan)(?=.*\bLibya),Sudan Libya
+342,Chad/Libya VI (1983),\bChad|\bLibya,(?=.*\bChad)(?=.*\bLibya),Chad Libya
+343,Invasion Of Grenada (1983),\bGrenada,(?=.*\bGrenada),Grenada
+348,Basra-Kharg Island (1984),\bIran|\bIraq,(?=.*\bIran)(?=.*\bIraq)(?=.*\bwar),Iran Iraq war
+350,Omdurman Bombing (1984),\bSudan|\bLibya,(?=.*\bSudan)(?=.*\bLibya),Sudan Libya
+351,Vietnam Incursion Into Thailand (1984),\bThailand|\bVietnam,(?=.*\bThailand)(?=.*\bVietnam),Thailand Vietnam
+354,Nicaragua Mig-21s(1984),\bNicaragua|\bMiG,(?=.*\bNicaragua)(?=.*\bMiG),Nicaragua MiG
+358,Egypt Air Hijacking (1985),\bhijack|\bEgypt|\bterroris,(?=.*\bEgyptAir)(?=.*\bhijacking),EgyptAir hijacking
+361,Capture Of Al-Faw (1986),\bIran|\bIraq,(?=.*\bIran)(?=.*\bIraq)(?=.*\bwar),Iran Iraq war
+362,Chad/Libya VII (1986),\bChad|\bLibya,(?=.*\bChad)(?=.*\bLibya),Chad Libya
+363,Gulf Of Syrte II (1986),\bLibya|\bSidra,(?=.*\bLibya)(?=.*\bSidra),Libya Sidra
+369,Contras III(1986),\bcontras?\b|\bNicaragua,(?=.*\bcontras),contras
+370,Chad/Libya VIII (1986),\bChad|\bLibya,(?=.*\bChad)(?=.*\bLibya),Chad Libya
+379,Mecca Pilgrimage (1987),\bSaudi\s+Arabia|\bIran,(?=.*\bIran)(?=.*\bSaudi)(?=.*\bArabia),Iran Saudi Arabia
+380,S. Africa Intervention In Angola (1987),\bAngola,(?=.*\bAngola),Angola
+383,Contras III (1988),\bcontras?\b|\bNicaragua,(?=.*\bcontras),contras
+385,Iraq Recapture-Al-Faw (1988),\bIran|\bIraq,(?=.*\bIran)(?=.*\bIraq)(?=.*\bwar),Iran Iraq war
+386,Libyan Jets (1988),\bLibya,(?=.*\bLibyan)(?=.*\bjets),Libyan jets
+391,Invasion Of Panama (1989),\bPanama,(?=.*\bPanama)(?=.*\binvasion),Panama invasion
+393,Gulf War (1990),\bIraq|\bKuwait|\bPersian\s+Gulf,(?=.*\bPersian)(?=.*\bGulf)(?=.*\bwar),Persian Gulf war
+399,Foreign Interv.-Zaire (1991),\bZaire,(?=.*\bZaire),Zaire
+403,Bosnia (1995),\bBosnia,(?=.*\bBosnia),Bosnia
+406,Iraq No-Fly Zone (1992),\bIraq,(?=.*\bIraq)(?=.*\bno\-fly),Iraq no-fly
+408,N. Korea Nuclear I (1993),\bNorth\s+Korea,(?=.*\bNorth)(?=.*\bKorea)(?=.*\bnuclear),North Korea nuclear
+411,Haiti Mil. Regime (1994),\bHaiti,(?=.*\bHaiti),Haiti
+412,Iraq Deploy./Kuwait (1994),\bIraq|\bKuwait,(?=.*\bIraq)(?=.*\bKuwait)(?=.*\btroops),Iraq Kuwait troops
+415,Third Taiwan Strait (1995),\bTaiwan|\bChina,(?=.*\bTaiwan)(?=.*\bChina),Taiwan China
+419,Desert Strike (1996),\bIraq|\bKurd,(?=.*\bIraq)(?=.*\bKurds)(?=.*\bmissile),Iraq Kurds missile
+421,Zaire Civil War (1996),\bZaire,(?=.*\bZaire),Zaire
+422,Unscom I (1997),\bIraq,(?=.*\bIraq)(?=.*\binspectors),Iraq inspectors
+425,India/Pakistan Nuclear Tests (1998),\bIndia|\bPakistan,(?=.*\bIndia)(?=.*\bPakistan)(?=.*\bnuclear)(?=.*\btests),India Pakistan nuclear tests
+426,DRC Civil War (1998),\bCongo,(?=.*\bCongo),Congo
+427,Us Embassy Bombings (1998),\bembass|\bterroris|\bKenya|\bTanzania|\bSudan|\bAfghan,(?=.*\bembassy)(?=.*\bbombings),embassy bombings
+429,Unscom II (1998),\bIraq,(?=.*\bIraq)(?=.*\binspectors),Iraq inspectors
+430,Kosovo (1999),\bKosovo,(?=.*\bKosovo),Kosovo
+432,East Timor II (1999),\bEast\s+Timor,(?=.*\bEast)(?=.*\bTimor),East Timor
+434,Afghanistan (2001),\bAfghanistan,(?=.*\bAfghanistan),Afghanistan
+440,Iraq (2003),\bIraq,(?=.*\bIraq)(?=.*\bwar)(?=.*\bresolution),Iraq war resolution
+441,N. Korea Nuclear II (2002),\bNorth\s+Korea,(?=.*\bNorth)(?=.*\bKorea)(?=.*\bnuclear),North Korea nuclear
+448,Iran Nuclear II (2006),\bIran,(?=.*\bIran)(?=.*\bnuclear),Iran nuclear
+450,N. Korea Nuclear III (2006),\bNorth\s+Korea,(?=.*\bNorth)(?=.*\bKorea)(?=.*\bnuclear),North Korea nuclear
+451,Israel Lebanon War II (2006),\bIsrael|\bLebanon,(?=.*\bIsrael)(?=.*\bLebanon),Israel Lebanon
+452,Ethiopia Invasion Somalia (2006),\bSomalia|\bEthiopia,(?=.*\bSomalia)(?=.*\bEthiopia),Somalia Ethiopia
+454,Ethiopia-Eritrea III (2007),\bEthiopia|\bEritrea,(?=.*\bEthiopia)(?=.*\bEritrea),Ethiopia Eritrea
+458,Russo-Georgian War (2008),\bRussia|\bRepublic\s+of\s+Georgia|\bSouth\s+Ossetia|\bTbilisi,(?=.*\bGeorgia)(?=.*\bRussia),Georgia Russia
+459,N. Korea Nuclear IV-Satellite Launch (2009),\bNorth\s+Korea,(?=.*\bNorth)(?=.*\bKorea)(?=.*\bmissile),North Korea missile
+461,Cheonan Sinking (2010),\bCheonan,(?=.*\bCheonan),Cheonan
+462,Yeonpyeong Island (2010),\bNorth\s+Korea,(?=.*\bNorth)(?=.*\bKorea),North Korea
+464,Libyan Civil War (2011),\bLibya,(?=.*\bLibya),Libya
+467,Scarborough Shoal (2012),\bSouth\s+China\s+Sea,(?=.*\bSouth)(?=.*\bChina)(?=.*\bSea),South China Sea
+468,Syria-Turkey Border Incidents (2012),\bSyria|\bTurkey,(?=.*\bSyria)(?=.*\bTurkey),Syria Turkey
+469,N. Korea Nuclear V (2013),\bNorth\s+Korea,(?=.*\bNorth)(?=.*\bKorea)(?=.*\bnuclear),North Korea nuclear
+470,Syria Chemical Weapons (2013),\bSyria,(?=.*\bSyria)(?=.*\bchemical)(?=.*\bweapons),Syria chemical weapons
+471,Crimea-Donbass (2014),\bUkraine|\bRussia,(?=.*\bUkraine)(?=.*\bRussia),Ukraine Russia
+472,Chinese Oil Rig (2014),\bSouth\s+China\s+Sea,(?=.*\bSouth)(?=.*\bChina)(?=.*\bSea),South China Sea
+474,Huthi Rebellion (2014),\bYemen,(?=.*\bYemen),Yemen
+476,Turkey-Russia Jet Incident (2015),\bTurkey|\bRussia,(?=.*\bTurkey)(?=.*\bRussia),Turkey Russia
+477,North Korea Nuclear VII (2016),\bNorth\s+Korea,(?=.*\bNorth)(?=.*\bKorea)(?=.*\bnuclear),North Korea nuclear
+479,East China Sea (2016),\bEast\s+China\s+Sea,(?=.*\bEast)(?=.*\bChina)(?=.*\bSea),East China Sea
+481,Operation Euphrates Shield (2016),\bTurkey|\bSyria,(?=.*\bTurkey)(?=.*\bSyria),Turkey Syria
+486,Syria Chemical Weapons II (2017),\bSyria,(?=.*\bSyria)(?=.*\bchemical)(?=.*\bweapons),Syria chemical weapons
+487,North Korea Nuclear VII (2017),\bNorth\s+Korea,(?=.*\bNorth)(?=.*\bKorea)(?=.*\bnuclear),North Korea nuclear
