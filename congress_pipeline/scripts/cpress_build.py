@@ -6,6 +6,10 @@ Selection mirrors the CSUMF Quorum crisis files: a release counts for a crisis w
 (90 days before start_date to end_date, Lookups.crisis_fields) and its title or text matches the crisis terms --
 CSUMF_Crises_v2 'Terms' (the terms CSUMF searched Quorum with) when the crisis has them, else our bill pattern
 (keywords/bill_patterns_all.csv, as for the congresstweets collection) -- as case-insensitive word-start prefixes.
+Crises without CSUMF Terms (the post-2022 crises 20001-20042) can take the terms Michael's Quorum downloads used from a
+CSV named by env CSUMF_EXTRA_TERMS (columns crisis_id or crisno, and crisis_terms or Terms, '|'-separated OR terms; on
+the Mac ~/css-relabel/data/crisis_terms_post22.csv); they then win over the bill pattern (match_rule 'post22_terms').
+Multi-word terms allow any whitespace between words.
 Wars: dated in the war window and matching CSUMF's own war rule (war_topics.STRICT; Afghanistan and Iraq are the only
 wars in Congress Press's span). One row per crisis (or war) x release, like the Quorum masters.
 Speaker: the release's bioguide_id -> ICPSR by Congress (Voteview HSall); releases dated when the member was not
@@ -93,16 +97,34 @@ def member_of(r):
     return m
 
 
+def terms_regex(terms):
+    """'A|B c' -> case-insensitive word-start prefixes, any whitespace inside a multi-word term"""
+    alts = [re.escape(t.strip()).replace('\\ ', r'\s+') for t in terms.split('|') if t.strip()]
+    return re.compile(r'\b(?:' + '|'.join(alts) + ')', re.I)
+
+
+def extra_terms():
+    """crisno -> terms from env CSUMF_EXTRA_TERMS (none when unset)"""
+    f = os.environ.get('CSUMF_EXTRA_TERMS', '').strip()
+    if not f: return {}
+    x = pd.read_csv(os.path.expanduser(f), dtype=str, keep_default_na=False)
+    idc = 'crisis_id' if 'crisis_id' in x.columns else 'crisno'
+    tc = 'crisis_terms' if 'crisis_terms' in x.columns else 'Terms'
+    return {str(a).strip(): str(b).strip() for a, b in zip(x[idc], x[tc]) if str(b).strip()}
+
+
 def crisis_patterns(L):
     v = pd.read_csv(CRISES, dtype=str, keep_default_na=False)
     pat = pd.read_csv(PATTERNS, dtype=str, keep_default_na=False).drop_duplicates('crisno').set_index('crisno')
+    ex = extra_terms()
     out = {}
     for r in v.drop_duplicates('crisno').itertuples():
         if r.end_date < FIRST_DAY: continue
         if L.crisis(r.crisno) is None: continue
         if r.Terms.strip():
-            terms = '|'.join(re.escape(t.strip()) for t in r.Terms.split('|') if t.strip())
-            out[r.crisno] = ('csumf_terms', r.Terms, re.compile(r'\b(?:' + terms + ')', re.I))
+            out[r.crisno] = ('csumf_terms', r.Terms, terms_regex(r.Terms))
+        elif r.crisno in ex:
+            out[r.crisno] = ('post22_terms', ex[r.crisno], terms_regex(ex[r.crisno]))
         elif r.crisno in pat.index:
             p = pat.loc[r.crisno, 'pattern']
             out[r.crisno] = ('bill_pattern', p, re.compile(p, re.I))

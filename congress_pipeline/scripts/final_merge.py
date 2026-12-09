@@ -17,17 +17,54 @@ Rules (no label or text value changes):
   * appended after column 102: source_collection, source_detail, medium, medium_group, medium_short, setting, voice;
   * full file = every input row; analysis file = rows medium_dedupe keeps (keep == 1), plus n_copies (copies folded
     into the row) and also_in (source_collection of those copies); dedupe_map = every dropped row -> the row kept.
+  * Opus tiebreak (Michael, Dec 9 11:32 UTC: put it in the masters; the 102 columns stay untouched), appended after
+    the medium block: tri_split_kind (split3 = three different tripartite labels, one_rel = one model relevant and
+    two irrelevant, '' otherwise; computed from the three model labels), opus_tri_class (the Opus tiebreak label where
+    one was run, else ''), ensemble_tb_class / ensemble_tb_num (the CSUMF ensemble with the Opus label on split3 and
+    one_rel rows that have one; otherwise equal to ensemble_tri_class / ensemble_tri_num). Opus labels come from env
+    TB_LABELS: comma-separated CSVs keyed by uid with the label in tb, tb_tri_class or opus_tri_class (full_labels.py
+    and fill_labels.py sidecars, or later tiebreak exports; later files win). The 8-item scheme has no tiebreak.
 Writes OUTDIR/CSUMF_<SET>_full.csv.gz, CSUMF_<SET>_analysis.csv.gz, CSUMF_<SET>_dedupe_map.csv.gz,
 CSUMF_<SET>_merge_log.json (rows by input, by source, dropped by reason, sha256 of each output).
 """
 import hashlib, json, os, re, sys
 import pandas as pd
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from statements_tiebreak import norm, kind as split_kind
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SHORT = os.environ.get('SHORT', os.path.join(HERE, '..', 'replication_statements', 'medium_short_proposal.csv'))
 AFGH = os.environ.get('AFGH', 'Afghanistan War (2001-2021)')
 INT_PAT = re.compile(r'(_8_(GenSupp|GrdSupp|AirSupp|NavSupp|GenOpp|GrdOpp|AirOpp|NavOpp|conf)$|_tri_conf$|^human_|^icpsr$|^district$)')
-APPEND = ['source_collection', 'source_detail', 'medium', 'medium_group', 'medium_short', 'setting', 'voice']
+APPEND = ['source_collection', 'source_detail', 'medium', 'medium_group', 'medium_short', 'setting', 'voice',
+          'tri_split_kind', 'opus_tri_class', 'ensemble_tb_class', 'ensemble_tb_num']
+TB_LABELS = [p for p in os.environ.get('TB_LABELS', '').split(',') if p.strip()]
+
+
+def tiebreak_columns(W, log):
+    """tri_split_kind, opus_tri_class, ensemble_tb_class, ensemble_tb_num (see the module docstring)"""
+    labs = [W[f'{m}_tri_class'].map(norm) for m in ('grok', 'luna', 'gemini')]
+    W['tri_split_kind'] = [split_kind([a or 'irrelevant', b or 'irrelevant', c or 'irrelevant']) if (a or b or c) else ''
+                           for a, b, c in zip(*labs)]
+    opus = {}
+    for p in TB_LABELS:
+        d = pd.read_csv(p.strip(), dtype=str, keep_default_na=False, low_memory=False)
+        col = next((c for c in ('opus_tri_class', 'tb_tri_class', 'tb') if c in d.columns), None)
+        if col is None or 'uid' not in d.columns:
+            sys.exit(f'{p}: needs uid and one of opus_tri_class / tb_tri_class / tb')
+        d = d[d[col].map(norm) != '']
+        opus.update(zip(d.uid, d[col].map(norm)))
+    W['opus_tri_class'] = W.uid.map(opus).fillna('')
+    # write the Opus label in the ensemble column's own spelling and number
+    style = {norm(c): c for c in W.ensemble_tri_class.unique() if norm(c)}
+    num = W[W.ensemble_tri_class != ''].drop_duplicates('ensemble_tri_class').set_index('ensemble_tri_class').ensemble_tri_num
+    use = (W.tri_split_kind != '') & (W.opus_tri_class != '')
+    W['ensemble_tb_class'] = W.ensemble_tri_class.where(~use, W.opus_tri_class.map(lambda c: style.get(c, c)))
+    W['ensemble_tb_num'] = W.ensemble_tri_num.where(~use, W.ensemble_tb_class.map(num).fillna(''))
+    log['tiebreak'] = dict(label_files=[os.path.basename(p) for p in TB_LABELS], opus_labels=len(opus),
+                           split_kind=W.tri_split_kind.replace('', '(none)').value_counts().to_dict(),
+                           rows_with_opus=int((W.opus_tri_class != '').sum()), rows_changed_by_opus=int(
+                               (W.ensemble_tb_class != W.ensemble_tri_class).sum()))
 
 
 def source_collection(corpus, doc_type):
@@ -93,6 +130,7 @@ def main(outdir, setname, medium_rows, *inputs):
         W[c] = W.uid.map(M[c])
     W['medium_short'] = W.medium.map(S).fillna('UNMAPPED')
     log['unmapped_medium_short'] = int((W.medium_short == 'UNMAPPED').sum())
+    tiebreak_columns(W, log)
     full = f'{outdir}/CSUMF_{setname}_full.csv.gz'
     W[cols + APPEND].to_csv(full, index=False)
     # analysis version
