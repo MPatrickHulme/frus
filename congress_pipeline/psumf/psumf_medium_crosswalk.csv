@@ -1,0 +1,5 @@
+corpus,document_type,medium,medium_group,setting,voice,pool,priority,source_label
+Presidency,Presidential public statement,Presidential statement,President,public,own words,presidential_text,1,Presidential statements (Presidency Project)
+FRUS,Letter or memorandum written by the President (FRUS),Presidential letter or memorandum (FRUS),President,private,own words,presidential_text,2,FRUS letters and memoranda by the President
+FRUS,President's remarks in a meeting or call (FRUS transcript),Presidential meeting or call remarks (FRUS),President,private,own words,presidential_remarks,1,FRUS records of the President's own words in meetings and calls
+FRUS,"Government record of the President (FRUS, third person)",Government record of the President (FRUS),President,private,third person,frus_president_record,1,FRUS records of the President (third person)
