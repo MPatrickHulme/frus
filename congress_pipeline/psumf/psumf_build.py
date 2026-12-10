@@ -5,7 +5,9 @@ One row per presidential statement x crisis (or war), in EXACTLY the column layo
 (final_20261210b): crises full 153 / analysis 152 columns, wars full 137 / analysis 136. The headers are read from
 csumf_headers/ (copied from the Mac release) and the output is checked against them.
 
-Usage: psumf_build.py OUTDIR            (env: MASTERS, SIDECARS_CRISES, SIDECARS_WARS, CRISES_V2 to override inputs)
+Usage: psumf_build.py OUTDIR            (env: MASTERS, SIDECARS_CRISES, SIDECARS_WARS, CRISES_V2 to override inputs;
+       TB_ONE_LABELS = Opus one_rel labels; PUBLIC_EXTRA_CRISES / SIDE_EXTRA_CRISES = ':'-separated extra UCSB files
+       (102 columns + _labels_sidecar) and their title sidecars, e.g. the Dec 10 gap units from psumf_ucsb_gap_build.py)
 
 Inputs (all already coded with the CSUMF instruments; nothing is re-coded here):
   Presidents_public_{crises,wars}_wide.csv.gz   UCSB American Presidency Project units (102 cols) + _labels_sidecar (Opus)
@@ -121,6 +123,14 @@ def run(setname, outdir):
         d = d.merge(s[['uid', 'tb_tri_class']].drop_duplicates('uid'), on='uid', how='left').fillna({'tb_tri_class': ''})
         log['inputs'][os.path.basename(p)] = dict(rows=len(d), sha256=sha(p), sidecar_sha256=sha(p.replace('.csv.gz', '_labels_sidecar.csv.gz')))
         frames.append(d)
+    # Dec 10 UCSB gap units (psumf_ucsb_gap_build.py + coded run apg/apc), 102 columns + _labels_sidecar like the masters
+    for p in [x for x in os.environ.get(f'PUBLIC_EXTRA_{setname.upper()}', '').split(':') if x]:
+        d = pd.read_csv(p, dtype=str, keep_default_na=False)
+        s = pd.read_csv(p.replace('.csv.gz', '_labels_sidecar.csv.gz'), dtype=str, keep_default_na=False)
+        if len(d.columns) != 102 or list(d.columns) != list(frames[0].columns[:102]): sys.exit(f'{p}: columns differ from the masters')
+        d = d.merge(s[['uid', 'tb_tri_class']].drop_duplicates('uid'), on='uid', how='left').fillna({'tb_tri_class': ''})
+        log['inputs'][os.path.basename(p)] = dict(rows=len(d), sha256=sha(p), sidecar_sha256=sha(p.replace('.csv.gz', '_labels_sidecar.csv.gz')))
+        frames.append(d)
     cols102 = [c for c in frames[0].columns if c != 'tb_tri_class']
     W = pd.concat(frames, ignore_index=True)
     if not W.uid.is_unique: sys.exit('duplicate uid')
@@ -198,7 +208,8 @@ def run(setname, outdir):
     W['medium'] = key.map(XW.medium); W['medium_group'] = key.map(XW.medium_group)
     W['setting'] = key.map(XW.setting); W['voice'] = key.map(XW.voice)
     W['medium_short'] = W.document_type.map(MEDIUM_SHORT).where(base != 'Presidency', MEDIUM_SHORT['Presidency'])
-    S = pd.read_csv(SIDE[setname], dtype=str, keep_default_na=False, usecols=['uid', 'family', 'doc_id', 'doc_title', 'url'])
+    S = pd.concat([pd.read_csv(f, dtype=str, keep_default_na=False, usecols=['uid', 'family', 'doc_id', 'doc_title', 'url'])
+                   for f in [SIDE[setname]] + [x for x in os.environ.get(f'SIDE_EXTRA_{setname.upper()}', '').split(':') if x]])
     S = S[S.family == 'pres'].drop_duplicates('uid').set_index('uid')
     pub = base.eq('Presidency')
     nos = pub & ~W.uid.isin(S.index)
@@ -207,6 +218,7 @@ def run(setname, outdir):
     W.loc[pub, 'medium'] = tm.str[0].values; W.loc[pub, 'voice'] = tm.str[1].values
     log['P2_medium'] = W.groupby(['setting', 'medium', 'voice']).size().rename('n').reset_index().to_dict('records')
     log['sidecar_sha256'] = sha(SIDE[setname])
+    for x in [x for x in os.environ.get(f'SIDE_EXTRA_{setname.upper()}', '').split(':') if x]: log[f'sidecar_extra_sha256:{os.path.basename(x)}'] = sha(x)
 
     # ---- source pointers (CSUMF link columns)
     W['labels_from_uid'] = ''
