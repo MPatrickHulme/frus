@@ -32,9 +32,9 @@ Rules (CSUMF rule names where the rule is CSUMF's own):
   Dedupe: CSUMF medium_dedupe_v4.py unchanged (copy within source; copy of higher-priority source in the same pool:
      a FRUS letter by the President that UCSB publishes is a copy of the public text), then F10 near_date_copy_1d,
      E1 empty_text, chains re-pointed; analysis = kept rows with n_copies / also_in.
-  Tiebreak columns as CSUMF: tri_split_kind (split3 / one_rel from the three labels), opus_tri_class, ensemble_tb
-     (Opus where present on split3 or one_rel), ensemble_tb3 (split3 only). The presidential Opus run covered split3
-     only, so one_rel rows keep the 2-of-3 label in ensemble_tb (logged; see README).
+  Tiebreak columns as CSUMF (final_20261210b tb_assemble.kinds): tri_split_kind (split3 = three different labels,
+     one_rel = exactly one stance), opus_tri_class, ensemble_tb (Opus on split3 + one_rel), ensemble_tb3 (split3 only).
+     Opus labels: the masters' sidecars (split3), TB_ONE_LABELS (one_rel, 2026-12-10), the gap files' sidecars (both).
   Flags as CSUMF: near_date_copy_3d, multi_crisis_stance, pre_trigger, date_precision; the Congress-only flags
      (junk_caption, witness_suspect, is_retweet, record_inside, cp_matches_post22_terms, icpsr_proposed, orig_icpsr,
      speaker_check, recheck_*) are present and blank.
@@ -277,10 +277,15 @@ def run(setname, outdir):
     W['also_in'] = W.uid.map(gm.dropped_source.agg(lambda s: ';'.join(sorted(set(s))))).fillna('')
 
     # ---- tiebreak columns (CSUMF definitions)
-    tri = W[[f'{p}_tri_class' for p in LABS]]
-    rel = tri.isin(['support', 'oppose', 'mixed'])
-    s3 = rel.all(axis=1) & (tri.nunique(axis=1) == 3)
-    one = rel.sum(axis=1).eq(1)
+    # exactly as final_20261210b code/tb_assemble.kinds: labels normalised (equivocal -> mixed), missing -> irrelevant;
+    # split3 = the three labels all differ (irrelevant counts as a label); one_rel = exactly one is support/oppose/mixed.
+    # (v1/v1b required all three to be relevant for split3, which left support/oppose/irrelevant rows without Opus.)
+    def _n(c):
+        c = c.str.strip().str.lower().replace('equivocal', 'mixed')
+        return c.where(c.isin(['support', 'oppose', 'mixed', 'irrelevant']), 'irrelevant')
+    Lq, Lg, Lk = (_n(W[f'{p}_tri_class']) for p in ('luna', 'gemini', 'grok'))
+    s3 = (Lq != Lg) & (Lq != Lk) & (Lg != Lk)
+    one = ((Lq != 'irrelevant').astype(int) + (Lg != 'irrelevant').astype(int) + (Lk != 'irrelevant').astype(int)) == 1
     W['tri_split_kind'] = np.where(s3, 'split3', np.where(one, 'one_rel', ''))
     # Opus labels for one_rel rows (round 2, 2026-12-10): TB_ONE_LABELS = csv with uid, opus_tri_class (labels of the
     # split3 run stay as they are; a one_rel row takes its round-2 label)

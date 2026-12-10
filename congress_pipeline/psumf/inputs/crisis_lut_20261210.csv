@@ -1,0 +1,318 @@
+corpus,crisis_id,crisis_name,era,period,start_date,end_date,us_force_init,us_escalation,escalation_label,us_deaths,continuing_war
+CR,10001,Virginius Affair,pre1945,,1873-12-01,1875-02-27,,4,Show of Force,,0
+CR,10002,War of the Pacific,pre1945,,1879-01-07,1883-02-26,,4,Show of Force,,0
+CR,10003,1885 Panama Crisis,pre1945,,1885-01-17,1885-03-03,,6,Uncontested Mil. Action,,0
+CR,10004,Samoan Crisis,pre1945,,1888-06-29,1889-02-02,,4,Show of Force,,0
+CR,10007,Italy (New Orleans killings),pre1945,,1890-12-16,1892-07-29,,1,No Response,,0
+CR,10008,Cuban War of Independence,pre1945,,1894-12-06,1898-12-08,,3,Threats,,0
+CR,10009,Venezuela Border Crisis,pre1945,,1894-12-19,1899-03-02,,3,Threats,,0
+CR,10010,USS Maine Explosion,pre1945,,1897-12-08,1898-05-24,1898-04-22,13,251-500 US deaths,,0
+CR,10011,Boxer Rebellion,pre1945,,1899-12-12,1901-03-06,1900-06-10,11,51-100 US deaths,,0
+CR,10012,Alaska Boundary Dispute,pre1945,,1898-06-03,1903-12-18,,4,Show of Force,,0
+CR,10013,Venezuelan Crisis of 1902-1903,pre1945,,1902-12-18,1903-02-17,,4,Show of Force,,0
+CR,10014,Panamanian Rebellion / Panama Independence 1903,pre1945,,1902-12-10,1903-12-19,,6,Uncontested Mil. Action,,0
+CR,10017,Mexican Civil War I: Border,pre1945,,1910-12-19,1914-04-08,,4,Show of Force,,0
+CR,10018,Mexican Civil War II: Veracruz,pre1945,,1914-01-13,1914-10-24,1914-04-21,9,6-25 US deaths,,0
+CR,10019,Mexican Civil War III: Villa,pre1945,,1915-12-10,1917-02-17,1916-03-15,10,26-50 US deaths,,0
+CR,10021,Lusitania,pre1945,,1915-02-06,1915-03-03,,1,No Response,,0
+CR,10023,Unrestricted Submarine Warfare / U.S. Entry into WWI,pre1945,,1916-12-11,1917-05-04,1917-04-06,15,1000+ US deaths,,0
+CR,10024,Pearl Harbor / Germany,pre1945,,1941-09-04,1942-03-07,1941-12-11,15,1000+ US deaths,,0
+CR,10101,Syria (2007),postwar,,2007-01-01,2007-09-17,,1,No Response,,0
+CR,10102,Somalia (1993),postwar,,1992-04-01,1993-12-31,1993-08-22,9,6-25 US deaths,,0
+CR,10103,Rwandan Genocide (1994),postwar,,1994-04-06,1994-07-15,,1,No Response,,0
+CR,10104,Lebanon (1983),postwar,,1983-07-22,1984-07-21,1983-10-23,12,101-250 US deaths,,0
+CR,10105,ISIS (2014),postwar,,2014-06-04,2015-06-10,2014-09-22,9,6-25 US deaths,,0
+CR,10106,Darfur (2003),postwar,,2003-02-23,2009-01-01,,1,No Response,,0
+CR,10107,Syria (2018),postwar,,2018-04-07,2018-05-14,2018-04-14,7,Combat: 0 deaths,,0
+CR,10108,Venezuela (2019),postwar,,2019-01-10,2020-05-03,,3,Threats,,0
+CR,10109,Iran Tankers (2019),postwar,,2019-05-05,2019-07-31,,4,Show of Force,,0
+CR,10110,Iran (2020),postwar,,2019-12-01,2020-01-31,2020-01-03,7,Combat: 0 deaths,,0
+CR,10111,Taiwan (2021),postwar,,2020-09-02,2022-03-16,,3,Threats,,0
+CR,10113,Ukraine (2022),postwar,,2021-10-30,2022-03-16,,2,Aid or Sanctions,,0
+CR,10114,Yemen (2018),postwar,,2018-10-01,2019-05-01,,2,Aid or Sanctions,,0
+CR,10115,Suriname (1983),postwar,,1982-12-01,1983-06-01,,3,Threats,,0
+CR,10116,El Salvador (1980s),postwar,,1981-01-20,1985-01-20,,5,Military Advisers,,0
+CR,10117,Operation Peace Spring (2019),postwar,,2019-10-09,2019-11-25,,2,Aid or Sanctions,,0
+CR,10118,Afghan Surge (2009),postwar,,2009-09-01,2009-12-31,2009-12-01,15,1000+ US deaths,,1
+CR,10119,Iraq Surge (2006),postwar,,2006-10-01,2007-02-28,2007-01-10,15,1000+ US deaths,,1
+CR,10120,Nicaragua (1980s),postwar,,1981-01-20,1989-01-20,,4,Show of Force,,0
+CR,10121,Vietnam Escalation (1965),postwar,,1965-06-15,1965-07-31,1965-07-28,15,1000+ US deaths,,1
+CR,10122,Vietnam (1967),postwar,,1967-02-01,1967-03-04,1967-03-20,15,1000+ US deaths,,1
+CR,10123,Post-Paris Enforcement (1973),postwar,,1973-04-01,1973-08-15,1973-08-15,4,Show of Force,,0
+CR,10124,Tanker War (1987),postwar,,1987-05-17,1987-09-30,1987-07-24,7,Combat: 0 deaths,,0
+CR,10125,Cuba Ship Arms El Salvador (1981),postwar,,1981-07-17,1981-07-30,,4,Show of Force,,0
+CR,10127,Russian Alert During Kosovo Bombings (1999),postwar,,1999-04-08,1999-04-19,,1,No Response,,0
+CR,10128,US-USSR Tensions During Iran Rev (1978),postwar,,1978-11-19,1979-01-02,,3,Threats,,0
+CR,10129,Soviet Brigade In Cuba (1979),postwar,,1979-08-31,1979-11-20,,3,Threats,,0
+CR,10130,GHWB Assasination Attempt (1993),postwar,,1993-06-26,1993-06-28,1993-06-26,7,Combat: 0 deaths,,0
+CR,10132,7th Fleet Taiwan Strait (1950),postwar,,1950-06-27,1950-08-07,,6,Uncontested Mil. Action,,0
+CR,10133,Taiwan Raids (1951),postwar,,1951-02-16,1952-10-16,,1,No Response,,0
+CR,10134,EP-3 Incident (2001),postwar,,2001-04-01,2001-07-03,,1,No Response,,0
+CR,10135,1999Taiwan (1999),postwar,,1999-07-01,2000-03-31,,1,No Response,,0
+CR,10136,Chinese Threats To Taiwan (2001),postwar,,2001-04-25,2001-08-17,,3,Threats,,0
+CR,102,Communism in Romania (1945),postwar,,1945-02-24,1945-03-06,,1,No Response,,0
+CR,104,Trieste I,pre1945,,1945-02-07,1945-06-08,,4,Show of Force,,0
+CR,106,Kars-Ardahan (1945),postwar,,1945-06-07,1946-04-05,,4,Show of Force,,0
+CR,108,Azerbaijan (1945),postwar,,1945-08-23,1946-05-09,,1,No Response,,0
+CR,110,Communism in Poland (1946),postwar,,1946-06-30,1947-01-19,,1,No Response,,0
+CR,111,Turkish Straits (1946),postwar,,1946-08-07,1946-10-26,,4,Show of Force,,0
+CR,113,Communism in Hungary (1947),postwar,,1947-02-10,1947-06-01,,1,No Response,,0
+CR,114,Truman Doctrine (1947),postwar,,1947-02-21,1947-05-22,,2,Aid or Sanctions,,0
+CR,120,Palestine Partition/Israel Independence (1947),postwar,,1947-11-29,1949-07-20,,1,No Response,,0
+CR,121,Communism in Czech. (1948),postwar,,1948-02-13,1948-02-25,,1,No Response,,0
+CR,123,Berlin Blockade (1948),postwar,,1948-06-24,1949-05-12,1948-06-26,6,Uncontested Mil. Action,,0
+CR,125,China Civil War (1948),postwar,,1948-09-23,1949-12-08,,2,Aid or Sanctions,,0
+CR,127,Indonesia Indep. III (1948),postwar,,1948-12-19,1949-12-27,,2,Aid or Sanctions,,0
+CR,131,Sov. Bloc-Yugoslavia — 1949 (1949),postwar,,1949-08-19,1951-11-30,,2,Aid or Sanctions,,0
+CR,132,Korea (1950),postwar,,1950-06-25,1950-09-30,1950-07-05,15,1000+ US deaths,,0
+CR,133,Korean War II (1950),postwar,,1950-09-30,1951-07-10,1950-11-30,15,1000+ US deaths,,1
+CR,139,Invasion Of Laos I (1953),postwar,,1953-03-24,1953-12-28,,2,Aid or Sanctions,,0
+CR,140,Korean War III (1953),postwar,,1953-04-16,1953-07-27,1953-05-22,15,1000+ US deaths,,1
+CR,141,E. German Uprising (1953),postwar,,1953-06-17,1953-07-11,,1,No Response,,0
+CR,142,Trieste II — 1953 (1953),postwar,,1953-10-08,1953-12-05,,1,No Response,,0
+CR,144,Guatemala (1953),postwar,,1953-12-12,1954-06-29,,2,Aid or Sanctions,,0
+CR,145,Dien Bien Phu (1954),postwar,,1954-03-13,1954-07-21,,3,Threats,,0
+CR,146,First Taiwan Strait  (1954),postwar,,1954-08-01,1955-04-23,,4,Show of Force,,0
+CR,147,Costa Rica/Nic. II (1955),postwar,,1955-01-08,1955-01-20,,2,Aid or Sanctions,,0
+CR,148,Baghdad Pact (1955),postwar,,1955-02-24,1955-10-31,,2,Aid or Sanctions,,0
+CR,152,Suez Natn.-War (1956),postwar,,1956-07-26,1957-03-12,,3,Threats,,0
+CR,154,Poland Liberalization (1956),postwar,,1956-10-15,1956-10-22,,1,No Response,,0
+CR,155,Hungarian Uprising (1956),postwar,,1956-10-23,1957-01-31,,1,No Response,,0
+CR,157,Jordan Regime (1957),postwar,,1957-04-04,1957-05-03,,4,Show of Force,,0
+CR,159,Syria/Turkey Confrnt. (1957),postwar,,1957-08-18,1957-10-29,,4,Show of Force,,0
+CR,164,Abort. Coup Indonesia (1958),postwar,,1958-02-21,1958-05-20,,4,Show of Force,,0
+CR,165,Iraq/Leb. Upheaval (1958),postwar,,1958-05-08,1958-10-31,1958-07-16,7,Combat: 0 deaths,,0
+CR,166,Second Taiwan Strait  (1958),postwar,,1958-07-17,1958-10-23,,4,Show of Force,,0
+CR,168,Berlin Deadline (1958),postwar,,1958-11-27,1959-09-15,,3,Threats,,0
+CR,170,Cen. America/Cuba I (1959),postwar,,1959-04-25,1959-12-31,,4,Show of Force,,0
+CR,178,Cen. America/Cuba II (1960),postwar,,1960-11-09,1960-12-07,,4,Show of Force,,0
+CR,180,Pathet Lao Offensive (1961),postwar,,1961-03-09,1961-05-16,,4,Show of Force,,0
+CR,181,Bay Of Pigs (1961),postwar,,1961-04-15,1961-04-24,,2,Aid or Sanctions,,0
+CR,185,Berlin Wall (1961),postwar,,1961-08-01,1961-10-28,,4,Show of Force,,0
+CR,186,Viet Cong Attack (1961),postwar,,1961-09-18,1961-11-15,,5,Military Advisers,,0
+CR,192,Taiwan Strait III (1962) (1962),postwar,,1962-04-22,1962-06-27,,3,Threats,,0
+CR,193,Nam Tha (1962),postwar,,1962-05-06,1962-06-12,,4,Show of Force,,0
+CR,194,China/India Bdr. II (1962),postwar,,1962-09-08,1963-01-23,,4,Show of Force,,0
+CR,195,Yemen War I (1962),postwar,,1962-09-26,1963-04-15,,4,Show of Force,,0
+CR,196,Cuban Missiles (1962),postwar,,1962-10-16,1962-11-20,1962-10-24,8,1-5 US deaths,,0
+CR,197,Malaysia Federation (1963),postwar,,1963-02-11,1965-08-09,,2,Aid or Sanctions,,0
+CR,198,Dom. Rep./Haiti II (1963),postwar,,1963-04-26,1963-06-03,,4,Show of Force,,0
+CR,1,Russian Civil War I,pre1945,,1918-02-01,1920-03-27,1918-09-01,13,251-500 US deaths,,0
+CR,206,Panama Flag (1964),postwar,,1964-01-09,1964-01-12,,1,No Response,,0
+CR,208,Ogaden I (1964),postwar,,1964-02-07,1964-03-30,,1,No Response,,0
+CR,210,Vietnam (1964),postwar,,1964-07-30,1964-08-31,1965-07-31,15,1000+ US deaths,,0
+CR,211,Congo II (1964),postwar,,1964-08-04,1964-12-30,,4,Show of Force,,0
+CR,213,Pleiku (1965),postwar,,1965-02-07,1965-03-31,1965-02-07,15,1000+ US deaths,,1
+CR,215,Dominican Interventn. (1965),postwar,,1965-04-24,1965-08-31,1965-04-28,9,6-25 US deaths,,0
+CR,218,Rhodesia's Udi (1965),postwar,,1965-11-05,1966-04-27,,2,Aid or Sanctions,,0
+CR,221,Che Guevara-Bolivia (1967),postwar,,1967-03-23,1967-10-10,,5,Military Advisers,,0
+CR,222,Six Day War (1967),postwar,,1967-05-17,1967-06-11,,4,Show of Force,,0
+CR,224,Pueblo (1968),postwar,,1968-01-21,1968-12-23,,1,No Response,,0
+CR,225,Tet Offensive (1968),postwar,,1968-01-30,1968-03-31,1968-02-01,15,1000+ US deaths,,1
+CR,227,Prague Spring (1968),postwar,,1968-04-09,1968-10-18,,1,No Response,,0
+CR,230,Vietnam Spring Off. (1969),postwar,,1969-02-22,1969-06-08,1969-03-15,15,1000+ US deaths,,1
+CR,233,EC-121 Spy Plane (1969),postwar,,1969-04-15,1969-04-26,,4,Show of Force,,0
+CR,237,Invasion Of Cambodia (1970),postwar,,1970-03-13,1970-07-22,1970-04-30,13,251-500 US deaths,,1
+CR,238,Black September (1970),postwar,,1970-09-15,1970-09-29,,4,Show of Force,,0
+CR,239,Cienfuegos Sub. Base (1970),postwar,,1970-09-16,1970-10-23,,3,Threats,,0
+CR,240,Conakry Raid (1970),postwar,,1970-11-22,1970-12-11,,2,Aid or Sanctions,,0
+CR,241,Invasion Of Laos II (1971),postwar,,1971-02-08,1971-03-25,1971-02-08,9,6-25 US deaths,,1
+CR,242,Bangladesh (1971),postwar,,1971-03-25,1971-12-17,,4,Show of Force,,0
+CR,246,Vietnam Ports Mining (1972),postwar,,1972-03-30,1972-07-19,1972-04-04,10,26-50 US deaths,,1
+CR,249,Christmas Bombing (1972),postwar,,1972-10-23,1973-01-27,1972-12-18,10,26-50 US deaths,,1
+CR,255,October-Yom Kippur War (1973),postwar,,1973-10-05,1974-05-31,,3,Threats,,0
+CR,256,Oman/South Yemen (1973),postwar,,1973-11-18,1976-03-11,,2,Aid or Sanctions,,0
+CR,257,Cyprus III (1974),postwar,,1974-07-15,1975-02-24,,2,Aid or Sanctions,,0
+CR,258,Final N. Vietnam Off. (1974),postwar,,1974-12-14,1975-04-30,,2,Aid or Sanctions,,0
+CR,259,Mayaguez (1975),postwar,,1975-05-12,1975-05-15,1975-05-15,9,6-25 US deaths,,0
+CR,260,War In Angola (1975),postwar,,1975-07-12,1976-03-27,,1,No Response,,0
+CR,261,Moroccan March (1975),postwar,,1975-10-16,1976-04-14,,2,Aid or Sanctions,,0
+CR,273,Nagomia Raid (1976),postwar,,1976-08-09,1976-11-30,,2,Aid or Sanctions,,0
+CR,274,Poplar Tree (1976),postwar,,1976-08-17,1976-09-16,,4,Show of Force,,0
+CR,277,Shaba I (1977),postwar,,1977-03-08,1977-05-26,,2,Aid or Sanctions,,0
+CR,281,Egypt/Libya Clashes (1977),postwar,,1977-07-14,1977-09-10,,2,Aid or Sanctions,,0
+CR,282,Ogaden II (1977),postwar,,1977-07-22,1978-03-14,,2,Aid or Sanctions,,0
+CR,292,Shaba II (1978),postwar,,1978-05-11,1978-07-30,,4,Show of Force,,0
+CR,294,Nicaragua Civ War II (1978),postwar,,1978-09-10,1979-07-17,,2,Aid or Sanctions,,0
+CR,301,North/South Yemen II (1979),postwar,,1979-02-24,1979-03-30,,2,Aid or Sanctions,,0
+CR,303,Afghanistan Invasion (1979),postwar,,1979-03-15,1980-02-28,,2,Aid or Sanctions,,0
+CR,306,Soviet Threat/Pak. (1979),postwar,,1979-06-01,1979-07-03,,2,Aid or Sanctions,,0
+CR,309,US Hostages In Iran (1979),postwar,,1979-11-04,1981-01-20,1980-04-24,9,6-25 US deaths,,0
+CR,311,Raid On Gafsa (1980),postwar,,1980-01-27,1980-04-30,,2,Aid or Sanctions,,0
+CR,317,Onset Iran/Iraq War (1980),postwar,,1980-09-17,1980-11-30,,4,Show of Force,,0
+CR,319,Jordan/Syria Confrnt. (1980),postwar,,1980-11-25,1980-12-14,,1,No Response,,0
+CR,326,Contras I (1981),postwar,,1981-04-28,1981-05-13,,2,Aid or Sanctions,,0
+CR,330,Gulf of Syrte I (1981),postwar,,1981-08-12,1981-09-01,1981-08-19,7,Combat: 0 deaths,,0
+CR,335,Khorramshahr (1982),postwar,,1982-03-22,1982-07-30,,2,Aid or Sanctions,,0
+CR,338,Ogaden III (1982),postwar,,1982-06-30,1982-08-28,,2,Aid or Sanctions,,0
+CR,340,Libya Threat/Sudan (1983),postwar,,1983-02-11,1983-02-22,,4,Show of Force,,0
+CR,342,Chad/Libya VI (1983),postwar,,1983-06-24,1984-12-11,,1,No Response,,0
+CR,343,Invasion Of Grenada (1983),postwar,,1983-10-19,1983-10-28,1983-10-25,9,6-25 US deaths,,0
+CR,348,Basra-Kharg Island (1984),postwar,,1984-02-21,1984-07-11,,2,Aid or Sanctions,,0
+CR,350,Omdurman Bombing (1984),postwar,,1984-03-16,1984-12-28,,4,Show of Force,,0
+CR,351,Vietnam Incursion Into Thailand (1984),postwar,,1984-03-25,1984-04-17,,2,Aid or Sanctions,,0
+CR,354,Nicaragua Mig-21s(1984),postwar,,1984-11-06,1984-11-12,,4,Show of Force,,0
+CR,358,Egypt Air Hijacking (1985),postwar,,1985-11-23,1985-12-03,,5,Military Advisers,,0
+CR,361,Capture Of Al-Faw (1986),postwar,,1986-02-09,1986-04-30,,1,No Response,,0
+CR,362,Chad/Libya VII (1986),postwar,,1986-02-10,1986-03-31,,2,Aid or Sanctions,,0
+CR,363,Gulf Of Syrte II (1986),postwar,,1986-03-24,1986-04-21,1986-04-15,8,1-5 US deaths,,0
+CR,369,Contras III(1986),postwar,,1986-12-04,1986-12-12,,4,Show of Force,,0
+CR,370,Chad/Libya VIII (1986),postwar,,1986-12-12,1987-09-11,,2,Aid or Sanctions,,0
+CR,379,Mecca Pilgrimage (1987),postwar,,1987-07-31,1987-10-28,,1,No Response,,0
+CR,383,Contras III (1988),postwar,,1988-03-06,1988-03-28,,2,Aid or Sanctions,,0
+CR,385,Iraq Recapture-Al-Faw (1988),postwar,,1988-04-18,1988-08-08,,1,No Response,,0
+CR,386,Libyan Jets (1988),postwar,,1988-12-21,1989-01-12,1989-01-04,7,Combat: 0 deaths,,0
+CR,391,Invasion Of Panama (1989),postwar,,1989-12-15,1990-01-03,1989-12-20,9,6-25 US deaths,,0
+CR,393,Gulf War (1990),postwar,,1990-08-02,1991-04-12,1991-01-17,12,101-250 US deaths,,0
+CR,399,Foreign Interv.-Zaire (1991),postwar,,1991-09-23,1991-11-04,,4,Show of Force,,0
+CR,39,Mukden Incident,pre1945,,1931-12-09,1932-02-18,,1,No Response,,0
+CR,403,Bosnia (1995),postwar,,1992-03-03,1996-01-14,1995-12-14,6,Uncontested Mil. Action,,0
+CR,406,Iraq No-Fly Zone (1992),postwar,,1992-08-18,1992-09-08,1992-08-26,7,Combat: 0 deaths,,0
+CR,408,N. Korea Nuclear I (1993),postwar,,1993-03-01,1994-10-21,,1,No Response,,0
+CR,411,Haiti Mil. Regime (1994),postwar,,1994-07-01,1994-10-15,1994-09-19,6,Uncontested Mil. Action,,0
+CR,412,Iraq Deploy./Kuwait (1994),postwar,,1994-10-07,1994-11-10,,4,Show of Force,,0
+CR,415,Third Taiwan Strait (1995),postwar,,1995-05-22,1996-03-25,,4,Show of Force,,0
+CR,419,Desert Strike (1996),postwar,,1996-08-31,1996-09-14,1996-09-03,7,Combat: 0 deaths,,0
+CR,421,Zaire Civil War (1996),postwar,,1996-10-08,1997-05-16,1997-03-15,6,Uncontested Mil. Action,,0
+CR,422,Unscom I (1997),postwar,,1997-11-13,1998-02-23,,4,Show of Force,,0
+CR,425,India/Pakistan Nuclear Tests (1998),postwar,,1998-05-11,1998-06-11,,2,Aid or Sanctions,,0
+CR,426,DRC Civil War (1998),postwar,,1998-07-29,2002-07-30,,1,No Response,,0
+CR,427,Us Embassy Bombings (1998),postwar,,1998-08-07,1998-08-20,1998-08-20,7,Combat: 0 deaths,,0
+CR,429,Unscom II (1998),postwar,,1998-10-31,1998-12-20,1998-12-16,7,Combat: 0 deaths,,0
+CR,430,Kosovo (1999),postwar,,1999-02-20,1999-06-10,1999-03-24,7,Combat: 0 deaths,,0
+CR,432,East Timor II (1999),postwar,,1999-09-04,1999-10-19,,1,No Response,,0
+CR,434,Afghanistan (2001),postwar,,2001-09-11,2001-12-07,2001-10-07,15,1000+ US deaths,,0
+CR,440,Iraq (2003),postwar,,2002-09-12,2003-05-01,2003-03-20,15,1000+ US deaths,,0
+CR,441,N. Korea Nuclear II (2002),postwar,,2002-10-03,2004-01-06,,1,No Response,,0
+CR,448,Iran Nuclear II (2006),postwar,,2006-01-10,2008-01-04,,3,Threats,,0
+CR,450,N. Korea Nuclear III (2006),postwar,,2006-05-05,2007-10-03,,1,No Response,,0
+CR,451,Israel Lebanon War II (2006),postwar,,2006-07-12,2006-09-08,,2,Aid or Sanctions,,0
+CR,452,Ethiopia Invasion Somalia (2006),postwar,,2006-10-09,2007-01-02,,2,Aid or Sanctions,,0
+CR,454,Ethiopia-Eritrea III (2007),postwar,,2007-09-08,2007-12-01,,1,No Response,,0
+CR,459,N. Korea Nuclear IV-Satellite Launch (2009),postwar,,2009-03-11,2009-08-04,,4,Show of Force,,0
+CR,461,Cheonan Sinking (2010),postwar,,2010-03-26,2010-07-26,,4,Show of Force,,0
+CR,462,Yeonpyeong Island (2010),postwar,,2010-11-23,2011-06-19,,4,Show of Force,,0
+CR,464,Libyan Civil War (2011),postwar,,2011-02-22,2011-10-20,2011-03-19,7,Combat: 0 deaths,,0
+CR,467,Scarborough Shoal (2012),postwar,,2012-04-10,2012-06-15,,4,Show of Force,,0
+CR,468,Syria-Turkey Border Incidents (2012),postwar,,2012-10-03,2012-12-04,,4,Show of Force,,0
+CR,469,N. Korea Nuclear V (2013),postwar,,2013-02-12,2013-08-14,,4,Show of Force,,0
+CR,470,Syria Chemical Weapons (2013),postwar,,2013-08-21,2013-09-21,,4,Show of Force,,0
+CR,471,Crimea-Donbass (2014),postwar,,2014-02-22,2015-02-18,,2,Aid or Sanctions,,0
+CR,472,Chinese Oil Rig (2014),postwar,,2014-05-02,2014-07-16,,1,No Response,,0
+CR,474,Huthi Rebellion (2014),postwar,,2014-09-21,2016-12-28,,2,Aid or Sanctions,,0
+CR,476,Turkey-Russia Jet Incident (2015),postwar,,2015-11-24,2016-06-29,,4,Show of Force,,0
+CR,477,North Korea Nuclear VII (2016),postwar,,2016-01-06,2016-12-02,,4,Show of Force,,0
+CR,479,East China Sea (2016),postwar,,2016-06-09,2016-06-14,,4,Show of Force,,0
+CR,481,Operation Euphrates Shield (2016),postwar,,2016-08-24,2017-03-29,,2,Aid or Sanctions,,0
+CR,486,Syria Chemical Weapons II (2017),postwar,,2017-04-04,2017-04-24,2017-04-07,7,Combat: 0 deaths,,0
+CR,487,North Korea Nuclear VII (2017),postwar,,2017-07-03,2018-06-12,,4,Show of Force,,0
+CR,52,Spanish Civil War I,pre1945,,1936-04-21,1937-03-18,,2,Aid or Sanctions,,0
+CR,54,Spanish Civil War II,pre1945,,1937-03-01,1937-05-27,,2,Aid or Sanctions,,0
+CR,56,Marco Polo Bridge Incident,pre1945,,1937-04-09,1938-01-15,,1,No Response,,0
+CR,67,Spanish Civil War IV,pre1945,,1939-01-09,1939-03-31,,2,Aid or Sanctions,,0
+CR,68,Czechoslovakia Annexation,pre1945,,1939-01-16,1939-03-15,,1,No Response,,0
+CR,74,Entry into WWII,pre1945,,1939-05-22,1939-09-28,,2,Aid or Sanctions,,0
+CR,78,Fall of West Europe,pre1945,,1940-02-12,1940-06-22,,2,Aid or Sanctions,,0
+CR,85,Barbarossa,pre1945,,1941-03-25,1941-12-05,1941-09-04,12,101-250 US deaths,,0
+CR,88,Pearl Harbor,pre1945,,1941-09-05,1942-06-05,1941-12-07,15,1000+ US deaths,,0
+Quorum,10101,Syria (2007),,2000_2022,2007-01-01,2007-09-17,,1,No Response,,0
+Quorum,10105,ISIS (2014),,2000_2022,2014-06-04,2015-06-10,2014-09-22,9,6-25 US deaths,,0
+Quorum,10106,Darfur (2003),,2000_2022,2003-02-23,2009-01-01,,1,No Response,,0
+Quorum,10107,Syria (2018),,2000_2022,2018-04-07,2018-05-14,2018-04-14,7,Combat: 0 deaths,,0
+Quorum,10108,Venezuela (2019),,2000_2022,2019-01-10,2020-05-03,,3,Threats,,0
+Quorum,10109,Iran Tankers (2019),,2000_2022,2019-05-05,2019-07-31,,4,Show of Force,,0
+Quorum,10110,Iran (2020),,2000_2022,2019-12-01,2020-01-31,2020-01-03,7,Combat: 0 deaths,,0
+Quorum,10111,Taiwan (2021),,2000_2022,2020-09-02,2022-03-16,,3,Threats,,0
+Quorum,10112,Cuba (2021),,2000_2022,2021-07-11,2021-07-17,,1,No Response,,0
+Quorum,10113,Ukraine (2022),,2000_2022,2021-10-30,2022-03-16,,2,Aid or Sanctions,,0
+Quorum,10114,Yemen (2018),,2000_2022,2018-10-01,2019-05-01,,2,Aid or Sanctions,,0
+Quorum,10117,Operation Peace Spring (2019),,2000_2022,2019-10-09,2019-11-25,,2,Aid or Sanctions,,0
+Quorum,10118,Afghan Surge (2009),,2000_2022,2009-09-01,2009-12-31,2009-12-01,15,1000+ US deaths,,1
+Quorum,10119,Iraq Surge (2006),,2000_2022,2006-10-01,2007-02-28,2007-01-10,15,1000+ US deaths,,1
+Quorum,10126,US Croatia Show Of Force (2000),,2000_2022,2000-09-26,2000-09-29,,4,Show of Force,,0
+Quorum,10127,Russian Alert During Kosovo Bombings (1999),,pre_2000,1999-04-08,1999-04-19,,1,No Response,,0
+Quorum,10131,Syria-Turkey Tensions (1996),,pre_2000,1996-06-01,1996-06-30,,1,No Response,,0
+Quorum,10134,EP-3 Incident (2001),,2000_2022,2001-04-01,2001-07-03,,1,No Response,,0
+Quorum,10135,1999Taiwan (1999),,pre_2000,1999-07-01,2000-03-31,,1,No Response,,0
+Quorum,10135,1999Taiwan (1999),,2000_2022,1999-07-01,2000-03-31,,1,No Response,,0
+Quorum,10136,Chinese Threats To Taiwan (2001),,2000_2022,2001-04-25,2001-08-17,,3,Threats,,0
+Quorum,20012,Tower 22 drone attack,,post_2022,2023-10-30,2024-03-28,2024-02-02,8,1-5 US deaths,3,0
+Quorum,403,Bosnia (1995),,pre_2000,1992-03-03,1996-01-14,1995-12-14,6,Uncontested Mil. Action,,0
+Quorum,415,Third Taiwan Strait (1995),,pre_2000,1995-05-22,1996-03-25,,4,Show of Force,,0
+Quorum,419,Desert Strike (1996),,pre_2000,1996-08-31,1996-09-14,1996-09-03,7,Combat: 0 deaths,,0
+Quorum,421,Zaire Civil War (1996),,pre_2000,1996-10-08,1997-05-16,1997-03-15,6,Uncontested Mil. Action,,0
+Quorum,422,Unscom I (1997),,pre_2000,1997-11-13,1998-02-23,,4,Show of Force,,0
+Quorum,425,India/Pakistan Nuclear Tests (1998),,pre_2000,1998-05-11,1998-06-11,,2,Aid or Sanctions,,0
+Quorum,426,DRC Civil War (1998),,pre_2000,1998-07-29,2002-07-30,,1,No Response,,0
+Quorum,426,DRC Civil War (1998),,2000_2022,1998-07-29,2002-07-30,,1,No Response,,0
+Quorum,427,Us Embassy Bombings (1998),,pre_2000,1998-08-07,1998-08-20,1998-08-20,7,Combat: 0 deaths,,0
+Quorum,429,Unscom II (1998),,pre_2000,1998-10-31,1998-12-20,1998-12-16,7,Combat: 0 deaths,,0
+Quorum,430,Kosovo (1999),,pre_2000,1999-02-20,1999-06-10,1999-03-24,7,Combat: 0 deaths,,0
+Quorum,432,East Timor II (1999),,pre_2000,1999-09-04,1999-10-19,,1,No Response,,0
+Quorum,434,Afghanistan (2001),,2000_2022,2001-09-11,2001-12-07,2001-10-07,15,1000+ US deaths,,0
+Quorum,440,Iraq (2003),,2000_2022,2002-09-12,2003-05-01,2003-03-20,15,1000+ US deaths,,0
+Quorum,441,N. Korea Nuclear II (2002),,2000_2022,2002-10-03,2004-01-06,,1,No Response,,0
+Quorum,448,Iran Nuclear II (2006),,2000_2022,2006-01-10,2008-01-04,,3,Threats,,0
+Quorum,450,N. Korea Nuclear III (2006),,2000_2022,2006-05-05,2007-10-03,,1,No Response,,0
+Quorum,451,Israel Lebanon War II (2006),,2000_2022,2006-07-12,2006-09-08,,2,Aid or Sanctions,,0
+Quorum,452,Ethiopia Invasion Somalia (2006),,2000_2022,2006-10-09,2007-01-02,,2,Aid or Sanctions,,0
+Quorum,454,Ethiopia-Eritrea III (2007),,2000_2022,2007-09-08,2007-12-01,,1,No Response,,0
+Quorum,458,Russo-Georgian War (2008),,2000_2022,2008-08-07,2008-08-16,,1,No Response,,0
+Quorum,459,N. Korea Nuclear IV-Satellite Launch (2009),,2000_2022,2009-03-11,2009-08-04,,4,Show of Force,,0
+Quorum,461,Cheonan Sinking (2010),,2000_2022,2010-03-26,2010-07-26,,4,Show of Force,,0
+Quorum,462,Yeonpyeong Island (2010),,2000_2022,2010-11-23,2011-06-19,,4,Show of Force,,0
+Quorum,464,Libyan Civil War (2011),,2000_2022,2011-02-22,2011-10-20,2011-03-19,7,Combat: 0 deaths,,0
+Quorum,467,Scarborough Shoal (2012),,2000_2022,2012-04-10,2012-06-15,,4,Show of Force,,0
+Quorum,468,Syria-Turkey Border Incidents (2012),,2000_2022,2012-10-03,2012-12-04,,4,Show of Force,,0
+Quorum,469,N. Korea Nuclear V (2013),,2000_2022,2013-02-12,2013-08-14,,4,Show of Force,,0
+Quorum,470,Syria Chemical Weapons (2013),,2000_2022,2013-08-21,2013-09-21,,4,Show of Force,,0
+Quorum,471,Crimea-Donbass (2014),,2000_2022,2014-02-22,2015-02-18,,2,Aid or Sanctions,,0
+Quorum,472,Chinese Oil Rig (2014),,2000_2022,2014-05-02,2014-07-16,,1,No Response,,0
+Quorum,474,Huthi Rebellion (2014),,2000_2022,2014-09-21,2016-12-28,,2,Aid or Sanctions,,0
+Quorum,476,Turkey-Russia Jet Incident (2015),,2000_2022,2015-11-24,2016-06-29,,4,Show of Force,,0
+Quorum,477,North Korea Nuclear VII (2016),,2000_2022,2016-01-06,2016-12-02,,4,Show of Force,,0
+Quorum,479,East China Sea (2016),,2000_2022,2016-06-09,2016-06-14,,4,Show of Force,,0
+Quorum,481,Operation Euphrates Shield (2016),,2000_2022,2016-08-24,2017-03-29,,2,Aid or Sanctions,,0
+Quorum,486,Syria Chemical Weapons II (2017),,2000_2022,2017-04-04,2017-04-24,2017-04-07,7,Combat: 0 deaths,,0
+Quorum,487,North Korea Nuclear VII (2017),,2000_2022,2017-07-03,2018-06-12,,4,Show of Force,,0
+Quorum,20010,"Attacks on U.S. bases in Iraq, Jordan, and Syria",,post_2022,2023-07-28,2023-12-25,2023-10-26,7,Combat: 0 deaths,0,0
+Quorum,20030,Operation Southern Spear (drug-boat strikes),,post_2022,2025-06-05,2025-12-13,2025-09-02,6,Uncontested Mil. Action,0,0
+Quorum,20034,Operation Absolute Resolve (Maduro capture),,post_2022,2025-10-05,2026-03-04,2026-01-03,7,Combat: 0 deaths,0,0
+Quorum,20011,Operation Poseidon Archer,,post_2022,2023-10-14,2024-03-18,2024-01-12,7,Combat: 0 deaths,0,0
+Quorum,20003,2022 North Korean missile launch over Japan,,post_2022,2022-07-06,2022-12-03,,4,Show of Force,0,0
+Quorum,20031,2025 Estonia airspace violation,,post_2022,2025-06-22,2025-11-19,,4,Show of Force,0,0
+Quorum,20019,Fall of the Assad regime,,post_2022,2024-09-09,2025-02-06,2024-12-08,6,Uncontested Mil. Action,0,0
+Quorum,20016,Assassination of Ismail Haniyeh,,post_2022,2024-05-05,2024-10-04,,4,Show of Force,0,0
+Quorum,20026,Houthis launch against Israel despite ceasefire,,post_2022,2025-02-08,2025-07-08,,3,Threats,0,0
+Quorum,20039,2026 Iran War,,post_2022,2025-10-15,2026-11-28,2026-02-28,9,6-25 US deaths,21,0
+Quorum,20018,October 2024 Iranian strikes on Israel,,post_2022,2024-07-03,2024-11-30,2024-10-01,6,Uncontested Mil. Action,0,0
+Quorum,20009,Gaza War (2023-2025),,post_2022,2023-07-09,2025-12-09,,4,Show of Force,0,0
+Quorum,20015,April 2024 Iranian strikes on Israel,,post_2022,2024-01-02,2024-06-18,2024-04-13,6,Uncontested Mil. Action,0,0
+Quorum,20017,2024 Lebanon War,,post_2022,2024-06-19,2025-01-26,,2,Aid or Sanctions,0,0
+Quorum,20027,Twelve-Day War,,post_2022,2025-03-14,2025-08-20,2025-06-21,7,Combat: 0 deaths,0,0
+Quorum,20005,Mexico AUMF Mar2023,,post_2022,2022-12-23,2023-05-22,,3,Threats,0,0
+Quorum,20008,Mexico AUMF Sep2023,,post_2022,2023-06-10,2023-11-07,,3,Threats,0,0
+Quorum,20020,Mexico Trump designates cartels as FTOs,,post_2022,2024-10-22,2025-03-21,,3,Threats,0,0
+Quorum,20014,February 2024 U.S.-UK strikes on Yemen,,post_2022,2023-11-05,2024-04-03,2024-01-12,7,Combat: 0 deaths,0,0
+Quorum,20033,2025 U.S. strikes in Nigeria,,post_2022,2025-08-03,2026-02-22,2025-12-25,6,Uncontested Mil. Action,0,0
+Quorum,20021,Trump threats to retake Panama Canal,,post_2022,2024-10-22,2025-03-21,,3,Threats,0,0
+Quorum,20001,Fourth Taiwan Strait Crisis,,post_2022,2022-05-04,2022-10-14,,4,Show of Force,0,0
+Quorum,20007,2023 Persian Gulf buildup (Iran tanker seizures),,post_2022,2023-05-18,2023-10-15,,4,Show of Force,0,0
+Quorum,20002,2022 Russian nuclear threats,,post_2022,2022-06-23,2022-12-30,,2,Aid or Sanctions,0,0
+Quorum,20004,Gaetz Syria War Powers Resolution (2023),,post_2022,2022-12-01,2023-04-30,,5,Military Advisers,0,0
+Quorum,20006,March 2023 northeastern Syria clashes,,post_2022,2022-12-23,2023-05-22,2023-03-23,7,Combat: 0 deaths,0,0
+Quorum,20035,Trump Colombia threats,,post_2022,2025-10-06,2026-03-05,,3,Threats,0,0
+Quorum,20036,Trump Cuba threats,,post_2022,2025-10-06,2026-03-05,,3,Threats,0,0
+Quorum,20037,Trump Greenland threats,,post_2022,2025-10-06,2026-03-05,,3,Threats,0,0
+Quorum,20038,Trump Mexico threats,,post_2022,2025-10-06,2026-03-05,,3,Threats,0,0
+Quorum,20023,Trump Gaza takeover proposal,,post_2022,2024-11-06,2025-04-05,,3,Threats,0,0
+Quorum,20028,Trump no boots on ground Ukraine security guarantee,,post_2022,2025-05-21,2025-10-18,,2,Aid or Sanctions,0,0
+Quorum,20022,February 2025 U.S. airstrikes on ISIS-Somalia,,post_2022,2024-11-03,2025-04-02,2025-02-01,6,Uncontested Mil. Action,0,0
+Quorum,20024,Operation Rough Rider,,post_2022,2024-12-15,2025-05-14,2025-03-15,7,Combat: 0 deaths,0,0
+Quorum,20032,Trump demand to retake Bagram Air Base,,post_2022,2025-06-22,2025-11-19,,3,Threats,0,0
+Quorum,20025,2025 U.S.-Houthi ceasefire,,post_2022,2025-02-03,2025-07-03,2025-03-15,7,Combat: 0 deaths,0,0
+Quorum,20013,February 2024 U.S. airstrikes in Iraq and Syria,,post_2022,2023-11-04,2024-04-02,2024-02-02,8,1-5 US deaths,3,0
+Quorum,20029,U.S. military buildup in the Caribbean (2025),,post_2022,2025-05-25,2025-12-16,2025-09-02,6,Uncontested Mil. Action,0,0
+Quorum,20040,Houthi blockade of Saudi Arabia,,post_2022,2026-04-27,2026-11-28,,5,Military Advisers,0,0
+Quorum,20041,Palmyra attack and Operation Hawkeye Strike,,post_2022,2025-09-14,2026-02-12,2025-12-19,8,1-5 US deaths,3,0
+Quorum,20042,Riyadh airport attack,,post_2022,2026-07-12,2026-11-19,,5,Military Advisers,0,0
