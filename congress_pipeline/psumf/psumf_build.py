@@ -270,6 +270,15 @@ def run(setname, outdir):
     s3 = rel.all(axis=1) & (tri.nunique(axis=1) == 3)
     one = rel.sum(axis=1).eq(1)
     W['tri_split_kind'] = np.where(s3, 'split3', np.where(one, 'one_rel', ''))
+    # Opus labels for one_rel rows (round 2, 2026-12-10): TB_ONE_LABELS = csv with uid, opus_tri_class (labels of the
+    # split3 run stay as they are; a one_rel row takes its round-2 label)
+    tb1 = os.environ.get('TB_ONE_LABELS', '')
+    if tb1:
+        L1 = pd.read_csv(tb1, dtype=str, keep_default_na=False)
+        L1 = L1[L1.opus_tri_class.isin(['support', 'oppose', 'mixed', 'irrelevant'])].drop_duplicates('uid').set_index('uid').opus_tri_class
+        o1 = W.tri_split_kind.eq('one_rel') & W.uid.isin(L1.index)
+        W.loc[o1, 'tb_tri_class'] = W.uid[o1].map(L1)
+        log['tb_one_labels'] = dict(file=tb1, sha256=sha(tb1), labels=len(L1), applied=int(o1.sum()))
     W['opus_tri_class'] = W.tb_tri_class.where(W.tri_split_kind != '', '')
     use = (W.tri_split_kind != '') & (W.opus_tri_class != '')
     W['ensemble_tb_class'] = W.ensemble_tri_class.where(~use, W.opus_tri_class)

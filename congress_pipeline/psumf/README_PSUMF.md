@@ -1,4 +1,4 @@
-# PSUMF: Presidential Support for the Use of Military Force (v1, 2026-12-10)
+# PSUMF: Presidential Support for the Use of Military Force (v1b, 2026-12-10)
 
 PSUMF is the presidential companion to CSUMF. CSUMF covers Congress only, so the presidents' statements live in these separate files. Each row is one presidential statement × one crisis (or war). The columns are **exactly** those of the final CSUMF files (final_20261210b), in the same order. The build checks the headers byte for byte against copies of the CSUMF headers.
 
@@ -61,9 +61,9 @@ Labels come from the existing runs and nothing was re-coded:
 4. **Tiebreak columns:** these follow the CSUMF definitions.
    - `tri_split_kind`: split3 means three different labels; one_rel means exactly one model found a stance.
    - `ensemble_tb3_*`: Opus on split3 rows. This is complete.
-   - `ensemble_tb_*`: Opus on split3 + one_rel rows. **Not complete in v1.** The presidential Opus run covered split3 only, so 1,739 crisis rows and 776 war rows marked one_rel keep their 2-of-3 label. Use `ensemble_tb3_*` until those rows are coded (cost estimate in SOURCES_AND_COSTS.md).
+   - `ensemble_tb_*`: Opus on split3 + one_rel rows, as in CSUMF. Complete in v1b: the one_rel rows were coded on 2026-12-10 for $3.48. That covers 968 new FRUS answers plus 1,547 UCSB labels reused from the Dec 9 round-2 pass; the 2 unparsed rows fall back to the 2-of-3 label. Labels: `inputs/psumf_opus_one_labels_20261210.csv` (env TB_ONE_LABELS).
 5. **Flags:**
-   - `multi_crisis_stance`: crises 311 rows marked 2 and 6 marked 3+; wars 174 marked 2. One UCSB document often covers overlapping crises.
+   - `multi_crisis_stance`: about 330 crisis rows and 174 war rows (exact counts in the build logs). One UCSB document often covers overlapping crises.
    - `pre_trigger`: 2,235 crisis rows.
    - `near_date_copy_3d`: 1 row.
    - `date_precision`: day.
@@ -85,7 +85,7 @@ From the repository root, on branch `claude/project-thread-4qe9je`:
 
 ```
 pip install pandas ftfy
-python3 congress_pipeline/psumf/psumf_build.py OUTDIR
+TB_ONE_LABELS=congress_pipeline/psumf/inputs/psumf_opus_one_labels_20261210.csv python3 congress_pipeline/psumf/psumf_build.py OUTDIR
 ```
 
 Inputs are named, with their sha256, in the build logs. The build is deterministic: the gzip timestamp is set to 0 and rows are sorted by unit, date and uid.
