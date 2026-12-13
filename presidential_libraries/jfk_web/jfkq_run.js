@@ -3,7 +3,7 @@ window.JFKQ = window.JFKQ || {};
 (async () => {
   const Q = window.JFKQ; if (Q.running) return 'already running';
   Q.S = Q.S || {conc: 6, maxSessionBytes: 20e9, bundle: 200};
-  if (!Q.lines) { const t = await (await fetch(Q.url)).text(); Q.lines = t.trim().split('\n'); }
+  if (!Q.lines) { const r = await fetch(Q.url); const t = Q.url.includes('.gz') ? await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text() : await r.text(); Q.lines = t.trim().split('\n'); }
   Q.pos = +(localStorage.jfkq_pos || 0); Q.batch = +(localStorage.jfkq_batch || 1000);
   Q.bytes = 0; Q.err = 0; Q.times = []; Q.running = true; Q.stop = false; Q.log = [];
   const enc = new TextEncoder();
