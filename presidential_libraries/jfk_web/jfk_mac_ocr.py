@@ -23,6 +23,21 @@ def header(path):
     with open(path, 'rb') as f:
         n = int(f.read(8)); return json.loads(f.read(n)), 8 + n
 
+PDFTOTEXT, PDFTOPPM = '/opt/homebrew/bin/pdftotext', '/opt/homebrew/bin/pdftoppm'
+
+def ocr_pdf(b):
+    # raw PDF page (tape transcripts): use its text layer if any, else render at 200 dpi and OCR
+    with tempfile.TemporaryDirectory() as d:
+        p = os.path.join(d, 'x.pdf'); open(p, 'wb').write(b)
+        t = subprocess.run([PDFTOTEXT, '-layout', p, '-'], capture_output=True, timeout=120).stdout.decode('utf-8', 'replace')
+        if len(t.strip()) >= 50: return t, 'pdf text layer'
+        subprocess.run([PDFTOPPM, '-r', '200', '-gray', '-png', p, os.path.join(d, 'pg')], capture_output=True, timeout=300)
+        out = []
+        for png in sorted(glob.glob(os.path.join(d, 'pg*.png'))):
+            out.append(subprocess.run([TESS, png, 'stdout', '--psm', '3'], capture_output=True, timeout=300,
+                                      env={**os.environ, 'OMP_THREAD_LIMIT': '1'}).stdout.decode('utf-8', 'replace'))
+        return '\f'.join(out), 'tesseract 5.5.5 arm64 eng psm3 (Mac, pdf 200dpi)'
+
 def ocr(img):
     with tempfile.NamedTemporaryFile(suffix='.jpg', delete=False) as f:
         f.write(img); p = f.name
@@ -55,9 +70,11 @@ def do_bundle(f):
     hdr, off0 = header(f); data = open(f, 'rb').read()[off0:]
     hs = [h for h in hdr if h['page_id'] in NOTEXT and h.get('len')]
     def one(h):
-        t = ocr(data[h['off']:h['off'] + h['len']])
+        b = data[h['off']:h['off'] + h['len']]
+        if h.get('kind') == 'pdf' or b[:5] == b'%PDF-': t, how = ocr_pdf(b)
+        else: t, how = ocr(b), 'tesseract 5.5.5 arm64 eng psm3 (Mac)'
         r = {k: v for k, v in h.items() if k not in ('off', 'len')}
-        r.update(text=t, n_chars=len(t.strip()), ocr='tesseract 5.5.5 arm64 eng psm3 (Mac)'); return r
+        r.update(text=t, n_chars=len(t.strip()), ocr=how); return r
     with ThreadPoolExecutor(WORKERS) as ex: rows = list(ex.map(one, hs))
     with gzip.open(out + '.tmp', 'wt') as g:
         for r in rows: g.write(json.dumps(r, ensure_ascii=False) + '\n')

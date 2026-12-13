@@ -13,6 +13,7 @@ window.JFKQ = window.JFKQ || {};
     for (let a = 0; a < 3; a++) {
       try {
         const t0 = performance.now(); const r = await fetch(url); if (!r.ok) throw new Error('http ' + r.status);
+        if (/\.pdf(\?|$)/i.test(url)) { const o = new Uint8Array(await r.arrayBuffer()); h.kind = 'pdf'; Q.times.push(performance.now() - t0); return [h, o]; }
         const bm = await createImageBitmap(await r.blob()); const s = Math.min(1, 2200 / Math.max(bm.width, bm.height));
         const c = new OffscreenCanvas(Math.round(bm.width * s), Math.round(bm.height * s)); const x = c.getContext('2d');
         x.filter = 'grayscale(1)'; x.drawImage(bm, 0, 0, c.width, c.height); h.ow = bm.width; h.oh = bm.height; bm.close();
