@@ -21,7 +21,7 @@ detail, summary, text and cosponsor list are re-read only when needed (table bil
 last update, cosponsor count, summary and text version per bill). A rerun is idempotent (INSERT OR
 REPLACE on documents for the bill's rows, so a new summary/text version refreshes every signer's row).
 
-Rate: the api.data.gov key allows 5,000 requests/hour; we pace at 0.8 s per call (~4,500/h max).
+Rate: the api.data.gov key allows 5,000 requests/hour; we pace at 1.0 s per call (3,600/h max) so CREC on the same key keeps headroom.
 """
 import re, json, logging, datetime as dt
 from .util import Http, now_iso, log, strip_html
@@ -47,7 +47,7 @@ STATE_SQL = """CREATE TABLE IF NOT EXISTS bill_state(
 
 
 class Api:
-    def __init__(self, delay=0.8):
+    def __init__(self, delay=1.0):
         self.h = Http(min_delay=delay, timeout=90)
         self.calls = 0
 

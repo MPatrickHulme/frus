@@ -22,7 +22,7 @@ Grain: one row per member turn of >= MIN_CHARS characters (the turn rule of the 
 
   source 'chrg', doc_id '<packageId>:<turn no>', doc_type 'Committee hearing remarks (transcript)'
 """
-import re, html, logging, datetime as dt
+import re, html, logging, unicodedata, datetime as dt
 from lxml import etree
 from .util import Http, now_iso, log
 from .apikeys import govinfo_key
@@ -53,12 +53,16 @@ MARK_RE = re.compile(
     rf"|(?P<hon>{MEMBER_HON}|{WITNESS_HON}) (?P<name>{NAME})(?: of (?P<st>[A-Z][a-z]+(?: [A-Z][a-z]+)?))?"
     rf"|(?P<bare>[A-Z][a-z]+ [A-Z][A-Za-z'\-]+))"
     rf"(?P<pres> \[presiding\])?\.(?= |\n|$)", re.M)
-PRESIDING_RE = re.compile(r"Hon\. (?P<n>[A-Z][\w.'\- ]+?),? \(?(?:the )?(?:chairman|chairwoman|chair|vice chair\w*|acting chair\w*)\b[^)]{0,80}?\)?,?\s+presiding", re.I)
-CUT_RE = re.compile(r"^ {3,5}\[(?:Whereupon|The prepared statement|The information|The material|Additional material|The letter|The article|The report|Questions? )|^\s*A ?P ?P ?E ?N ?D ?I ?X\s*$|^\s*MATERIAL SUBMITTED FOR THE (?:HEARING )?RECORD", re.M)
+PRESIDING_RE = re.compile(r"(?:Hon\.|Senator|Representative|Chairman|Chairwoman|Chair) (?P<n>[A-Z][\w.'\- ]+?),? \(?(?:the )?(?:chairman|chairwoman|chair|vice chair\w*|acting chair\w*|ranking member)\b[^)]{0,160}?\)?,?\s+presiding")
+PRESIDING2_RE = re.compile(r"(?:Hon\.|Senator|Representative|Chairman|Chairwoman|Chair) (?P<n>[A-Z][\w.'\- ]+?),?\s+presiding")
+HEADER_CHAIR_RE = re.compile(r"^\s*(?P<n>[A-Z][A-Z.'\- ]+?)(?:, (?:Jr\.|Sr\.|II|III))?, [A-Z][a-z]+(?: [A-Z][a-z]+)?, (?:Chairman|Chairwoman|Chair)\b", re.M)
+SUFFIX_RE = re.compile(r",?\s+(?:Jr|Sr|II|III|IV)\.?$")
+CUT_RE = re.compile(r"^\s*(?:STATEMENT OF |OPENING STATEMENT OF |PREPARED STATEMENT OF |HON\. [A-Z]{2,})|^ {3,5}\[(?:Whereupon|The prepared statement|The information|The material|Additional material|The letter|The article|The report|Questions? )|^\s*A ?P ?P ?E ?N ?D ?I ?X\s*$|^\s*MATERIAL SUBMITTED FOR THE (?:HEARING )?RECORD", re.M)
 OWN_STMT_RE = re.compile(r"\[The prepared statement of (?:(?:" + MEMBER_HON + r") )?(?P<n>[A-Z][\w.'\- ]+?)(?: follows| is| appears)", re.I)
 
 
 def _up(s):
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()     # Luján -> LUJAN
     return re.sub(r"[^A-Z ]", "", s.upper().replace("-", " ")).strip()
 
 
@@ -66,13 +70,16 @@ class Roster:
     """surname -> bioguides for one hearing: MODS members first, then the chamber on the held date."""
 
     def __init__(self, mods_bgs, chamber, held):
+        """held: one date or a list of held dates (multi-day prints): members serving on ANY of them."""
         c = db.connect()
+        held = sorted(held) if isinstance(held, (list, tuple)) else [held]
+        h0, h1 = held[0], held[-1]
         self.byname, self.mods = {}, {}
         rows = c.execute("""SELECT DISTINCT m.bioguide, m.last, t.state FROM terms t JOIN members m USING(bioguide)
-                            WHERE t.chamber=? AND t.start<=? AND t.end>=?""", (chamber, held, held)).fetchall() \
+                            WHERE t.chamber=? AND t.start<=? AND t.end>=?""", (chamber, h1, h0)).fetchall() \
             if chamber in ("House", "Senate") else \
             c.execute("""SELECT DISTINCT m.bioguide, m.last, t.state FROM terms t JOIN members m USING(bioguide)
-                         WHERE t.start<=? AND t.end>=?""", (held, held)).fetchall()
+                         WHERE t.start<=? AND t.end>=?""", (h1, h0)).fetchall()
         self.state = {}
         for bg, last, st in rows:
             if not last:
@@ -145,10 +152,28 @@ def witness_surnames(witnesses):
 def turns(text, roster, witnesses):
     """-> list of (bioguide, turn_text, marker) for member turns, and stats."""
     head = re.sub(r"\s+", " ", text[:40000])
-    chair = None
-    m = PRESIDING_RE.search(head)
-    if m:
-        chair = roster.find(m.group("n").split()[-1])
+    chair, chair_how = None, None
+    for rx in (PRESIDING_RE, PRESIDING2_RE):
+        m = rx.search(head)
+        if m:
+            chair = roster.find(SUFFIX_RE.sub("", m.group("n").strip()).split()[-1])
+            if chair:
+                chair_how = "presiding line"
+                break
+    if chair is None:                    # first named "Chairman X." / "Chair X." turn head
+        for mk in MARK_RE.finditer(text):
+            if mk.group("hon") in ("Chairman", "Chairwoman", "Chair", "Co-Chairman", "Co-Chair"):
+                chair = roster.find(mk.group("name"), mk.group("st"))
+                if chair:
+                    chair_how = "Chairman X marker"
+                    break
+    if chair is None:                    # committee/subcommittee roster: the LAST "NAME, State, Chairman" before the body
+        body0 = re.search(r"met,? pursuant|met at \d|convened,? pursuant", text)
+        hdr = text[:body0.start()] if body0 else text[:20000]
+        hits = list(HEADER_CHAIR_RE.finditer(hdr))
+        if hits:
+            chair = roster.find(SUFFIX_RE.sub("", hits[-1].group("n").strip()).split()[-1])
+            chair_how = "roster header" if chair else None
     wit = witness_surnames(witnesses)
     marks = list(MARK_RE.finditer(text))
     cuts = [x.start() for x in CUT_RE.finditer(text)]
@@ -194,7 +219,7 @@ def turns(text, roster, witnesses):
         n_member += 1
         out.append((bg, body, mk.group(0).strip()))
     return out, dict(markers=len(marks), member_turns=n_member, witness_turns=n_witness,
-                     unresolved=n_unres, chair=chair)
+                     unresolved=n_unres, chair=chair, chair_how=chair_how)
 
 
 PERMANENT = (400, 404, 410)
@@ -222,7 +247,7 @@ def collect_package(h, pid):
             return 0
         return None
     text = clean(r.text)
-    roster = Roster(meta["bioguides"], chamber, held)
+    roster = Roster(meta["bioguides"], chamber, meta["held"])
     tt, stats = turns(text, roster, meta["witnesses"])
     docs = []
     for k, (bg, body, marker) in enumerate(tt):

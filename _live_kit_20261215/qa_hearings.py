@@ -13,7 +13,7 @@ for pid in sys.argv[1:]:
     meta = H.parse_mods(h.get(f"{H.API}/packages/{pid}/mods", params={"api_key": govinfo_key()}).content)
     text = H.clean(h.get(f"{H.API}/packages/{pid}/htm", params={"api_key": govinfo_key()}).text)
     ch = {"hhrg": "House", "shrg": "Senate"}.get(pid.split("-")[1][3:7], "Joint")
-    ro = H.Roster(meta["bioguides"], ch, meta["held"][0])
+    ro = H.Roster(meta["bioguides"], ch, meta["held"])
     tt, st = H.turns(text, ro, meta["witnesses"])
     print(f"\n===== {pid} {ch} held {meta['held']} | MODS members {len(meta['bioguides'])} | witnesses {meta['witnesses'][:6]}")
     print("stats", st)
