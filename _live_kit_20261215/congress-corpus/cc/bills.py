@@ -70,7 +70,7 @@ def list_updated(api, since, until=None, congress=None):
     path = f"/bill/{congress}" if congress else "/bill"
     out, offset = [], 0
     while True:
-        j = api.get(path, fromDateTime=since, toDateTime=until, sort="updateDate+asc", limit=250, offset=offset)
+        j = api.get(path, fromDateTime=since, toDateTime=until, sort="updateDate asc", limit=250, offset=offset)
         if j is None:
             raise RuntimeError("congress.gov bill list failed (key? rate limit?)")
         bills = j.get("bills", [])
@@ -229,9 +229,9 @@ def collect(since=None, until=None, congress=None, limit=None, bills=None, force
             log.warning("bills: %s failed: %s", bill_key(cg, typ, num), str(e)[:200])
             continue
         if upd:
-            done_upd = upd
-            if i % 50 == 0:
-                db.set_state("bills_last_update", upd)
+            # the list may not come back in date order: the cursor only ever moves to the newest date done,
+            # and mid-run checkpoints are skipped (a crash just re-lists; bill_state makes re-checks free)
+            done_upd = max(done_upd or upd, upd)
     if done_upd and not bills:
         db.set_state("bills_last_update", done_upd)
     log.info("bills: %d member-docs written, %d API calls", total, api.calls)
