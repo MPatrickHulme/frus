@@ -12,13 +12,14 @@
                                                    congress.gov bills/resolutions, one doc per sponsor/cosponsor
   collect.py hearings [--since DT] [--congress N] [--package CHRG-...,...] [--limit N]
                                                    GovInfo CHRG printed hearings as published, one doc per member turn
+  collect.py committee [--since DT] [--limit N]    House committee same-day member statements + transcripts
   collect.py all                                   roster -> crec (incremental) -> press -> social
   collect.py status                                counts by source / type / member coverage
 """
 import argparse, logging, os, sys, datetime as dt
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cc.util import load_env, now_iso, log
-from cc import db, roster, crec, press, social, newsletters, ytx, watch, votes_watch, health, bills, hearings
+from cc import db, roster, crec, press, social, newsletters, ytx, watch, votes_watch, health, bills, hearings, committee
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", datefmt="%H:%M:%S")
 
@@ -84,6 +85,12 @@ def cmd_hearings(a):
     n = hearings.collect(since=a.since, congress=a.congress, limit=a.limit,
                          packages=a.package.split(",") if a.package else None)
     db.log_run(t0, "chrg", n)
+
+
+def cmd_committee(a):
+    t0 = now_iso()
+    n = committee.collect(since=a.since, limit=a.limit)
+    db.log_run(t0, "cmte", n)
 
 
 def cmd_newsletters(a):
@@ -154,6 +161,7 @@ def main():
     p = sp.add_parser("bills")
     p.add_argument("--since"); p.add_argument("--until"); p.add_argument("--congress", type=int)
     p.add_argument("--bill"); p.add_argument("--limit", type=int)
+    p = sp.add_parser("committee"); p.add_argument("--since"); p.add_argument("--limit", type=int)
     p = sp.add_parser("hearings")
     p.add_argument("--since"); p.add_argument("--congress", type=int); p.add_argument("--package")
     p.add_argument("--limit", type=int)
