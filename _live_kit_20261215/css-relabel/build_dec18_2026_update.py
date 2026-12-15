@@ -55,7 +55,7 @@ TODAY = "2026-12-11"
 FROM = "2026-11-27"          # live_end 12-08; re-sweep from 11-27 (uid-idempotent) to catch late-arriving docs + 12-07 X outage
 OUT = "data/dec18_2026_new_statements.csv"
 NEW_SOURCES = False          # NEW 15 Dec: bills + chrg. OFF until the author approves labelling spend.
-LATE = {"bills", "chrg"}     # NEW 15 Dec: sources picked up by fetched_at as well as by row date
+LATE = {"bills", "chrg", "cmte"}   # NEW 15 Dec: sources picked up by fetched_at as well as by row date (cmte: House committee docs)
 # NEW 15 Dec: the release's ProQuest bills hold every bill introduced through 2026-06-03 with its signers as of the
 # 6 Dec 2026 harvest. A congress.gov row of such a bill dated on/before that harvest is a copy: leave it out.
 PQ_BILLS_INTRO_END, PQ_BILLS_HARVEST = "2026-06-03", "2026-12-06"
@@ -115,7 +115,7 @@ def main():
     d = pd.read_csv(EXPORT, dtype=str, keep_default_na=False)
     late = d.source_system.isin(LATE)
     if not NEW_SOURCES:                                          # NEW 15 Dec
-        print(f"NEW_SOURCES OFF: {int(late.sum())} bills/chrg export rows left out")
+        print(f"NEW_SOURCES OFF: {int(late.sum())} bills/chrg/cmte export rows left out")
         d, late = d[~late], late[~late]
     if late.any():                                               # NEW 15 Dec: ProQuest-covered bill signers
         import json as _json
@@ -169,7 +169,7 @@ def main():
     # In-batch cross-platform dedupe (audit finding 8): members cross-post the
     # same text to X and Bluesky; keep one copy per (crisis, member, day, text),
     # preferring X (the platform Quorum carried) so the series stays comparable.
-    pref = {"x": 0, "press": 1, "crec": 2, "newsletter": 3, "youtube": 4, "bluesky": 5}
+    pref = {"x": 0, "press": 1, "crec": 2, "newsletter": 3, "youtube": 4, "bluesky": 5, "chrg": 6, "cmte": 7, "bills": 8}
     d["_rk"] = d.source_system.map(lambda s: pref.get(s, 9))
     d["_nk"] = d.content.map(norm60)
     before = len(d)
