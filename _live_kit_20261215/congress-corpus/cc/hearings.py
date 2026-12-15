@@ -55,7 +55,9 @@ MARK_RE = re.compile(
     rf"(?P<pres> \[presiding\])?\.(?= |\n|$)", re.M)
 PRESIDING_RE = re.compile(r"(?:Hon\.|Senator|Representative|Chairman|Chairwoman|Chair) (?P<n>[A-Z][\w.'\- ]+?),? \(?(?:the )?(?:chairman|chairwoman|chair|vice chair\w*|acting chair\w*|ranking member)\b[^)]{0,160}?\)?,?\s+presiding")
 PRESIDING2_RE = re.compile(r"(?:Hon\.|Senator|Representative|Chairman|Chairwoman|Chair) (?P<n>[A-Z][\w.'\- ]+?),?\s+presiding")
-HEADER_CHAIR_RE = re.compile(r"^\s*(?P<n>[A-Z][A-Z.'\- ]+?)(?:, (?:Jr\.|Sr\.|II|III))?, [A-Z][a-z]+(?: [A-Z][a-z]+)?, (?:Chairman|Chairwoman|Chair)\b", re.M)
+ST = r"(?:[A-Z]{2}|[A-Z][a-z]+(?: [A-Z][a-z]+)?)"
+HEADER_CHAIR_RE = re.compile(rf"^\s*(?P<n>[A-Z][A-Za-z.'\- ]+?)(?:, (?:Jr\.|Sr\.|II|III))?, (?P<st>{ST}),? (?:Chairman|Chairwoman|Chair)\b", re.M)
+HEADER_MEMBER_RE = re.compile(rf"(?:^|\s{{2,}})(?P<n>[A-Z][A-Za-z.'\- ]{{2,40}}?)(?:, (?:Jr\.|Sr\.|II|III))?, (?P<st>{ST})(?=,|\s{{2,}}|\s*$)", re.M)
 SUFFIX_RE = re.compile(r",?\s+(?:Jr|Sr|II|III|IV)\.?$")
 CUT_RE = re.compile(r"^\s*(?:STATEMENT OF |OPENING STATEMENT OF |PREPARED STATEMENT OF |HON\. [A-Z]{2,})|^ {3,5}\[(?:Whereupon|The prepared statement|The information|The material|Additional material|The letter|The article|The report|Questions? )|^\s*A ?P ?P ?E ?N ?D ?I ?X\s*$|^\s*MATERIAL SUBMITTED FOR THE (?:HEARING )?RECORD", re.M)
 OWN_STMT_RE = re.compile(r"\[The prepared statement of (?:(?:" + MEMBER_HON + r") )?(?P<n>[A-Z][\w.'\- ]+?)(?: follows| is| appears)", re.I)
@@ -93,6 +95,26 @@ class Roster:
                 st = c.execute("SELECT state FROM terms WHERE bioguide=? ORDER BY start DESC LIMIT 1", (bg,)).fetchone()
                 if st:
                     self.state.setdefault(bg, st[0])
+
+    def add_header(self, hdr):
+        """No MODS member list: take the committee/subcommittee roster printed at the top of the hearing
+        ("BRUCE WESTERMAN, AR, Chairman  ...  Pablo Jose Hernandez, PR") as the committee pool."""
+        if self.mods:
+            return 0
+        n = 0
+        for m in HEADER_MEMBER_RE.finditer(hdr):
+            nm = SUFFIX_RE.sub("", m.group("n").strip())
+            toks = _up(nm).split()
+            if not toks:
+                continue
+            code = STATES.get(m.group("st"), m.group("st"))
+            for k in (" ".join(toks[1:]), toks[-1]):
+                cand = {b for b in self.byname.get(k, ()) if self.state.get(b) == code}
+                if len(cand) == 1:
+                    self.mods.setdefault(k, set()).update(cand)
+                    n += 1
+                    break
+        return n
 
     def find(self, name, state=None):
         key = _up(name)
@@ -152,6 +174,9 @@ def witness_surnames(witnesses):
 def turns(text, roster, witnesses):
     """-> list of (bioguide, turn_text, marker) for member turns, and stats."""
     head = re.sub(r"\s+", " ", text[:40000])
+    body0 = re.search(r"met,? pursuant|met at \d|convened,? pursuant", text)
+    hdr = text[:body0.start()] if body0 else text[:20000]
+    n_hdr = roster.add_header(hdr)
     chair, chair_how = None, None
     for rx in (PRESIDING_RE, PRESIDING2_RE):
         m = rx.search(head)
@@ -168,11 +193,9 @@ def turns(text, roster, witnesses):
                     chair_how = "Chairman X marker"
                     break
     if chair is None:                    # committee/subcommittee roster: the LAST "NAME, State, Chairman" before the body
-        body0 = re.search(r"met,? pursuant|met at \d|convened,? pursuant", text)
-        hdr = text[:body0.start()] if body0 else text[:20000]
         hits = list(HEADER_CHAIR_RE.finditer(hdr))
         if hits:
-            chair = roster.find(SUFFIX_RE.sub("", hits[-1].group("n").strip()).split()[-1])
+            chair = roster.find(SUFFIX_RE.sub("", hits[-1].group("n").strip()).split()[-1], hits[-1].group("st"))
             chair_how = "roster header" if chair else None
     wit = witness_surnames(witnesses)
     marks = list(MARK_RE.finditer(text))
@@ -219,7 +242,8 @@ def turns(text, roster, witnesses):
         n_member += 1
         out.append((bg, body, mk.group(0).strip()))
     return out, dict(markers=len(marks), member_turns=n_member, witness_turns=n_witness,
-                     unresolved=n_unres, chair=chair, chair_how=chair_how)
+                     unresolved=n_unres, chair=chair, chair_how=chair_how,
+                     header_members=n_hdr)
 
 
 PERMANENT = (400, 404, 410)
